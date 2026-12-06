@@ -1,0 +1,13 @@
+{
+  "title": "Energie",
+  "range": "7d",
+  "frameColor": "#4a5a7a",
+  "axes": { "left": { "unit": "kWh", "decimals": 0 } },
+  "series": [
+    { "name": "PV Dach", "color": "#ffd34d", "style": "bar", "amount": "delta", "fill": 0.55, "stack": "pv", "format": "%.1f kWh", "source": { "kind": "loxone", "control": "1c0de0a8-0000-0000-ffffdec0de000000", "output": "total" } },
+    { "name": "PV Carport", "color": "#ffa63d", "style": "bar", "amount": "delta", "fill": 0.55, "stack": "pv", "format": "%.1f kWh", "source": { "kind": "loxone", "control": "1c0de0a9-0000-0000-ffffdec0de000000", "output": "total" } },
+    { "name": "Bezug", "color": "#9ab0d0", "style": "bar", "amount": "delta", "fill": 0.3, "format": "%.1f kWh", "source": { "kind": "loxone", "control": "1c0de0a1-0000-0000-ffffdec0de000000", "output": "total" } },
+    { "name": "Einspeisung", "color": "#6fd0c8", "style": "bar", "amount": "delta", "fill": 0.3, "format": "%.1f kWh", "source": { "kind": "loxone", "control": "1c0de0a1-0000-0000-ffffdec0de000000", "output": "totalNeg" } },
+    { "name": "Wärmepumpe", "color": "#c58cff", "style": "bar", "amount": "integral", "format": "%.1f kWh", "source": { "kind": "loxone", "control": "1c0de0ab-0000-0000-ffffdec0de000000", "output": "actual" } }
+  ]
+}

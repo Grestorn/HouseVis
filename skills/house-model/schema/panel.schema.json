@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://housevis.local/schema/panel.schema.json",
+  "title": "HouseVis: panel",
+  "description": "A panel of the library (panels/<id>.json, the file name is its id), placed on pages by a \"diagram\" component in devices.json. Today one kind: a flow diagram of a domain (energy, hot water) whose nodes are fixed roles; the app derives the links and the layout and switches by a tap from live values to totals over 24 h, 7, 30 days and 12 months where the Miniserver keeps statistics. See docs/flow-panels.md.",
+  "type": "object",
+  "required": ["title", "kind", "domain", "nodes"],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^(\\$schema|_.*)$": {
+      "description": "Reference to the schema or a comment; ignored."
+    }
+  },
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The panel's name in the library and the device editor; shown on the page with a frame." },
+    "kind": { "const": "flow" },
+    "domain": {
+      "enum": ["energy", "heating"],
+      "description": "Which role set the nodes come from: energy (pv, grid, battery, car, heatPump; the house in the middle is computed, what it uses in all, and a rest node beside the consumers what the measured ones leave over: give rest only a name, an icon, at or via) or heating, heating and hot water as hydraulics (the heatPump with its flow rate, flow and return; the branches circuit, showing the rooms asking (demand), and tank (its circulation shown on it), with draw, heatingRod and solarThermal under it, each joined by a pair of pipes; backupHeater and boiler beside the heat pump, the ventilation joined to it by a link of air; cooling too)."
+    },
+    "nodes": {
+      "type": "object",
+      "description": "By role: the Loxone values of each node the house has. A role left out is not drawn. Which roles and values a domain takes: docs/flow-panels.md.",
+      "propertyNames": { "enum": ["pv", "grid", "battery", "house", "rest", "car", "heatPump", "solarThermal", "heatingRod", "boiler", "backupHeater", "tank", "draw", "circuit", "ventilation"] },
+      "additionalProperties": { "$ref": "#/$defs/node" }
+    },
+    "consumers": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "Energy only: up to twenty-four more measured consumers beside car and heat pump (a sauna, a pool, a second wallbox), each with its meters; subtracted from the house's rest. With \"group\" a consumer hangs under another one (a kitchen with its stove and oven): the group shows its own meter and what its children leave over, or without a meter their sum.",
+      "items": { "$ref": "#/$defs/consumer" }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The grid the diagram is laid out on (width and height default to 300 × 200), and \"scale\", the size of every badge and its text: its shape follows the place it is for (landscape 300 × 200, the default; upright 200 × 300; square 240 × 240), and node positions and corners (via) are in its units. Badges and text keep their size in these units, so a larger grid makes them smaller in the drawing. The app enlarges it (keeping its shape) where a side has more nodes than it holds; house:check prints the stage used.",
+      "properties": {
+        "width": { "type": "number", "minimum": 120, "maximum": 2400 },
+        "height": { "type": "number", "minimum": 120, "maximum": 2400 },
+        "scale": { "type": "number", "minimum": 0.5, "maximum": 2, "description": "Badges and text this much larger (1.2) or smaller (0.8); the room they need, the lanes and house:check's warnings follow. Default 1." }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How thick the links are: a link's width grows with its power on a log scale up to the full width at \"max\" kW (default 10). With \"auto\" a higher flow seen while the app runs raises the reference to it. History ranges scale by the range's largest total instead.",
+      "properties": {
+        "max": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000, "description": "kW at full width." },
+        "auto": { "type": "boolean", "description": "A higher flow moves the reference up (until the app restarts)." },
+        "flowMax": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000, "description": "A heating diagram's pipes at full width at this flow rate (its unit; default 1500)." },
+        "airMax": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000, "description": "The ventilation's air link at full width at this air flow (its unit; default 300 m³/h)." }
+      }
+    },
+    "ranges": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["24h", "7d", "30d", "12m"] },
+      "description": "The history ranges a tap steps through after the live values; absent: all of them. A range shows only where the Miniserver keeps a counter's statistics."
+    }
+  },
+  "$defs": {
+    "icon": {
+      "description": "An icon: \"set:name\" (sets in src/model/iconSets.ts, e.g. \"fluent:sun\"; a bare name is Lucide), or with a colour (one-colour sets only) an object.",
+      "oneOf": [
+        { "type": "string", "pattern": "^([a-z][a-z0-9-]*:)?[a-z0-9]+(-[a-z0-9]+)*$" },
+        {
+          "type": "object",
+          "required": ["icon", "color"],
+          "additionalProperties": false,
+          "properties": {
+            "icon": { "type": "string", "pattern": "^([a-z][a-z0-9-]*:)?[a-z0-9]+(-[a-z0-9]+)*$" },
+            "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "#rrggbb" }
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Shown under the node; absent: the role's name in the app's language." },
+        "icon": { "$ref": "#/$defs/icon", "description": "Absent: the role's icon." },
+        "power": { "$ref": "#/$defs/power", "description": "What flows on the node's link: power in kW or W, one meter or several summed. Their counters give the totals of the history ranges." },
+        "level": { "$ref": "#/$defs/value", "description": "A level shown at the node (a battery's charge, the tank's temperature at the top); no history." },
+        "levelLow": { "$ref": "#/$defs/value", "description": "The tank's temperature at the bottom, the heating circuit's return; no history." },
+        "target": { "$ref": "#/$defs/value", "description": "The heating circuit's target flow temperature, shown beside its levels." },
+        "pump": { "$ref": "#/$defs/value", "description": "The heating circuit's pump (on above 0, or by activeWhen); stands for the circuit's active where that is not given, and then not while the tank is charged (one pump serving both through a valve)." },
+        "active": { "$ref": "#/$defs/value", "description": "A state that is on while the node works: a heating branch the heat pump serves (the circuit heating, the tank charging; its pipes flow), a heater or the draw-off without a meter (its link moves), the heat pump running (it turns red; without it, above 0.1 kW)." },
+        "flowRate": { "$ref": "#/$defs/value", "description": "The heat pump's volume flow (l/h, l/min or m³/h, as its format says): the pipes' width and speed, and with flow and return the heat it gives (1.163 kWh per m³ and K) and its COP against its power." },
+        "supply": { "$ref": "#/$defs/value", "description": "A flow temperature: the heat pump's, or a branch's own (after a mixer); shown on the branch's flow pipe." },
+        "return": { "$ref": "#/$defs/value", "description": "A return temperature: the heat pump's, or a branch's own; shown on the branch's return pipe." },
+        "cooling": { "$ref": "#/$defs/value", "description": "The heating circuit cools (on above 0, or by activeWhen); absent: it cools while more rooms ask for cold than for heat." },
+        "circulation": { "$ref": "#/$defs/value", "description": "The hot-water tank's circulation: a state (on above 0, or by activeWhen) or its meter (a W or kW format: runs above 2 W); while it runs a segment circles the tank's badge." },
+        "airFlow": { "$ref": "#/$defs/value", "description": "The ventilation's air flow (m³/h, or as its format says): the air link's width and the number at the node; it runs above 0 unless \"active\" says." },
+        "fanSpeed": { "$ref": "#/$defs/value", "description": "The ventilation's fan speed (Hz, % or rpm by its format; \"max\" its full speed, else 100, or 3000 rpm): its fan icon turns with it." },
+        "demand": { "$ref": "#/$defs/value", "description": "The heating circuit's rooms: the climate controller's state \"controls\", its list of room controllers and their demand; shown on the circuit as rooms heating or cooling of all." },
+        "at": { "$ref": "#/$defs/point", "description": "Where the node sits on the stage; absent: its role's place. house:check warns when badges or their text run into each other." },
+        "via": { "$ref": "#/$defs/via" },
+        "group": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$", "description": "Energy, car and heatPump only: the id of the consumer it belongs to (a group such as \"Laden\" with both wallboxes); its link runs there, the group counts it, and it keeps its own values (the car's charge, the heat pump's colour)." }
+      }
+    },
+    "consumer": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$", "description": "Unique within the panel." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "icon": { "$ref": "#/$defs/icon" },
+        "like": { "enum": ["car", "heatPump"], "description": "Drawn like that role, its icon and colour: a second wallbox like the car." },
+        "power": { "$ref": "#/$defs/power", "description": "Its meters, summed; absent only for a group (other consumers name it in \"group\"): then their sum." },
+        "group": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$", "description": "The id of the consumer it belongs to: its link runs there instead of to the hub." },
+        "at": { "$ref": "#/$defs/point" },
+        "via": { "$ref": "#/$defs/via" }
+      }
+    },
+    "power": {
+      "description": "One meter, or several whose powers (and counters) are summed.",
+      "oneOf": [
+        { "$ref": "#/$defs/value" },
+        { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/value" } }
+      ]
+    },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "description": "A point on the stage, in its units (origin top left).",
+      "properties": { "x": { "type": "number", "minimum": 0, "maximum": 4800 }, "y": { "type": "number", "minimum": 0, "maximum": 4800 } }
+    },
+    "via": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "The corners of the node's link to the hub, in order from the node, in stage units (the stage house:check prints, by default 300 × 200, origin top left; the hub in its middle); rounded by the app. Absent: the app routes it (straight where the node lines up with the hub, else two corners on a lane beside it). Keep each stretch horizontal or vertical; house:check prints where every node sits and what would look wrong.",
+      "items": {
+        "type": "object",
+        "required": ["x", "y"],
+        "additionalProperties": false,
+        "properties": { "x": { "type": "number", "minimum": 0, "maximum": 4800 }, "y": { "type": "number", "minimum": 0, "maximum": 4800 } }
+      }
+    },
+    "value": {
+      "type": "object",
+      "required": ["loxone"],
+      "additionalProperties": false,
+      "properties": {
+        "loxone": { "$ref": "#/$defs/loxoneAddress" },
+        "format": { "type": "string", "maxLength": 40, "description": "Loxone's format of the live value, copied from the structure file, e.g. \"%.2f kW\". Absent: the number as it is." },
+        "display": { "enum": ["number", "gauge", "bar"], "description": "How the node shows it: the number (default for power), a gauge (default for a level) or a bar; gauge and bar fill between min and max." },
+        "min": { "type": "number", "description": "Low end of a gauge or bar; default from the role (0)." },
+        "max": { "type": "number", "description": "High end of a gauge or bar; default from the role (100 for a battery, 70 for a tank)." },
+        "invert": { "type": "boolean", "description": "The value's sign is the other way round than the role expects (docs/flow-panels.md, Signs); swaps its counters too. For a state (pump, active, cooling): on and off swapped." },
+        "activeWhen": { "type": "string", "minLength": 1, "maxLength": 40, "description": "For a state given as text (a TextState such as \"Wärmepumpe Status\"): on while the text contains this, ignoring case." },
+        "counters": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Which of the control's statistics outputs count the positive and the negative direction; absent: \"total\" and \"totalNeg\" where the control keeps them.",
+          "properties": {
+            "positive": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]{0,31}$" },
+            "negative": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]{0,31}$" }
+          }
+        }
+      }
+    },
+    "loxoneAddress": {
+      "description": "A state of a Loxone control, as in datapoints.json: the control's UUID (uuidAction, a subcontrol with a suffix such as \"/AI1\") and the name of the state.",
+      "type": "object",
+      "required": ["control", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "control": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}(/[A-Za-z0-9]+)?$"
+        },
+        "state": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]{0,63}$" }
+      }
+    }
+  }
+}

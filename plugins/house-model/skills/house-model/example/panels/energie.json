@@ -1,0 +1,16 @@
+{
+  "title": "Energie",
+  "kind": "flow",
+  "domain": "energy",
+  "scale": { "max": 10, "auto": true },
+  "nodes": {
+    "pv": { "power": { "loxone": { "control": "1c0de0a0-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.2f kW" } },
+    "grid": { "power": { "loxone": { "control": "1c0de0a1-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.2f kW" } },
+    "battery": { "power": { "loxone": { "control": "1c0de0aa-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.2f kW" }, "level": { "loxone": { "control": "1c0de0a2-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f%%" } },
+    "car": { "name": "Wallbox", "power": { "loxone": { "control": "1c0de0a5-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.1f kW" } },
+    "heatPump": { "power": { "loxone": { "control": "1c0de0ab-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.2f kW" } }
+  },
+  "consumers": [
+    { "id": "waschmaschine", "name": "Waschmaschine", "icon": "washing-machine", "power": { "loxone": { "control": "1c0de05b-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f W" } }
+  ]
+}

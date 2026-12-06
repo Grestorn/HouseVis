@@ -1,0 +1,23 @@
+{
+  "title": "Strom",
+  "range": "24h",
+  "frameColor": "#4a5a7a",
+  "axes": { "left": { "unit": "kW", "decimals": 1 } },
+  "lines": [{ "value": 0, "color": "#6d7c96" }],
+  "series": [
+    { "name": "PV Dach", "color": "#ffd34d", "style": "area", "stack": "pv", "format": "%.2f kW", "source": { "kind": "loxone", "control": "1c0de0a8-0000-0000-ffffdec0de000000", "output": "actual" } },
+    { "name": "PV Carport", "color": "#ffa63d", "style": "area", "stack": "pv", "format": "%.2f kW", "source": { "kind": "loxone", "control": "1c0de0a9-0000-0000-ffffdec0de000000", "output": "actual" } },
+    { "name": "Netz", "color": "#9ab0d0", "format": "%.2f kW", "source": { "kind": "loxone", "control": "1c0de0a1-0000-0000-ffffdec0de000000", "output": "actual" } },
+    { "name": "Batterie", "color": "#6fd08c", "format": "%.2f kW", "source": { "kind": "loxone", "control": "1c0de0aa-0000-0000-ffffdec0de000000", "output": "actual" } },
+    { "name": "Wärmepumpe", "color": "#c58cff", "format": "%.2f kW", "source": { "kind": "loxone", "control": "1c0de0ab-0000-0000-ffffdec0de000000", "output": "actual" } },
+    { "name": "Verbrauch", "color": "#e6edf7", "dash": true, "format": "%.2f kW", "source": {
+      "kind": "sum",
+      "of": [
+        { "kind": "loxone", "control": "1c0de0a8-0000-0000-ffffdec0de000000", "output": "actual" },
+        { "kind": "loxone", "control": "1c0de0a9-0000-0000-ffffdec0de000000", "output": "actual" },
+        { "kind": "loxone", "control": "1c0de0a1-0000-0000-ffffdec0de000000", "output": "actual" },
+        { "kind": "loxone", "control": "1c0de0aa-0000-0000-ffffdec0de000000", "output": "actual" }
+      ]
+    } }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://housevis.local/schema/chart.schema.json",
+  "title": "HouseVis: history chart",
+  "description": "A history chart of the library (charts/<id>.json, the file name is its id), placed on pages by a \"chart\" component in devices.json. Values over a rolling time window (24 hours, 7 days, 30 days, 12 months, 5 years; a selector in the top right corner, a swipe moves back and forth in time, a double tap zooms into the next shorter window): one or more series as lines, stacked areas or bars (an amount per hour, day, week, month or year, stacked or side by side) on up to two value axes, from the Miniserver's statistics or Stats4Lox, or sums of those. See docs/charts.md.",
+  "type": "object",
+  "required": ["title", "series"],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^(\\$schema|_.*)$": {
+      "description": "Reference to the schema or a comment; ignored."
+    }
+  },
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The chart's name in the library and the device editor; shown in its top left corner." },
+    "range": { "$ref": "#/$defs/range", "description": "The window the chart opens with; default 24h (or the first it offers)." },
+    "ranges": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/range" },
+      "description": "The windows its selector offers; absent: 24h to 12m, and 5y as well when the chart has bars. A window shows only what the source recorded."
+    },
+    "bars": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "What one bar stands for in each window, where it is not the default (24h: hour, 7d: day, 30d: day, 12m: month, 5y: year). A chart with bars shows whole periods: its window ends with the current hour, day, week, month or year (so far) and reaches back as many as the window holds; at most 400 bars.",
+      "properties": {
+        "24h": { "$ref": "#/$defs/period" },
+        "7d": { "$ref": "#/$defs/period" },
+        "30d": { "$ref": "#/$defs/period" },
+        "12m": { "$ref": "#/$defs/period" },
+        "5y": { "$ref": "#/$defs/period" }
+      }
+    },
+    "alignment": { "const": "rolling", "description": "Windows end now (or where the user swiped to) and reach back their length. The only kind yet." },
+    "frameColor": { "$ref": "#/$defs/color", "description": "The frame's border when the page frames the chart; absent: the app's frame colour." },
+    "gridColor": { "$ref": "#/$defs/color", "description": "The grid's lines; absent: a dim blue-grey." },
+    "background": { "$ref": "#/$defs/color", "description": "Behind the plot; absent: the frame's plate (or transparent without a frame)." },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The value scales: left (every series by default) and right next to the plot, left2 and right2 outside them.",
+      "properties": {
+        "left": { "$ref": "#/$defs/axis" },
+        "right": { "$ref": "#/$defs/axis" },
+        "left2": { "$ref": "#/$defs/axis", "description": "A second scale on the left, outside \"left\" (needs a series on \"left\")." },
+        "right2": { "$ref": "#/$defs/axis", "description": "A second scale on the right, outside \"right\" (needs a series on \"right\"): a third unit, e.g. a price beside a cost." }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "Horizontal reference lines: zero, a set point, a threshold.",
+      "items": {
+        "type": "object",
+        "required": ["value", "color"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "number" },
+          "axis": { "enum": ["left", "right", "left2", "right2"], "description": "The scale it is drawn on; default left." },
+          "color": { "$ref": "#/$defs/color" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 30 }
+        }
+      }
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "The values drawn, in order (a stack's first is at the bottom).",
+      "items": { "$ref": "#/$defs/series" }
+    }
+  },
+  "$defs": {
+    "range": { "enum": ["24h", "7d", "30d", "12m", "5y"] },
+    "period": { "enum": ["hour", "day", "week", "month", "year"], "description": "A local calendar hour, day, week (Monday to Sunday), month or year." },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "#rrggbb" },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An axis' ends: fixed by min and max, or following the data (autoMin, autoMax, or no value given), rounded out to the next tick. With auto and a value, the value is used while there is no data.",
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "autoMin": { "type": "boolean" },
+        "autoMax": { "type": "boolean" },
+        "unit": { "type": "string", "maxLength": 12, "description": "Written at the axis; absent: the unit of its first series' format." },
+        "decimals": { "type": "integer", "minimum": 0, "maximum": 4, "description": "Decimals of the axis' numbers; absent: as many as the step needs." }
+      }
+    },
+    "series": {
+      "type": "object",
+      "required": ["name", "color", "source"],
+      "additionalProperties": false,
+      "if": { "properties": { "style": { "const": "bar" } }, "required": ["style"] },
+      "then": { "required": ["amount"] },
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "In the legend and the crosshair's values." },
+        "color": { "$ref": "#/$defs/color" },
+        "axis": { "enum": ["left", "right", "left2", "right2"], "description": "The scale: left and right next to the plot, left2 and right2 outside them (a third and fourth unit). Default left." },
+        "style": { "enum": ["line", "area", "bar"], "description": "A line (default), a filled area down to zero (or to the series below it in a stack), or a bar per period (\"bars\") with its amount (\"amount\")." },
+        "amount": {
+          "enum": ["delta", "integral", "mean"],
+          "description": "A bar's amount per period, required for bars: \"delta\" what a counter went up by (a Meter's \"total\" or \"totalNeg\" in kWh; the Miniserver's own differences), \"integral\" a rate's average times the hours (a power in kW gives kWh, l/h gives l), \"mean\" the period's average (a daily mean temperature)."
+        },
+        "fill": { "type": "number", "minimum": 0, "maximum": 1, "description": "The filling's opacity of an area or a bar, 0 to 1; the outline is the series' colour. Absent: 0.35 for an area, none for a bar (the outline only)." },
+        "stack": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,19}$", "description": "Series with the same key are stacked, in their order: positive values on top of each other, negative ones below zero. A stack stays on one axis and is all bars or none. Bars without a common stack stand side by side in each period." },
+        "invert": { "type": "boolean", "description": "The sign swapped: export drawn below zero, say." },
+        "dash": { "type": "boolean", "description": "A dashed line (a set point beside its actual value); lines and areas only." },
+        "format": { "type": "string", "maxLength": 40, "description": "printf-style as in datapoints.json (\"%.1f°C\", \"%.2f kW\"): the crosshair's values and the axis' unit." },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "source": {
+      "description": "Where the values come from: the Miniserver's statistics (\"loxone\"), Stats4Lox on a LoxBerry (\"stats4lox\"), or a sum of those (\"sum\"); other kinds may come.",
+      "oneOf": [
+        { "$ref": "#/$defs/loxoneSource" },
+        { "$ref": "#/$defs/stats4loxSource" },
+        {
+          "type": "object",
+          "required": ["kind", "of"],
+          "additionalProperties": false,
+          "description": "A computed series: per bucket the sum of \"of\" minus the sum of \"minus\" (a household's appliances as one, the rest of the consumption: the total minus every metered consumer). Each source is bridged over its own gaps first (not a counter's \"delta\"); a bucket without any of \"of\" has no value, a missing source otherwise counts as zero. At most 24 sources together.",
+          "properties": {
+            "kind": { "const": "sum" },
+            "of": { "type": "array", "minItems": 1, "maxItems": 24, "items": { "$ref": "#/$defs/singleSource" }, "description": "The sources added." },
+            "minus": { "type": "array", "minItems": 1, "maxItems": 23, "items": { "$ref": "#/$defs/singleSource" }, "description": "The sources subtracted." }
+          }
+        }
+      ]
+    },
+    "singleSource": {
+      "description": "One source: the Miniserver's statistics or Stats4Lox.",
+      "oneOf": [{ "$ref": "#/$defs/loxoneSource" }, { "$ref": "#/$defs/stats4loxSource" }]
+    },
+    "loxoneSource": {
+      "type": "object",
+      "required": ["kind", "control", "output"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "loxone" },
+        "control": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$",
+          "description": "The control's uuid (uuidAction), never a subcontrol's: statistics belong to the control."
+        },
+        "output": {
+          "type": "string",
+          "pattern": "^(?:[A-Za-z][A-Za-z0-9]{0,31}|[0-9]{1,3})$",
+          "description": "Statistics V2: the data point's output (a Meter's \"actual\"). Legacy statistics: the output's id as text (a room controller's \"0\" temperature, \"2\" humidity). loxone_controls / loxone:inventory name them."
+        }
+      }
+    },
+    "stats4loxSource": {
+      "type": "object",
+      "required": ["kind", "control", "field"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "stats4lox" },
+        "control": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$",
+          "description": "The control's uuid, as Stats4Lox tags its measurements (docs/stats4lox.md). Which LoxBerry is the device's setting (menu \"Stats4Lox …\"), not the chart's."
+        },
+        "field": {
+          "type": "string",
+          "pattern": "^[\\p{L}\\p{N}_.\\- ]{1,64}$",
+          "description": "The field Stats4Lox records: \"Default\" the main value, others by the block's output (\"Mrc\", \"AQ\"). loxone_controls names them once Stats4Lox is set up."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Heizung und Warmwasser",
+  "kind": "flow",
+  "domain": "heating",
+  "stage": { "width": 320, "height": 376 },
+  "scale": { "airMax": 250 },
+  "nodes": {
+    "heatPump": {
+      "power": { "loxone": { "control": "1c0de0ab-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.2f kW" },
+      "flowRate": { "loxone": { "control": "1c0de0b6-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f l/h" },
+      "supply": { "loxone": { "control": "1c0de0b2-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.1f°" },
+      "return": { "loxone": { "control": "1c0de0b3-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.1f°" }
+    },
+    "circuit": {
+      "pump": { "loxone": { "control": "1c0de0b4-0000-0000-ffffdec0de000000", "state": "active" } },
+      "demand": { "loxone": { "control": "1c0de001-0000-0000-ffffdec0de000000", "state": "controls" } }
+    },
+    "tank": {
+      "active": { "loxone": { "control": "1c0de0b5-0000-0000-ffffdec0de000000", "state": "active" } },
+      "level": { "loxone": { "control": "1c0de0ae-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f°" },
+      "levelLow": { "loxone": { "control": "1c0de0af-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f°", "display": "number" },
+      "circulation": { "loxone": { "control": "1c0de0b7-0000-0000-ffffdec0de000000", "state": "active" } }
+    },
+    "draw": { "power": { "loxone": { "control": "1c0de0b1-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.1f kW" } },
+    "heatingRod": { "power": { "loxone": { "control": "1c0de0ad-0000-0000-ffffdec0de000000", "state": "actual" }, "format": "%.1f kW" } },
+    "ventilation": {
+      "airFlow": { "loxone": { "control": "1c0de0b8-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f m³/h" },
+      "fanSpeed": { "loxone": { "control": "1c0de0b9-0000-0000-ffffdec0de000000", "state": "value" }, "format": "%.0f Hz", "max": 36 }
+    }
+  }
+}

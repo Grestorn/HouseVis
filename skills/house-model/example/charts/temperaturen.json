@@ -1,0 +1,15 @@
+{
+  "title": "Temperaturen",
+  "range": "7d",
+  "gridColor": "#2a3346",
+  "axes": {
+    "left": { "min": 18, "max": 24, "autoMin": true, "autoMax": true, "unit": "°C" },
+    "right": { "min": -5, "max": 25, "autoMin": true, "autoMax": true, "unit": "°C außen" }
+  },
+  "series": [
+    { "name": "Wohnen/Essen", "color": "#ffb454", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de003-0000-0000-ffffdec0de000000", "output": "0" } },
+    { "name": "Kind 1", "color": "#7ad38f", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de00a-0000-0000-ffffdec0de000000", "output": "0" } },
+    { "name": "Bad", "color": "#ff7aa8", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de009-0000-0000-ffffdec0de000000", "output": "0" } },
+    { "name": "Außen", "color": "#7fb4ff", "axis": "right", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de05f-0000-0000-ffffdec0de000000", "output": "0" } }
+  ]
+}
