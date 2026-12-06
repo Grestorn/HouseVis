@@ -69,7 +69,9 @@ Nach Änderungen am PC erneut exportieren und einlesen.
 in die App). Liegt die Datei in einem Ordner, den ein
 Sync-Programm wie QFile Pro mit dem PC oder NAS abgleicht, genügt am PC das Exportieren dorthin.
 Eine Datei, die sich nicht einlesen lässt (z. B. noch halb übertragen), ändert nichts; die App
-versucht es bei der nächsten Änderung wieder. Geteilte oder mit HouseVis geöffnete Dateien werden
+versucht es bei der nächsten Änderung wieder. Unter **Konfiguration laden …** steht im Menü, was
+gerade geladen ist: Gerät, beobachtete Datei und Zeit des Exports, z. B. „Tablet Bad ·
+Tablet-Bad.housevis · 06.12.26, 09:22“. Geteilte oder mit HouseVis geöffnete Dateien werden
 nicht beobachtet.
 
 Weiter: [2 – Das Hausmodell erstellen](2-hausmodell.md)

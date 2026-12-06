@@ -113,7 +113,7 @@
         },
         "components": {
           "type": "array",
-          "description": "What the page shows, each placed in percent of the page: views, and optionally a clock, a date, data panels and cameras.",
+          "description": "What the page shows, each placed in percent of the page: views, and optionally a clock, a date, data panels, cameras and diagrams from the panel library.",
           "items": { "$ref": "#/$defs/component" }
         },
         "weather": {
@@ -143,8 +143,43 @@
     "component": {
       "type": "object",
       "required": ["type"],
-      "properties": { "type": { "enum": ["view", "clock", "date", "panel", "camera"] } },
-      "oneOf": [{ "$ref": "#/$defs/viewComponent" }, { "$ref": "#/$defs/widgetComponent" }, { "$ref": "#/$defs/panelComponent" }, { "$ref": "#/$defs/cameraComponent" }]
+      "properties": { "type": { "enum": ["view", "clock", "date", "panel", "camera", "diagram", "chart"] } },
+      "oneOf": [
+        { "$ref": "#/$defs/viewComponent" },
+        { "$ref": "#/$defs/widgetComponent" },
+        { "$ref": "#/$defs/panelComponent" },
+        { "$ref": "#/$defs/cameraComponent" },
+        { "$ref": "#/$defs/diagramComponent" },
+        { "$ref": "#/$defs/chartComponent" }
+      ]
+    },
+    "chartComponent": {
+      "type": "object",
+      "description": "A history chart of the library (charts/<id>.json, docs/charts.md); drawn over the page's views like a data panel. A page may hold several, each chart once.",
+      "required": ["type", "chart", "area"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "chart" },
+        "chart": { "$ref": "#/$defs/id", "description": "Id of a chart in charts/." },
+        "area": { "$ref": "#/$defs/area" },
+        "frame": { "type": "boolean", "description": "Drawn on a plate (\"background\") with a border (the chart's frame colour)." },
+        "background": { "$ref": "#/$defs/background" },
+        "title": { "type": "boolean", "description": "The chart's title in its head; default true." }
+      }
+    },
+    "diagramComponent": {
+      "type": "object",
+      "description": "A panel of the library (panels/<id>.json), e.g. a flow diagram (docs/flow-panels.md); drawn over the page's views like a data panel. A page may hold several, each panel once.",
+      "required": ["type", "panel", "area"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "diagram" },
+        "panel": { "$ref": "#/$defs/id", "description": "Id of a panel in panels/." },
+        "area": { "$ref": "#/$defs/area" },
+        "frame": { "type": "boolean", "description": "Drawn on a plate (\"background\") with a border." },
+        "background": { "$ref": "#/$defs/background" },
+        "title": { "type": "boolean", "description": "The panel's title in the top left corner; default: as \"frame\"." }
+      }
     },
     "cameraComponent": {
       "type": "object",
@@ -174,8 +209,19 @@
           "enum": ["horizontal", "vertical"],
           "description": "The entries next to each other (horizontal, the default) or one below the other."
         },
-        "frame": { "type": "boolean", "description": "Drawn on a dark plate with a border." },
+        "frame": { "type": "boolean", "description": "Drawn on a plate (\"background\") with a border." },
+        "background": { "$ref": "#/$defs/background" },
         "entries": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/panelEntry" } }
+      }
+    },
+    "background": {
+      "type": "object",
+      "description": "The plate behind the component while \"frame\" is on; default a dark blue at 0.62.",
+      "required": ["color", "opacity"],
+      "additionalProperties": false,
+      "properties": {
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "#rrggbb" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "description": "0 transparent to 1 solid." }
       }
     },
     "panelEntry": {

@@ -13,7 +13,7 @@
 |---|---|
 | Eine Wand, das Dach oder ein anderes Geschoss verdeckt den Blick in einen Raum | Menü → **Ansichten bearbeiten …**: den Raum unter **Aktive Räume** anhaken (seine Wände zur Kamera werden durchsichtig). Immer noch verdeckt: die Wand im Bild anklicken (**Angezeigte Elemente**) → durchsichtig oder ausgeblendet. Dach oder oberes Geschoss: unter **Angezeigte Elemente** den Haken entfernen oder mit einem **Schalter** versehen. |
 | Ein Raum zeigt keine Temperatur und kein Licht | Er muss in dieser Ansicht ein **aktiver Raum** sein und Loxone zugeordnet (Claude bitten, ihn zuzuordnen). |
-| Beschriftungen überlappen oder verdecken das Haus | Die Kamera etwas drehen oder weniger Räume in dieser Ansicht aktiv machen; unter **Werte und Beschriftungen** lassen sich die Werte ausblenden. |
+| Beschriftungen überlappen oder verdecken das Haus | Die Kamera etwas drehen oder weniger Räume in dieser Ansicht aktiv machen; unter **Zustandsanzeigen** lassen sich Klimapanel oder Statussymbole ausblenden oder die Temperatur kleiner als Thermometer oder Balken zeigen, unter **Darstellung** die Raumnamen. |
 | Ein Raum fehlt in der Liste der aktiven Räume | Ein Stockwerk oder eine Gruppe, die unter **Angezeigte Elemente** nicht angehakt ist, verbirgt ihn; erst wieder anhaken. |
 | Die Seite ist leer oder sagt „Dieses Gerät zeigt keine Ansicht" | Menü → **Geräte / Seiten bearbeiten …**: eine Ansicht auf die Seite legen. |
 

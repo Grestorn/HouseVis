@@ -5,6 +5,76 @@
 What changed for you in each version. Update the plugin together with the app (`/plugin marketplace update
 housevis`, [chapter 2](2-house-model.md)).
 
+## 1.1.0
+
+**Important for the tablet:** a configuration with a diagram, a chart or a view with a bar, thermometer or tinted floor does not load in an app from before
+1.1.0. Update the Android app together with the Windows app before you export it.
+
+**Diagrams and charts**
+- **Energy flow, heating and hot water as a diagram:** the house in the middle with PV, grid,
+  battery, wallbox and heat pump, the flows moving, HouseVis working out the house's own use; or
+  the heat pump with the heating circuit and the hot water tank, joined by flow and return pipes,
+  with flow rate, heat output and COP. A tap shows what flowed in 24 hours, 7 and 30 days and 12 months, from the Miniserver's
+  statistics. The house assistant makes them, the device editor puts them on a page, **Diagrams …**
+  in the menu shows them all, a tap on one shows it large. The demo house has an "Energie" page.
+- **More in the diagrams:** up to 24 consumers, in groups too (e.g. two wallboxes under
+  "Charging"); what the measured consumers leave unexplained shows as an "Other" node. The heat
+  pump glows red while it runs, and the heating diagram shows the ventilation too, with its air
+  flow and fan speed.
+- **Charts:** values over time from the Miniserver's statistics, as lines or stacked areas on up to
+  two scales, e.g. the room temperatures or PV, grid and battery. Choose a day, week, month or year,
+  swipe back in time, double tap to zoom in, tap for the values. The house assistant makes them,
+  **Charts …** in the menu shows them all; the demo house has a "Zeitreihen" page.
+- **Values from Stats4Lox:** charts also show what Stats4Lox records on the LoxBerry. Set it up once
+  on each device under **Stats4Lox …**; HouseVis stores only the password of a user of its own that
+  may only read.
+- **Bars in charts:** amounts per hour, day, week, month or year, e.g. kWh per day from the meters,
+  stacked or side by side, with an outline and an optional filling; and the **5 years** period. The
+  demo house has a "Bilanz" page.
+- **Computed series and dashed lines in charts:** a series can add up several meters (the household
+  appliances as one) or subtract them from a total (the consumption no meter measures), as in
+  Grafana; a set point can be drawn dashed beside its actual value; a third and fourth unit get a scale of
+  their own outside the first ones.
+
+**Device editor**
+- **Export device …** works with unsaved changes too and asks whether to save them first.
+- **Export all devices:** every device exported before goes to its file again in one click.
+- An export no longer overwrites another device's file; on the tablet the menu shows under **Load
+  configuration …** which device is loaded from which file.
+- Elements on a page can be as small as 2 % of the page (was 5 %), e.g. a thin data panel.
+- **Reload from the Miniserver** in the data point list: blocks just added in Loxone Config, without
+  reconnecting.
+- **Background of your choice:** data panels, diagrams and charts with their own background color and
+  opacity; the title turns on and off on its own.
+- **Diagrams keep their shape** when resized by their handles; with Shift held, freely.
+- **Copy pages into portrait:** copying to a device with separate landscape and portrait pages lets
+  you choose the format (or both), on the same device too; the question before overwriting names it.
+
+**View editor**
+- **Laid out like the device editor:** views, camera and settings on the left, the chosen setting
+  next to them, the buttons across the bottom.
+- **New view** with **+**; copy and delete right next to each view in the list.
+- **Climate panel, status icons and room names** can each be hidden per view (the first two under
+  **Status displays**, the names under **Appearance**), saved with the view (until now a switch
+  for the editor only).
+- **Temperature without numbers:** per view as a **bar**, **thermometer** or **tinted floor**
+  instead of the climate panel, on a fixed scale from blue to red, the tick at the target; a tap
+  shows the climate panel. The icons for mode, heating and cooling can be hidden separately.
+- **Presence pulse** per view: stronger, weaker or off; like the colour of open windows and doors it is under **Status displays**.
+
+**House assistant**
+- The assistant's panel is now on the left, its buttons run across the bottom like in the
+  editors; the main menu is hidden while it is open.
+
+**Menu**
+- The devices are in a submenu under **Device: …** instead of each one in the menu.
+- Views, diagrams and charts are sorted by title everywhere.
+
+**Fixes**
+- **Tablet and phone:** a refused configuration file with a long list of errors no longer covers the
+  screen: the list scrolls, the notice can be closed, and the menu opens over it to choose another file.
+- **Tablet:** the Loxone page no longer slides up now and then, hiding its header.
+
 ## 1.0.0
 
 The first version for everyone: the downloads are now freely available on

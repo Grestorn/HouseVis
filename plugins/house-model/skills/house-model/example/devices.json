@@ -31,6 +31,17 @@
           },
           { "id": "obergeschoss", "title": "Obergeschoss", "icon": "bed-double", "components": [{ "type": "view", "view": "obergeschoss", "area": { "x": 0, "y": 0, "width": 100, "height": 100 } }] },
           { "id": "aussen", "title": "Außen", "icon": "trees", "components": [{ "type": "view", "view": "aussen", "area": { "x": 0, "y": 0, "width": 100, "height": 100 } }], "weather": true },
+          { "id": "energie", "title": "Energie", "icon": "zap", "components": [
+              { "type": "diagram", "panel": "energie", "area": { "x": 2, "y": 9, "width": 48, "height": 88 }, "frame": true },
+              { "type": "diagram", "panel": "heizung", "area": { "x": 51, "y": 9, "width": 47, "height": 88 }, "frame": true }
+            ] },
+          { "id": "verlaeufe", "title": "Zeitreihen", "icon": "chart-line", "components": [
+              { "type": "chart", "chart": "strom", "area": { "x": 2, "y": 9, "width": 96, "height": 43 }, "frame": true },
+              { "type": "chart", "chart": "temperaturen", "area": { "x": 2, "y": 54, "width": 96, "height": 43 }, "frame": true }
+            ] },
+          { "id": "bilanz", "title": "Bilanz", "icon": "chart-column", "components": [
+              { "type": "chart", "chart": "energie", "area": { "x": 2, "y": 9, "width": 96, "height": 88 }, "frame": true }
+            ] },
           { "id": "haustuer", "title": "Haustür", "icon": "cctv", "components": [
               { "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 3, "y": 9, "width": 94, "height": 88 }, "live": true, "frame": true }
             ] },
@@ -58,6 +69,17 @@
                 ] }
             ] },
           { "id": "obergeschoss", "title": "Obergeschoss", "icon": "bed-double", "components": [{ "type": "view", "view": "obergeschoss", "area": { "x": 0, "y": 0, "width": 100, "height": 100 } }] },
+          { "id": "energie", "title": "Energie", "icon": "zap", "components": [
+              { "type": "diagram", "panel": "energie", "area": { "x": 2, "y": 9, "width": 48, "height": 88 }, "frame": true },
+              { "type": "diagram", "panel": "heizung", "area": { "x": 51, "y": 9, "width": 47, "height": 88 }, "frame": true }
+            ] },
+          { "id": "verlaeufe", "title": "Zeitreihen", "icon": "chart-line", "components": [
+              { "type": "chart", "chart": "strom", "area": { "x": 2, "y": 9, "width": 96, "height": 43 }, "frame": true },
+              { "type": "chart", "chart": "temperaturen", "area": { "x": 2, "y": 54, "width": 96, "height": 43 }, "frame": true }
+            ] },
+          { "id": "bilanz", "title": "Bilanz", "icon": "chart-column", "components": [
+              { "type": "chart", "chart": "energie", "area": { "x": 2, "y": 9, "width": 96, "height": 88 }, "frame": true }
+            ] },
           { "id": "haustuer", "title": "Haustür", "icon": "cctv", "components": [
               { "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 3, "y": 9, "width": 94, "height": 88 }, "live": true, "frame": true }
             ] },

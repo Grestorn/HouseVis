@@ -141,8 +141,9 @@ Lageplans (*„Der Garten fällt nach Süden um 1,30 m ab"*), mit einer Terrasse
 der in den Hang gesetzt ist; Terrassen, Wege, Lichtschächte und Wintergärten dürfen jede Form
 haben, auch schräg. Links
 neben dem Assistenten
-siehst du das Haus mit jeder Änderung: oben wählst du eine deiner Ansichten, solange ein neuer Raum
-noch in keiner Ansicht offen ist auch **Ganzes Haus** (alle Räume offen); ziehen dreht, das
+siehst du das Haus mit jeder Änderung: oben wählst du unter **Ansichten** eine deiner Ansichten,
+solange ein neuer Raum noch in keiner Ansicht offen ist auch **Ganzes Haus** (alle Räume offen),
+unter **Schaubilder** ein Schaubild oder unter **Zeitreihen** eine Zeitreihe (neue zeigt der Assistent sofort); ziehen dreht, das
 Mausrad zoomt, **Zurück zur Ansicht** stellt die Kamera zurück. Gespeichert wird dabei nichts an
 den Ansichten. Bilder, die Claude sich ansieht (Planausschnitte, gerenderte Ansichten), stehen im
 Gespräch unter der Zeile; ein Klick vergrößert sie. Beim ersten Speichern eines neuen Hauses legt

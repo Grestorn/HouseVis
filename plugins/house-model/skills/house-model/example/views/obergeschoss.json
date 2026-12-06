@@ -2,6 +2,7 @@
   "title": "Obergeschoss",
   "camera": { "azimuth": 200, "elevation": 45 },
   "fill": 0.88,
+  "show": { "climate": "bar" },
   "rooms": ["eltern", "bad", "flur-og", "kind-1", "kind-2", "studio", "bad-eltern"],
   "floors": ["og"],
   "roofs": { "main": "hidden" },

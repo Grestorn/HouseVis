@@ -69,6 +69,8 @@ it changes, the app reads it in again by itself (checked every 30 seconds and wh
 the app). If the file lies in a folder that a sync app
 such as QFile Pro keeps in step with the PC or a NAS, exporting there on the PC is all it takes. A
 file that cannot be read in (e.g. still half copied) changes nothing; the app tries again at its
-next change. Files shared to HouseVis or opened with it are not watched.
+next change. Under **Load configuration …** the menu shows what is loaded: the device, the watched
+file and when it was exported, e.g. "Tablet Bad · Tablet-Bad.housevis · 12/6/26, 9:22 AM". Files
+shared to HouseVis or opened with it are not watched.
 
 Next: [2 – Creating the house model](2-house-model.md)

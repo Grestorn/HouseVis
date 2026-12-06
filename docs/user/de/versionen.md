@@ -5,6 +5,85 @@
 Was sich in jeder Version für dich geändert hat. Das Plugin mit der App zusammen aktualisieren
 (`/plugin marketplace update housevis`, [Kapitel 2](2-hausmodell.md)).
 
+## 1.1.0
+
+**Wichtig fürs Tablet:** eine Konfiguration mit einem Schaubild, einer Zeitreihe oder einer Ansicht mit Balken, Thermometer oder eingefärbtem Boden lädt nicht in einer App vor 1.1.0.
+Aktualisiere die Android-App zusammen mit der Windows-App, bevor du sie exportierst.
+
+**Schaubilder und Zeitreihen**
+- **Energiefluss, Heizung und Warmwasser als Schaubild:** das Haus in der Mitte mit PV, Netz,
+  Batterie, Wallbox und Wärmepumpe, die Flüsse in Bewegung, den Verbrauch des Hauses rechnet
+  HouseVis selbst aus; oder die Wärmepumpe mit Heizkreis und Warmwasserspeicher über Vor- und
+  Rücklauf, mit Volumenstrom, Wärmeleistung und COP. Ein Tippen zeigt, was in 24 Stunden, 7 und 30 Tagen und 12 Monaten
+  geflossen ist, aus der Statistik des Miniservers. Der Haus-Assistent legt sie an, im
+  Geräte-Editor kommen sie auf eine Seite, **Schaubilder …** im Menü zeigt alle, ein Tippen auf
+  eines zeigt es groß. Das Demo-Haus hat
+  eine Seite „Energie“.
+- **Mehr in den Schaubildern:** bis zu 24 Verbraucher, auch in Gruppen (z. B. zwei Wallboxen unter
+  „Laden“); was die gemessenen Verbraucher nicht erklären, zeigt ein Knoten „Sonstiges“. Die
+  Wärmepumpe leuchtet rot, solange sie läuft, und das Heizungs-Schaubild zeigt auch die Lüftung mit
+  Luftmenge und Lüfterstufe.
+- **Zeitreihen:** Werte über die Zeit aus der Statistik des Miniservers, als Linien oder gestapelte
+  Flächen an bis zu zwei Skalen, z. B. die Raumtemperaturen oder PV, Netz und Batterie. Tag, Woche,
+  Monat oder Jahr wählen, wischen geht in der Zeit zurück, Doppeltippen vergrößert, Tippen zeigt die
+  Werte. Der Haus-Assistent legt sie an, **Zeitreihen …** im Menü zeigt alle; das Demo-Haus hat eine
+  Seite „Zeitreihen“.
+- **Werte aus Stats4Lox:** Zeitreihen zeigen auch, was Stats4Lox auf dem LoxBerry aufzeichnet.
+  Einmal pro Gerät unter **Stats4Lox …** einrichten; HouseVis speichert nur das Passwort eines
+  eigenen Benutzers, der nur lesen darf.
+- **Balken in Zeitreihen:** Mengen je Stunde, Tag, Woche, Monat oder Jahr, z. B. kWh pro Tag aus
+  den Zählern, gestapelt oder nebeneinander, mit Umriss und wahlweise gefüllt; dazu der Zeitraum
+  **5 Jahre**. Das Demo-Haus hat eine Seite „Bilanz“.
+- **Berechnete Reihen und gestrichelte Linien in Zeitreihen:** eine Reihe kann mehrere Zähler
+  zusammenzählen (die Haushaltsgeräte als eine) oder von einer Summe abziehen (den Verbrauch, den
+  kein Zähler misst), wie in Grafana; ein Sollwert lässt sich gestrichelt neben dem Istwert zeichnen; eine dritte und vierte Einheit
+  bekommt eine eigene Skala außen neben der ersten.
+
+**Geräte-Editor**
+- **Gerät exportieren …** ist auch bei ungespeicherten Änderungen bedienbar und fragt, ob vorher
+  gespeichert werden soll.
+- **Alle Geräte exportieren:** jedes schon einmal exportierte Gerät mit einem Klick wieder in seine
+  Datei.
+- Der Export überschreibt nicht mehr die Datei eines anderen Geräts; auf dem Tablet zeigt das Menü
+  unter **Konfiguration laden …**, welches Gerät aus welcher Datei geladen ist.
+- Elemente auf einer Seite dürfen bis zu 2 % der Seite klein sein (bisher 5 %), z. B. ein flaches Datenpanel.
+- **Neu vom Miniserver laden** in der Datenpunkt-Liste: gerade in Loxone Config angelegte Bausteine,
+  ohne neu zu verbinden.
+- **Hintergrund nach Wahl:** Datenpanels, Schaubilder und Zeitreihen mit eigener Farbe und Deckkraft des
+  Hintergrunds; der Titel lässt sich unabhängig davon ein- und ausschalten.
+- **Schaubilder behalten ihre Form,** wenn sie an den Griffen größer oder kleiner gezogen werden; mit
+  der Umschalttaste frei.
+- **Seiten ins Hochformat kopieren:** beim Kopieren auf ein Gerät mit getrennten Seiten für Quer- und
+  Hochformat wählst du das Format (oder beide), auch auf demselben Gerät; die Rückfrage vor dem
+  Überschreiben nennt es.
+
+**Ansichten-Editor**
+- **Aufgebaut wie der Geräte-Editor:** links Ansichten, Kamera und Einstellungen, daneben die
+  gewählte Einstellung, die Knöpfe über die ganze Breite unten.
+- **Neue Ansicht** mit **+**; Kopieren und Löschen direkt neben jeder Ansicht in der Liste.
+- **Klimapanel, Statussymbole und Raumnamen** lassen sich je Ansicht ausblenden (die ersten beiden
+  unter **Zustandsanzeigen**, die Namen unter **Darstellung**) und werden mit der Ansicht
+  gespeichert (bisher ein Schalter nur für den Editor).
+- **Temperatur ohne Zahlen:** je Ansicht als **Balken**, **Thermometer** oder **eingefärbter
+  Boden** statt des Klimapanels, auf einer festen Skala von Blau bis Rot, der Strich beim Soll;
+  antippen zeigt das Klimapanel. Die Symbole für Modus, Heizen und Kühlen lassen sich getrennt
+  ausblenden.
+- **Pulsieren bei Anwesenheit** je Ansicht stärker, schwächer oder aus; es steht wie die Farbe offener Fenster und Türen unter **Zustandsanzeigen**.
+
+**Haus-Assistent**
+- Der Bereich des Assistenten steht jetzt links, seine Knöpfe laufen wie in den Editoren über die
+  ganze Breite unten; das Hauptmenü ist ausgeblendet, solange er offen ist.
+
+**Menü**
+- Die Geräte stehen in einem Untermenü unter **Gerät: …** statt einzeln im Menü.
+- Ansichten, Schaubilder und Zeitreihen sind überall nach Titel sortiert.
+
+**Korrekturen**
+- **Tablet und Handy:** eine abgelehnte Konfigurationsdatei mit langer Fehlerliste verdeckt nicht mehr
+  den Bildschirm: die Liste scrollt, der Hinweis lässt sich schließen, und das Menü öffnet sich darüber,
+  um eine andere Datei zu wählen.
+- **Tablet:** die Loxone-Seite rutscht nicht mehr gelegentlich nach oben, sodass ihre Kopfzeile verschwand.
+
 ## 1.0.0
 
 Die erste Version für alle: die Downloads liegen jetzt frei zugänglich auf

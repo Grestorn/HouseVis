@@ -78,6 +78,7 @@ the user calls them.
 | `<model folder>/datapoints.json` | skill | Loxone mapping (block 7) |
 | `<model folder>/devices.json`, `views/` | `house:check --views` | eight check views |
 | `<model folder>/playbacks/<id>.json` | skill (block 11) | playbacks for the app's "Vorführungen …" panel |
+| `<model folder>/panels/<id>.json` | skill (block 12) | flow diagrams (energy, hot water) for the app's pages |
 | `test-output/house-check/` | `house:check` | plan drawings and renders for comparison |
 | `test-output/plan-tiles/<file>[-p<page>]/` | `plans:tiles` | full-resolution tiles of plan sheets and scans |
 
@@ -87,7 +88,7 @@ Reference: [reference/format.md](reference/format.md) (from plans to coordinates
 
 ## Tools
 
-**First, once per session: check the versions.** This skill was built for HouseVis 1.0.0.
+**First, once per session: check the versions.** This skill was built for HouseVis 1.1.0.
 Run `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --version` (it prints `HouseVis <version>`). If it prints a different version, tell
 the user before anything else, in their language:
 - **The app is newer:** this skill is out of date and may not know what the app reads now. Update
@@ -117,6 +118,8 @@ works in.
                                                          # the same at night, lamps on, rooms dark
 "$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --house-check --render <model folder> --playback <id> --at 0,30,60
                                                          # moments of a playback (block 11)
+"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --house-check --render <model folder> --diagrams        # every diagram of panels/ alone (block 12)
+"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --house-check --render <model folder> --charts [--live] # every chart of charts/ alone (block 13)
 "$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --plan-tiles plans/<project>/<file> [--pages 2] [--rotate 270]
                                                          # PDF page or scan → full-resolution tiles
 "$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --config-folder                                    # the folder the app shows a house from
@@ -372,13 +375,36 @@ Treat such a warning as a lost mapping until the user says the room stays withou
    [reference/playbacks.md](reference/playbacks.md), check it with `house:check` and look at
    `house:render -- … --playback <id> --at …`.
 
+12. **Flow diagrams** (optional; offer an energy diagram once PV, grid or a wallbox are mapped,
+   and whenever the user asks for one: "mach mir ein Energiefluss-Schaubild"; the German app calls
+   them "Schaubild", users may still say "Diagramm"). Write
+   `panels/<id>.json` in the `<model folder>` as in [reference/flow-panels.md](reference/flow-panels.md):
+   ask where it will go and its orientation (its `stage`), pick the domain, map each Loxone value
+   to its role, check each sign against a known moment, and tell the user which nodes have history
+   (their Meter's statistics). Check it with `house:check` and **look at it** with
+   `house:render -- <model folder> --diagrams` (`diagram-<id>.png`) after every change; once the
+   layout stands, always fit the stage to the drawing as it says ("room to spare"): no empty edges,
+   only a small margin (a little more at the top for the title). The user places
+   it on a page in the device editor.
+
+13. **History charts** (optional; offer one once rooms or meters are mapped, and whenever the
+   user asks for one: "mach mir eine Zeitreihe der Raumtemperaturen"; the German app calls them
+   "Zeitreihe", users may still say "Verlauf"). Write `charts/<id>.json` in
+   the `<model folder>` as in [reference/charts.md](reference/charts.md): only outputs the
+   Miniserver keeps statistics of (the inventory's "series"; otherwise tell the user to turn
+   statistics on in Loxone Config), one subject per chart, at most two scales. Check it with
+   `house:check` and **look at it** with `house:render -- <model folder> --charts`
+   (`chart-<id>.png`, `--live` for the Miniserver's values). The user places it on a page in the
+   device editor.
+
 Views and devices (pages) for everyday use are not part of this skill: the user makes them in the
 Windows app (menus "Ansichten bearbeiten …" and "Geräte / Seiten bearbeiten …"); the check views are only
 for comparison. So are data panels (any Loxone value with icon and unit on a page, e.g. PV power or
 energy: "+ Datenpanel" in the device editor, which lists the Miniserver's values; they live in
 `devices.json`, not in `datapoints.json`). Mention that the user's own views must list the room ids
 of the new model. Exception: on request a view may get `floors` (only some storeys) and `hide`
-(leave out tags such as `outside` or `roof`), see *Views that leave storeys or tags out* in
+(leave out tags such as `outside` or `roof`) or `show` (the temperatures as panel, bar,
+thermometer or tinted floor, or leave out climate displays, status icons or room names), see *Views that leave storeys, tags or overlays out* in
 [reference/format.md](reference/format.md).
 
 ## Finishing

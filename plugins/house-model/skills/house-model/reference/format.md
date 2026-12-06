@@ -801,7 +801,7 @@ user name groups of their own. Background and rules: `${CLAUDE_PLUGIN_ROOT}/skil
     `outside`, a view can still show it with its own setting where the view has one).
   - Never rename or remove an implied tag; never change element ids for a tag change.
 
-## Views that leave storeys or tags out
+## Views that leave storeys, tags or overlays out
 
 Views are the user's: the view editor sets both in its block "Angezeigte Elemente". On
 request (or from the house assistant, which has no editor at hand) a view file may get `floors`
@@ -819,6 +819,18 @@ and `hide` directly:
   roof off on the tablet"): live, not saved, the camera stays put; gable walls stay when the roof
   is off. A tag in `hide` gets no switch. When a tag is renamed or removed, rename or remove it in
   `toggles` as well as in `hide`.
+- `"show"` decides what the view draws over the house (editor blocks
+  "Zustandsanzeigen" and, for the names, "Darstellung"); without it everything is shown as a panel. `"climate"` is how the rooms'
+  temperatures appear: `"panel"` (default, the numbers), `"bar"` (a bar filled with the colour
+  scale), `"tube"` (a thermometer in the temperature's colour), `"floor"` (each room's floor
+  tinted in it, for views looking down on a storey; the light then shows on the walls only), or
+  `false` for none (with the weather panel). Bar, tube and tinted floor open the panel when
+  tapped. `"climateIcons": false` leaves out mode, heating and cooling icons, `"indicators": false`
+  the status icons (indicator rows and indicators at a point), `"names": false` the room names.
+  Write only what differs from the default. One room's name alone: `labels.<area>.name:
+  "hidden"`. A page can also hide climate displays and status icons for its view (`hideLabels` in
+  devices.json). The presence pulse of a view is `appearance.presencePulse`, 0 (none) to 1
+  (default 0.5).
 - Check with `house:check` (it warns about unknown storeys, tags no element carries, a view
   without a visible active room, switches for tags that are left out) and render the view.
 

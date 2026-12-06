@@ -76,6 +76,29 @@
       "uniqueItems": true,
       "items": { "type": "string", "minLength": 1, "maxLength": 40 }
     },
+    "show": {
+      "description": "What this view draws over the house; everything is shown unless set to false here (only false is worth writing). A page can still hide climate panels and status icons for its view (devices.json \"hideLabels\").",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "climate": {
+          "enum": [false, true, "panel", "bar", "tube", "floor"],
+          "description": "How each active room's temperature is shown, or false for not at all (with the weather station's panel). \"panel\" (default; true means the same): the numbers, with target temperature, humidity, heating and cooling. \"bar\": a horizontal bar filled with the colour scale up to the temperature, a tick at the target. \"tube\": a glass-tube thermometer in the temperature's colour, a tick at the target. \"floor\": the room's floor tinted in the temperature's colour (for views looking down on a storey; the room's light then shows on its walls only). Bar, tube and tinted floor open the panel when tapped. The scale is fixed: blue around 15 °C, green around 21 °C, red from 26 °C."
+        },
+        "climateIcons": {
+          "type": "boolean",
+          "description": "The climate icons with the temperature: the room's mode (comfort, eco, …), heating and cooling. Under the bar, beside the tube, in the panel; with a tinted floor on their own where the temperature would be. Default shown."
+        },
+        "indicators": {
+          "type": "boolean",
+          "description": "Status icons: each active room's row of indicators (music, open windows, presence, …) and the indicators at a point."
+        },
+        "names": {
+          "type": "boolean",
+          "description": "The room names on walls and floors (one room's name alone: \"labels\" with \"name\": \"hidden\")."
+        }
+      }
+    },
     "fill": {
       "type": "number",
       "exclusiveMinimum": 0.3,
@@ -138,7 +161,7 @@
       "additionalProperties": { "$ref": "#/$defs/labelPlace" }
     },
     "appearance": {
-      "description": "How this view draws see-through parts and outlines; what is missing keeps its default.",
+      "description": "How this view draws see-through parts, outlines, open windows and presence; what is missing keeps its default.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -166,6 +189,12 @@
             "strength": { "type": "number", "minimum": 0, "maximum": 1, "description": "How strongly the color covers frame and pane, 0 (no highlighting) to 1." },
             "pulse": { "type": "boolean", "description": "Let the color pulse." }
           }
+        },
+        "presencePulse": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How strongly the floor of a room with presence pulses, 0 (no pulsing) to 1. Default 0.5."
         }
       }
     },

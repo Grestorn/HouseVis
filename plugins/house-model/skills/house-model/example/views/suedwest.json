@@ -2,6 +2,7 @@
   "title": "Von Südwesten",
   "camera": { "azimuth": 215, "elevation": 22 },
   "fill": 0.9,
+  "show": { "climate": "tube" },
   "rooms": ["technik", "gaestezimmer", "wohnen-essen", "kind-1", "bad", "eltern", "bad-eltern"],
   "toggles": ["roof", "outside", "Garage"],
   "structures": { "pfosten-carport-sw": "hidden", "pfosten-carport-so": "hidden" },

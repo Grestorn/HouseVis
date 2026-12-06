@@ -133,8 +133,9 @@ stair's open side"*. A room a few steps down: *"The living room lies two steps l
 hall."* A sloping plot follows the site plan's spot heights (*"The garden falls 1.30 m to the
 south"*), with a terrace or a seat cut into the slope; terraces, paths, light wells and
 conservatories may have any shape, also at an angle. Left of the assistant you
-see the house with every change: at the top choose one of your views, and while a new room is open
-in no view yet also **Whole house** (every room open); drag to turn, the wheel zooms, **Back to the
+see the house with every change: at the top choose one of your views under **Views**, and while a
+new room is open in no view yet also **Whole house** (every room open), a diagram under
+**Diagrams** or a chart under **Charts** (a new one shows at once); drag to turn, the wheel zooms, **Back to the
 view** resets the camera. Nothing of this is saved to the views. Pictures Claude looks at (plan
 details, rendered views) appear in the conversation under their line; a click enlarges them. On the
 first save of a new house the app creates three views with a page each: **All rooms** (every room

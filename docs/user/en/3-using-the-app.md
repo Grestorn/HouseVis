@@ -19,14 +19,17 @@
 | Connect to Miniserver | sign in, change the Miniserver |
 | Loxone UI sign-in … | how the Loxone page signs in. Best sign in once directly on the Loxone page (**Go to the Loxone page** takes you there and, on Windows, adds one if the device has none): HouseVis keeps only a token, your password stays private, and the page stays signed in – without the Miniserver's login mail. HouseVis renews the token itself; only if the app is not used for a long time can it expire. Optionally, user and password can be stored in HouseVis too (encrypted; a small extra risk). Only with an encrypted connection |
 | Cameras … | add and set up cameras (Reolink, Loxone Intercom, others), store a camera's user and password, look at a test picture ([Cameras](#cameras)); on the tablet only the sign-in |
+| Stats4Lox … | set up Stats4Lox on the LoxBerry as a second source of charts ([Values from Stats4Lox](#values-from-stats4lox)); once on each device |
 | AI assistant … | change the model with Claude ([chapter 2](2-house-model.md)) and more: create playbacks, check the mapping to Loxone |
 | Edit views … | from where you look, which rooms are open, what is left out |
+| Diagrams … | your diagrams (energy flow, hot water) with a preview and the pages they are on; rename, delete, change with the assistant ([Diagrams](#diagrams)) |
+| Charts … | your charts (values over time) with a preview and the pages they are on; rename, delete, change with the assistant ([Charts](#charts)) |
 | Edit devices / pages … | which pages a PC, tablet or phone shows; per device also simple lighting and a reduced frame rate for slower devices; export for the tablet |
 | Global settings … | two pages, chosen on the left. **Options**: the app's language (otherwise the device's); size of the Loxone page (smaller fits more in, e.g. for the Loxone app's Ambient mode; default 90 %). **Symbols**: icons for heating, music, … from three sets: **Fluent Emoji** (colour), **Fluent Emoji (High Contrast)** (the same in one colour) and **Lucide** (plain lines); suggestions first, otherwise by group or with the search, e.g. "speaker" or "washing machine". One-colour icons take a **color** (default, one from the palette or "Custom …"; pick the color, then the icon). A state can also be hidden altogether ("Do not show", e.g. paused music) |
 | Configuration folder … | which house model the app shows |
 | Load configuration … | tablet only: load an exported file ([chapter 1](1-install.md)) |
 | Settings … | tablet only: the app's language and the size of the Loxone page for this device, apart from the global settings |
-| Device: … | test how another device's pages look |
+| Device: … | test how another device's pages look; the devices are in its submenu |
 | Playbacks … | what the app shows by itself. **Demo house**: the house itself with its values, to look around in (“End the demo” in the menu brings back yours); every weather type in turn (weather demo; a click on the house shows the next); a whole day in two minutes, the pages turning by themselves (showcase, for a screen left running); and short clips (lights in the evening, …). **Your house**: your own playbacks, made for you by the house assistant, e.g. “Make a playback like ‘A day in two minutes’ for my house”, with made-up values or the current ones. Esc or a click ends a playback; “Continuous loop” keeps it running. |
 | **Forum: help and feedback (German)** | opens [forum.housevis.de](https://forum.housevis.de) in the browser: questions, bug reports, ideas (Windows only) |
 
@@ -37,7 +40,8 @@ you see inside, with temperature, light colour and indicators. All other rooms a
 
 ![View editor](../images/en/view-editor.jpg)
 
-Menu → **Edit views …**, then:
+Menu → **Edit views …**. On the left are the views, the camera and the settings; what you choose
+there shows in the column next to it. Then:
 
 - **Active rooms** – tick the rooms you want to see into. None ticked: the closed house from
   outside.
@@ -47,13 +51,24 @@ Menu → **Edit views …**, then:
   transparent or hide it. The **roof** is open by itself over the active rooms where it is their
   ceiling (rooms under a low roof, knee wall); a click on the roof makes it transparent, hidden
   or fully solid.
-- **Values and labels** – drag temperatures and icons in the picture to their place (also an
-  icon at a place of its own, like the mailbox at the front door; for this view only). Shift
-  while dragging lifts or lowers it; a double-click puts it back. A room's name can be dragged
-  onto another wall of the room or onto its floor, which suits a view looking down on a storey;
-  such views put names on the floor by themselves where no wall shows them well.
-- **Create copy** – start a new view from this one. On its first **Save** (Ctrl+S) HouseVis asks
-  whether every device should get a page with it. Ctrl+Z undoes.
+- **Status displays** – how the view shows the state of the house, saved with the view. Under
+  **Temperature**: the **climate panel** with numbers (temperature, target, humidity, heating and
+  cooling, plus the weather station's weather), a **bar** or a **thermometer** (fill level and
+  colour from blue around 15 °C to red from 26 °C, a white tick at the target) or **tint the
+  floor** (each room in the colour of its temperature; for views from above, the light then shows
+  on the walls only). Tapping the bar, thermometer or floor opens the climate panel, tapping again
+  closes it. Each can also be turned off: **climate icons** (mode, heating, cooling) and **status
+  icons** (music, open windows and other indicators). Under **Open windows and doors** their
+  colour, strength and whether they pulse; under **Presence** how strongly the floor of a room
+  with someone in it pulses (off at the far left). Drag climate panels and icons in the picture to
+  their place (also an icon at a place of its own, like the mailbox at the front door; for this
+  view only). Shift while dragging lifts or lowers it; a double-click puts it back.
+- **Appearance** – how opaque glass is, how strong the outlines are, and the **room names**. A
+  name can be dragged onto another wall of the room or onto its floor, which suits a view looking
+  down on a storey; such views put names on the floor by themselves where no wall shows them well.
+- **Views** – **+** creates a new view (every room open, from the southwest); the copy icon next
+  to a view starts a new one from it, the trash can deletes it. On a new view's first **Save**
+  (Ctrl+S) HouseVis asks whether every device should get a page with it. Ctrl+Z undoes.
 
 ## Pages and devices
 
@@ -75,8 +90,8 @@ arrows at the top right of each panel move it one layer forward or back, the tra
 ![Adding to the page](../images/en/device-add-menu.jpg)
 
 Per view on the page:
-**With frame and title**, **Hide temperatures and indicators** (the house alone, e.g. for a small
-second view) and **Size of temperatures and indicators** (30 to 150 %; double-click the slider for
+**With frame and title**, **Hide climate panels and status icons** (the house alone, e.g. for a small
+second view) and **Size of climate panels and status icons** (30 to 150 %; double-click the slider for
 100 %).
 
 Per device (the **+** beside **Devices** adds one, with a page showing the house and a Loxone
@@ -90,12 +105,18 @@ doorbell** (on from the start; when a Loxone Intercom rings, the device shows it
 wakes a dimmed screen, and goes back to the page before once the ring ends, after a minute),
 **Simple lighting** and **Reduced frame rate** (both for weaker devices). Right-click a device to make it
 the **default** (the device the PC shows without a choice of its own) or to copy all its pages to
-another device; right-click a page to copy it. Where the target already has a page of the same
-name, it is replaced after asking.
+another device; right-click a page to copy it. Where the target keeps landscape and portrait
+pages apart, you choose where: **Landscape**, **Portrait** or both; that also turns a landscape
+page into a portrait page, on another device or under **This device** on the same one. Where the
+target already has a page of the same name, it is replaced after asking; the question names the
+format.
 
 ![Right-click on a device](../images/en/device-menu.jpg)
  **Export device …** writes the file
-for the Android tablet ([chapter 1](1-install.md#android-tablet)).
+for the Android tablet ([chapter 1](1-install.md#android-tablet)); with unsaved changes it asks
+whether to save them first. Each device remembers the file it was last exported to: **Export all
+devices** writes all those devices there again without asking. An export never overwrites another
+device's file: a tablet loading it would show the wrong device.
 
 ### Data panels
 
@@ -105,17 +126,109 @@ A **data panel** shows any values from Loxone on a page, e.g. the power of the P
 drawn from the grid or the battery's charge: for each value an icon, a name and the number in the
 format Loxone gives for it (e.g. “%.2f kW”). **+** → **Data panel** adds one (in front of everything); it is placed and sized like
 the clock, and a page can hold several. Per panel: **Arrangement** (side by side or one below the
-other; every value gets the same space, the text as large as fits) and **With background**.
-**+ Data point** opens the list of every value of the connected Miniserver, filtered by **Room**
+other; every value gets the same space, the text as large as fits) and the **Background**: its color and
+its **Opacity** (0 %: no background and no border; double-click the slider: the default). **+ Data point** opens the list of every value of the connected Miniserver, filtered by **Room**
 and **Category** and searchable by name, each with its current value:
 
 ![Choose a data point](../images/en/value-picker.jpg)
 
-A click takes the value with the block's name, its format and a fitting icon. Everything can be
+A click takes the value with the block's name, its format and a fitting icon. If a block you
+have just added in Loxone Config is missing, **Reload from the Miniserver** fetches the list again. Everything can be
 changed afterwards: the **icon** (or “Show no icon”), the **name** (empty: icon and value alone) and
 the **format** (`%.1f` one decimal, `%d` none, `%%` a percent sign, the unit after it; **From
 Loxone** fetches it again). The list needs a connection to the Miniserver; it shows only what the
 signed-in user may see in Loxone.
+
+### Diagrams
+
+![Energy and heating](../images/en/diagram-live.jpg)
+
+A **diagram** shows where the energy goes: the house in the middle with PV, grid, battery, wallbox
+and heat pump around it. Or heating and hot water: the heat pump with the heating circuit and the
+hot water tank, each joined by flow and return pipes with their temperatures; only what the heat
+pump serves flows, and it shows its flow rate, heat output and COP. The rooms appear as one
+summary ("5 of 14 heating"). The dots on the lines move the way it flows, faster the more flows;
+what stands still does not move.
+The house shows what it uses in all (worked out from PV, grid and battery); **Other** beside it
+what is left of that once the measured consumers are taken off. **A tap** on the diagram shows,
+instead of the live values, what flowed in the last **24 hours**, **7 days**, **30 days** and **12
+months**, from the Miniserver's statistics (meter blocks with statistics); after the last range
+the live values come back.
+
+![The last 24 hours](../images/en/diagram-history.jpg)
+
+The **house assistant** makes diagrams (Windows app), e.g. “Make me an energy flow diagram”: it
+finds the meters in Loxone and asks when a direction is unclear. It goes on a page in the device
+editor with **+** → **Diagram**, moved and sized like a data panel; dragged by its handles it keeps
+its shape (not with **Shift** held). As with a data panel **Background** and **Opacity**, and on
+its own **With title**. **Diagrams …** in the menu shows
+them all with a preview; **New diagram …** there opens the assistant for another one:
+
+![Diagrams](../images/en/diagrams.jpg)
+
+A tap on a preview shows the diagram large over the whole window; there a tap steps through the
+ranges as on a page, **✕** (or Esc) goes back to the list:
+
+![A diagram large](../images/en/diagram-enlarged.jpg)
+
+### Charts
+
+![Power and temperatures](../images/en/chart.jpg)
+
+A **chart** shows values over time: the room temperatures of the last week, the power of PV, grid
+and battery over the day. Each value is a line in its colour, an area or a **bar** per hour, day,
+week, month or year (e.g. kWh per day); areas and bars also stacked on each other (e.g. two PV
+arrays), other bars stand side by side. Values in another unit stand on a second scale on the
+right, a third and fourth unit on a further scale outside it. The values
+come from the **Miniserver's statistics**: only what it records can be shown (in Loxone Config the
+block's "Statistics" property).
+
+- **Day**, **Week**, **Month**, **Year** in the top right choose the period: the last 24 hours,
+  7 days, 30 days or 12 months; a chart with bars offers **5 years** as well.
+- **Swiping** moves the period into the past and back; **Now** returns to the current values.
+- A chart up to now **updates itself**: the day every 5 minutes, the week every 15 minutes, month,
+  year and 5 years every hour. A page that is not shown waits until it shows again.
+- **A tap** shows the values at that moment; a second tap on the same spot hides them.
+- **A double tap** zooms into the next shorter period around that spot (the month out of the year,
+  the week out of the month, the day out of the week).
+
+![The values at a moment](../images/en/chart-crosshair.jpg)
+
+A chart with **bars** shows whole periods: the last bar is today (the current hour, the current
+month) so far, and a swipe stops at whole days (months, years). A tap marks the day and shows its
+amounts. HouseVis works out a bar's amount from a counter (e.g. an energy meter's reading: exactly
+as in the Loxone app) or from a power over time (kW to kWh).
+
+![Bars: energy per day](../images/en/chart-bars.jpg)
+
+The **house assistant** makes charts (Windows app), e.g. “Make me a chart of the room
+temperatures”: it looks in Loxone for what the Miniserver records and says where statistics are
+missing. A chart goes on a page in the device editor with **+** → **Chart**, with
+**Background**, **Opacity** and **With title** as a diagram has. **Charts …** in the
+menu shows them all with a preview; a tap on one shows the chart large, **New chart …** opens the
+assistant for another one:
+
+![Charts](../images/en/charts.jpg)
+
+#### Values from Stats4Lox
+
+If your LoxBerry records with the **Stats4Lox** plugin, a chart can show those values too – often
+more and longer than the Miniserver's statistics. Once on each device, in the menu
+**Stats4Lox …**:
+
+1. Enter the **address of the LoxBerry** (e.g. `loxberry.home`) and **Check certificate**.
+2. HouseVis shows the certificate of the database on the LoxBerry. Confirm **This is my LoxBerry**:
+   from now on HouseVis connects only with exactly this certificate.
+3. Either enter the **user and password of the LoxBerry web interface and the SecurePIN** –
+   HouseVis uses them to fetch the database password from Stats4Lox – or, if you know it, the
+   **InfluxDB password** directly.
+4. **Set up**: HouseVis creates a user of its own that may only read, and stores only that user's
+   password, encrypted on this device. Your LoxBerry sign-in and the PIN are not stored.
+
+![Setting up Stats4Lox](../images/en/stats4lox.jpg)
+
+Tell the house assistant which values a chart takes from Stats4Lox ("take the battery power from
+Stats4Lox"). After six wrong PINs the LoxBerry locks the PIN for five minutes.
 
 ### Cameras
 

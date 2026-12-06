@@ -13,7 +13,7 @@
 |---|---|
 | A wall, the roof or another storey blocks the view into a room | Menu → **Edit views …**: tick the room under **Active rooms** (its walls facing you become transparent). Still blocked: click the wall in the picture (**Shown elements**) → transparent or hidden. Roof or upper storey: untick them under **Shown elements**, or give them a **Switch**. |
 | A room shows no temperature or light | It must be an **active room** in this view, and mapped to Loxone (ask Claude to map it). |
-| Labels overlap or cover the house | Turn the camera a little, or make fewer rooms active in this view; **Values and labels** can hide the values. |
+| Labels overlap or cover the house | Turn the camera a little, or make fewer rooms active in this view; **Status displays** can hide the climate panel or status icons, or show the temperature smaller as a thermometer or bar; **Appearance** can hide the room names. |
 | I can't find a room in the list of active rooms | A storey or group unticked under **Shown elements** hides it; tick it again first. |
 | The page is empty or says "This device shows no view" | Menu → **Edit devices / pages …**: put a view on the page. |
 
