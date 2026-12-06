@@ -2,13 +2,22 @@
   "title": "Von Südwesten",
   "camera": { "azimuth": 215, "elevation": 22 },
   "fill": 0.9,
-  "show": { "climate": "tube" },
   "rooms": ["technik", "gaestezimmer", "wohnen-essen", "kind-1", "bad", "eltern", "bad-eltern"],
   "toggles": ["roof", "outside", "Garage"],
   "structures": { "pfosten-carport-sw": "hidden", "pfosten-carport-so": "hidden" },
   "appearance": { "glassOpacity": 0.02, "outlines": { "solid": 0.4, "glass": 0.5 }, "openingHighlight": { "color": "#ffb02e", "strength": 0.8, "pulse": false } },
   "roofs": { "carport": "hidden" },
-  "labels": {},
   "walls": { "garage@0.37,2-5.97,2": "transparent" },
-  "indicators": { "auto-ladestand": { "height": 1.3 }, "auto-reichweite": { "height": 0.7 } }
+  "indicators": { "auto-ladestand": { "height": 1.3 }, "auto-reichweite": { "height": 0.7 }, "pooltemperatur": { "offset": [-2.39, -0.77], "height": 0.05 } },
+  "show": { "climate": "bar" },
+  "labels": {
+    "technik": { "temperature": { "offset": [-0.63, -0.55], "height": 0.05 } },
+    "gaestezimmer": { "temperature": { "offset": [-0.52, -0.62], "height": 0.05 } },
+    "wohnen": { "temperature": { "offset": [-0.08, -3.28], "height": 0.1 } },
+    "schlafen": { "temperature": { "offset": [-1.04, -0.8], "height": 0.05 } },
+    "ankleide": { "temperature": { "height": 1.65 } },
+    "kind-1": { "temperature": { "offset": [0.41, 0.02], "height": 0.08 } },
+    "bad-eltern": { "temperature": { "height": 0.14, "offset": [-0.3, -0.42] } },
+    "bad": { "temperature": { "offset": [-1.88, 0.68], "height": 0.33 } }
+  }
 }

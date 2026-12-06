@@ -2,7 +2,17 @@
   "title": "Von Nordosten",
   "camera": { "azimuth": 35, "elevation": 22 },
   "rooms": ["waschkueche", "flur-kg", "kueche", "diele", "gaeste-bad", "arbeitszimmer", "studio", "bad"],
-  "labels": {},
   "hide": ["pavilion", "Garage", "Carport", "Müllhäuschen", "Dachterrasse", "E-Auto"],
-  "roofs": { "terrassendach": "transparent", "veranda": "transparent" }
+  "roofs": { "terrassendach": "transparent", "veranda": "transparent" },
+  "labels": {
+    "waschkueche": { "temperature": { "offset": [0.45, 0.46], "height": 0.09 }, "indicators": { "offset": [0.01, 0.08], "height": 1.75 } },
+    "kueche": { "temperature": { "offset": [0.82, -0.61], "height": 0.13 }, "indicators": { "offset": [1.4, -1.25], "height": 1.17 } },
+    "studio": { "temperature": { "offset": [0.45, 0.58], "height": 0.84 } },
+    "bad": { "temperature": { "offset": [-0.55, 0.36], "height": 0.85 } },
+    "arbeitszimmer": { "temperature": { "offset": [-0.52, 1.32], "height": 0.21 } },
+    "gaeste-bad": { "temperature": { "offset": [-0.64, 0.4], "height": 0.1 } },
+    "diele": { "temperature": { "offset": [-0.33, 0.92], "height": 0.05 } },
+    "treppe": { "temperature": { "offset": [0.06, 0.6], "height": 1.59 } }
+  },
+  "show": { "climate": "tube" }
 }

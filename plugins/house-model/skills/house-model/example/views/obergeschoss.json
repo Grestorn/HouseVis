@@ -2,10 +2,14 @@
   "title": "Obergeschoss",
   "camera": { "azimuth": 200, "elevation": 45 },
   "fill": 0.88,
-  "show": { "climate": "bar" },
   "rooms": ["eltern", "bad", "flur-og", "kind-1", "kind-2", "studio", "bad-eltern"],
   "floors": ["og"],
   "roofs": { "main": "hidden" },
-  "labels": {}
+  "show": { "climate": "floor" },
+  "labels": {
+    "kind-2": { "temperature": { "offset": [0.35, -0.38], "height": 0.69 } },
+    "schlafen": { "temperature": { "height": 0.48, "offset": [0.06, 0.16] } },
+    "bad": { "temperature": { "offset": [0.24, 0.67], "height": 0.48 }, "indicators": { "offset": [0.22, 0.16] } },
+    "kind-1": { "temperature": { "offset": [0.2, 0.37], "height": 0.38 }, "indicators": { "offset": [0.15, 0.08], "height": 1.86 } }
+  }
 }
-
