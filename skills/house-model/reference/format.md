@@ -65,7 +65,7 @@ chains give the room dimensions and wall thicknesses (`36.5 | 4.01 | 11.5 | 3.51
    resort scale it from the drawing (say so and mark it estimated).
 5. Storeys above each other share the exterior walls: reuse the coordinates, don't re-derive them.
 6. For positions without a printed dimension, calibrate the tiles per sheet: tile *n* starts at
-   `n × (tile size − overlap)` pixels (the `plans:tiles` output lists every tile's range), so a
+   `n × (tile size − overlap)` pixels (the `house:tiles` output lists every tile's range), so a
    pixel in a tile has an absolute sheet position. Fit `x = x0 + (px − px0) / scale` (and the same
    for y, which usually runs downwards) through two printed points of the sheet; 1:50 at 300 dpi
    is about 237 px/m, 1:100 about 118 px/m. Note the calibration per sheet in `model-notes.md`.

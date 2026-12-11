@@ -13,8 +13,28 @@
 
 **Updating from an older version:** just run the new installer. If the new version needs a newer
 format of the house model, it converts your `house.json` itself on its first start; the old file
-is kept beside it (e.g. `house.v6.json`). Export files from an older version can still be read in
+is kept beside it (`house.v<n>.json`, `<n>` being the old format version). Export files from an older version can still be read in
 on the tablet.
+
+## macOS (beta)
+
+The Mac app is the same desktop app as on Windows, with the editors and the house assistant. It is
+still a beta: so far only tried on a rented Mac in the cloud. Please report what does not work in
+the forum.
+
+1. Download the matching `.dmg` file from the [download page](https://www.housevis.de/download/):
+   `HouseVis-<version>-arm64.dmg` for Apple Silicon (M1 and later), `HouseVis-<version>-x64.dmg`
+   for Intel. Open it and drag HouseVis into **Applications**.
+2. On the first opening macOS asks whether you want to open an app downloaded from the internet:
+   **Open**. The app is signed with the Developer ID "Martin Korndörfer" and checked by Apple
+   (notarized).
+3. On the first start macOS asks whether HouseVis may access the **Documents** folder and devices
+   on the **local network**: allow both, or the app finds neither its house model nor the
+   Miniserver.
+
+Everything else works as on Windows, with ⌘ instead of Ctrl (⌘Z, ⌘S in the editors). The house
+model lives in `Documents/HouseVis`, the token in the keychain. **Updating:** replace the app in
+**Applications** with the new one.
 
 ## First start
 
@@ -72,5 +92,22 @@ file that cannot be read in (e.g. still half copied) changes nothing; the app tr
 next change. Under **Load configuration …** the menu shows what is loaded: the device, the watched
 file and when it was exported, e.g. "Tablet Bad · Tablet-Bad.housevis · 12/6/26, 9:22 AM". Files
 shared to HouseVis or opened with it are not watched.
+
+## iPad and iPhone (beta)
+
+The app for iPad and iPhone is the same tablet app as on Android. It is still a beta and comes
+through Apple's TestFlight, not yet from the App Store.
+
+1. Sign up for the test by mail on the [download page](https://www.housevis.de/en/download/#testflight),
+   with your Apple ID's address. You get an invitation by mail or a code.
+2. Install the **TestFlight** app from the App Store. Then open the invitation on the iPad, or
+   enter the code in TestFlight under **Redeem**, and tap **Install**. TestFlight also announces
+   new versions.
+3. On the first connection the iPad asks whether HouseVis may find devices on the **local
+   network**: allow it, or the app cannot reach the Miniserver.
+4. The configuration comes from the PC as a `.housevis` file, as for the Android tablet: tap it in
+   the **Files** app or give it to HouseVis through **Share**, or menu → **Load configuration …**
+   (the file is then watched, see above). For an iPad device of its own, choose the platform
+   **iOS** in the device editor.
 
 Next: [2 – Creating the house model](2-house-model.md)

@@ -52,6 +52,7 @@
 | Problem | What to do |
 |---|---|
 | Slow or jerky, especially on a tablet | On the PC, under **Edit devices / pages …**, turn on the device's **Simple lighting** and **Reduced frame rate**, then export and read it in again. Fewer views per page helps too. |
+| "Too many light sources for this device's graphics" at the foot of a view | The tablet's graphics cannot draw all lamps of this view as real light, so the view uses simple lighting. For real light: leave out storeys or groups (e.g. outside) in the view. Or turn on the device's **Simple lighting**, and the note no longer comes. Tap it to hide it. |
 | The screen goes dark | **Automatic presence detection** is on for this device, or **Allow sleep mode** (menu → **Edit devices / pages …**). |
 
 ## Creating the model with Claude
@@ -62,3 +63,4 @@
 | Claude stops: usage limit reached | Normal with a Pro subscription. Wait until the time Claude names, then say "continue". |
 | Claude cannot find HouseVis | Install HouseVis on the same PC ([chapter 1](1-install.md)); if it is installed elsewhere, tell Claude the path. |
 | Windows warns when installing | SmartScreen does not know a new version yet. If **More info** shows the publisher "Martin Korndörfer": **Run anyway**. Any other or an unknown publisher: do not run it, download it again from the download page. |
+| macOS does not open HouseVis ("damaged" or "could not be verified") | The Mac app from the download page is signed and checked by Apple; this message means the file is not the real one or is incomplete. Do not open it; download it again from the download page ([chapter 1](1-install.md#macos-beta)). |

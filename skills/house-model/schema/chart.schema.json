@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://housevis.local/schema/chart.schema.json",
   "title": "HouseVis: history chart",
-  "description": "A history chart of the library (charts/<id>.json, the file name is its id), placed on pages by a \"chart\" component in devices.json. Values over a rolling time window (24 hours, 7 days, 30 days, 12 months, 5 years; a selector in the top right corner, a swipe moves back and forth in time, a double tap zooms into the next shorter window): one or more series as lines, stacked areas or bars (an amount per hour, day, week, month or year, stacked or side by side) on up to two value axes, from the Miniserver's statistics or Stats4Lox, or sums of those. See docs/charts.md.",
+  "description": "A history chart of the library (charts/<id>.json, the file name is its id), placed on pages by a \"chart\" component in devices.json. Values over a rolling time window (24 hours, 7 days, 30 days, 12 months, 5 years; a selector in the top right corner, a swipe moves back and forth in time, a double tap zooms into the next shorter window): one or more series as lines, stacked areas or bars (an amount per hour, day, week, month or year, stacked or side by side) on up to four value axes (two on each side), from the Miniserver's statistics, Stats4Lox, the Miniserver's forecasts or its weather service, or sums of those. See docs/charts.md.",
   "type": "object",
   "required": ["title", "series"],
   "additionalProperties": false,
@@ -13,28 +13,34 @@
   },
   "properties": {
     "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The chart's name in the library and the device editor; shown in its top left corner." },
-    "range": { "$ref": "#/$defs/range", "description": "The window the chart opens with; default 24h (or the first it offers)." },
+    "range": { "$ref": "#/$defs/range", "description": "The window the chart opens with; default hour (or the first it offers)." },
     "ranges": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
       "items": { "$ref": "#/$defs/range" },
-      "description": "The windows its selector offers; absent: 24h to 12m, and 5y as well when the chart has bars. A window shows only what the source recorded."
+      "description": "The windows its selector offers, named by the time axis' unit: hour (2 days), day (2 weeks), week (2 months), month (2 years), year (10 years); absent: hour to month, and year as well when the chart has bars. The ids up to 1.1.0 (24h, 7d, 30d, 12m, 5y) are read as hour, day, week, month, year. A window shows only what the source recorded."
     },
     "bars": {
       "type": "object",
       "additionalProperties": false,
       "minProperties": 1,
-      "description": "What one bar stands for in each window, where it is not the default (24h: hour, 7d: day, 30d: day, 12m: month, 5y: year). A chart with bars shows whole periods: its window ends with the current hour, day, week, month or year (so far) and reaches back as many as the window holds; at most 400 bars.",
+      "description": "What one bar stands for in each window, where it is not the window's own unit (e.g. \"week\": \"day\", days in two months). A chart with bars shows whole periods: its window ends with the current hour, day, week, month or year (so far) and reaches back as many as the window holds; at most 400 bars.",
       "properties": {
-        "24h": { "$ref": "#/$defs/period" },
-        "7d": { "$ref": "#/$defs/period" },
-        "30d": { "$ref": "#/$defs/period" },
-        "12m": { "$ref": "#/$defs/period" },
-        "5y": { "$ref": "#/$defs/period" }
+        "hour": { "$ref": "#/$defs/period" },
+        "day": { "$ref": "#/$defs/period" },
+        "week": { "$ref": "#/$defs/period" },
+        "month": { "$ref": "#/$defs/period" },
+        "year": { "$ref": "#/$defs/period" }
       }
     },
     "alignment": { "const": "rolling", "description": "Windows end now (or where the user swiped to) and reach back their length. The only kind yet." },
+    "ahead": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 168,
+      "description": "Hours the window reaches past now, for forecasts (\"forecast\", \"weather\" sources): at most half of each window; a line marks now. Absent: the window ends now."
+    },
     "frameColor": { "$ref": "#/$defs/color", "description": "The frame's border when the page frames the chart; absent: the app's frame colour." },
     "gridColor": { "$ref": "#/$defs/color", "description": "The grid's lines; absent: a dim blue-grey." },
     "background": { "$ref": "#/$defs/color", "description": "Behind the plot; absent: the frame's plate (or transparent without a frame)." },
@@ -68,19 +74,19 @@
     "series": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 8,
+      "maxItems": 10,
       "description": "The values drawn, in order (a stack's first is at the bottom).",
       "items": { "$ref": "#/$defs/series" }
     }
   },
   "$defs": {
-    "range": { "enum": ["24h", "7d", "30d", "12m", "5y"] },
+    "range": { "enum": ["hour", "day", "week", "month", "year"], "description": "A window by the unit its time axis counts in: hour (2 days), day (2 weeks), week (2 months), month (2 years), year (10 years)." },
     "period": { "enum": ["hour", "day", "week", "month", "year"], "description": "A local calendar hour, day, week (Monday to Sunday), month or year." },
     "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "#rrggbb" },
     "axis": {
       "type": "object",
       "additionalProperties": false,
-      "description": "An axis' ends: fixed by min and max, or following the data (autoMin, autoMax, or no value given), rounded out to the next tick. With auto and a value, the value is used while there is no data.",
+      "description": "An axis' ends: fixed by min and max, or following the data (autoMin, autoMax, or no value given), rounded out to the next tick. With auto and a value, the value is the least range: the end grows past it only when the data does.",
       "properties": {
         "min": { "type": "number" },
         "max": { "type": "number" },
@@ -108,16 +114,35 @@
         "fill": { "type": "number", "minimum": 0, "maximum": 1, "description": "The filling's opacity of an area or a bar, 0 to 1; the outline is the series' colour. Absent: 0.35 for an area, none for a bar (the outline only)." },
         "stack": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,19}$", "description": "Series with the same key are stacked, in their order: positive values on top of each other, negative ones below zero. A stack stays on one axis and is all bars or none. Bars without a common stack stand side by side in each period." },
         "invert": { "type": "boolean", "description": "The sign swapped: export drawn below zero, say." },
+        "colorScale": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["value", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "number", "description": "A value on the series' scale, as drawn (after invert)." },
+              "color": { "$ref": "#/$defs/color" }
+            }
+          },
+          "description": "Colours by value: the line, the area's filling (its opacity from fill) and the bars take, at each height, the colour of the value there; below the first stop its colour, above the last the last one's. Values rising from stop to stop; not on a stacked series. E.g. a spot price: 0.2 dark blue, 0.3 green, 0.4 yellow, 0.5 orange, 0.6 red."
+        },
+        "fillTo": { "enum": ["zero", "bottom"], "description": "Where an area's filling ends: at zero (default; power taken or fed in, its scale then always shows zero), or at the plot's bottom, for values whose zero means nothing (a temperature: the scale follows the values alone). Areas outside a stack only." },
+        "blend": { "type": "boolean", "description": "With colorScale: blend between the stops (default), or false: each stop's colour up to the next value." },
         "dash": { "type": "boolean", "description": "A dashed line (a set point beside its actual value); lines and areas only." },
         "format": { "type": "string", "maxLength": 40, "description": "printf-style as in datapoints.json (\"%.1f°C\", \"%.2f kW\"): the crosshair's values and the axis' unit." },
         "source": { "$ref": "#/$defs/source" }
       }
     },
     "source": {
-      "description": "Where the values come from: the Miniserver's statistics (\"loxone\"), Stats4Lox on a LoxBerry (\"stats4lox\"), or a sum of those (\"sum\"); other kinds may come.",
+      "description": "Where the values come from: the Miniserver's statistics (\"loxone\"), Stats4Lox on a LoxBerry (\"stats4lox\"), what the Miniserver forecasts (\"forecast\", \"weather\"), or a sum of those (\"sum\"); other kinds may come.",
       "oneOf": [
         { "$ref": "#/$defs/loxoneSource" },
         { "$ref": "#/$defs/stats4loxSource" },
+        { "$ref": "#/$defs/forecastSource" },
+        { "$ref": "#/$defs/weatherSource" },
         {
           "type": "object",
           "required": ["kind", "of"],
@@ -132,8 +157,39 @@
       ]
     },
     "singleSource": {
-      "description": "One source: the Miniserver's statistics or Stats4Lox.",
-      "oneOf": [{ "$ref": "#/$defs/loxoneSource" }, { "$ref": "#/$defs/stats4loxSource" }]
+      "description": "One source: the Miniserver's statistics, Stats4Lox, or what the Miniserver forecasts.",
+      "oneOf": [{ "$ref": "#/$defs/loxoneSource" }, { "$ref": "#/$defs/stats4loxSource" }, { "$ref": "#/$defs/forecastSource" }, { "$ref": "#/$defs/weatherSource" }]
+    },
+    "forecastSource": {
+      "type": "object",
+      "required": ["kind", "control", "field"],
+      "additionalProperties": false,
+      "description": "What a forecast block of the Miniserver expects (docs/forecasts.md), from now on; with the chart's \"ahead\" it reaches into the future.",
+      "properties": {
+        "kind": { "const": "forecast" },
+        "control": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$",
+          "description": "The block's uuid: a Spotpreis-Optimierer (SpotPriceOptimizer) or a PV-Produktionsvorhersage (PvProductionForecast)."
+        },
+        "field": {
+          "enum": ["price", "planned", "energy"],
+          "description": "SpotPriceOptimizer: \"price\" per slot (today's, tomorrow's from about 13:00), \"planned\" the same only where the block plans to switch its output on. PvProductionForecast: \"energy\" the kWh expected per hour (the hour's average kW), today to the day after tomorrow."
+        }
+      }
+    },
+    "weatherSource": {
+      "type": "object",
+      "required": ["kind", "field"],
+      "additionalProperties": false,
+      "description": "A field of the Loxone weather service's hourly forecast (docs/forecasts.md), from the current hour about three and a half days ahead; needs the weather service on the Miniserver.",
+      "properties": {
+        "kind": { "const": "weather" },
+        "field": {
+          "enum": ["temperature", "perceivedTemperature", "dewPoint", "precipitation", "windSpeed", "windDirection", "solarRadiation", "relativeHumidity", "pressure", "weatherType"],
+          "description": "°C (temperature, perceivedTemperature, dewPoint), mm per hour (precipitation), km/h (windSpeed), degrees (windDirection), W/m² (solarRadiation), % (relativeHumidity), hPa (pressure), the Loxone weather type code (weatherType)."
+        }
+      }
     },
     "loxoneSource": {
       "type": "object",

@@ -121,10 +121,7 @@ Ausgabenlimit.
 ### Spätere Änderungen
 
 Öffne den Haus-Assistenten und sag, was falsch ist, z. B. *„Das Badfenster liegt 20 cm zu weit
-rechts"* oder *„Die Garage hat ein Flachdach."* Claude ändert nur das. Ein Dach, das in einem
-älteren Modell aus mehreren Stücken besteht (etwa ein Zwerchgiebel aus überlappenden Teilen),
-fasst Claude auf Wunsch zu einem Dach zusammen: *„Mach das Hauptdach mit dem Zwerchgiebel zu
-einem Dach."* Ein Erker gehört zu seinem Raum und bekommt ein eigenes kleines Dach: *„Die
+rechts"* oder *„Die Garage hat ein Flachdach."* Claude ändert nur das. Ein Erker gehört zu seinem Raum und bekommt ein eigenes kleines Dach: *„Die
 Küche hat nach Norden einen Erker, 1 m tief und 2,30 m breit, mit Pultdach an der Wand."* Auch
 Gauben: *„Auf der Südseite eine Schleppgaube, Front 1,60 m breit ab 7,10 m, 1 m hinter der Traufe,
 Frontwand 2,40 m hoch, mit zweiflügeligem Fenster."* Ein Raum, der über zwei Geschosse offen ist

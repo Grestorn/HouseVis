@@ -80,7 +80,7 @@ the user calls them.
 | `<model folder>/playbacks/<id>.json` | skill (block 11) | playbacks for the app's "Vorführungen …" panel |
 | `<model folder>/panels/<id>.json` | skill (block 12) | flow diagrams (energy, hot water) for the app's pages |
 | `test-output/house-check/` | `house:check` | plan drawings and renders for comparison |
-| `test-output/plan-tiles/<file>[-p<page>]/` | `plans:tiles` | full-resolution tiles of plan sheets and scans |
+| `test-output/plan-tiles/<file>[-p<page>]/` | `house:tiles` | full-resolution tiles of plan sheets and scans |
 
 Reference: [reference/format.md](reference/format.md) (from plans to coordinates; read it and
 `${CLAUDE_PLUGIN_ROOT}/skills/house-model/schema/house.schema.json` before block 1), [reference/loxone-mapping.md](reference/loxone-mapping.md)
@@ -88,7 +88,7 @@ Reference: [reference/format.md](reference/format.md) (from plans to coordinates
 
 ## Tools
 
-**First, once per session: check the versions.** This skill was built for HouseVis 1.1.0.
+**First, once per session: check the versions.** This skill was built for HouseVis 1.2.0.
 Run `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --version` (it prints `HouseVis <version>`). If it prints a different version, tell
 the user before anything else, in their language:
 - **The app is newer:** this skill is out of date and may not know what the app reads now. Update
@@ -101,8 +101,9 @@ Then go on with the task, unless the user wants to update first. Same version: s
 
 The tools are the installed HouseVis app's command line. It is installed per user, by default
 as `%LOCALAPPDATA%\Programs\HouseVis\HouseVis.exe`; the commands below call it that way from the
-Bash tool. If that file does not exist, ask the user where HouseVis is installed (or to install it)
-and use that path. In PowerShell: `& "$env:LOCALAPPDATA\Programs\HouseVis\HouseVis.exe" --house-check …`.
+Bash tool. On macOS the app is `/Applications/HouseVis.app/Contents/MacOS/HouseVis`: use that path in
+place of the Windows one in every command. If neither exists, ask the user where HouseVis is installed
+(or to install it) and use that path. In PowerShell: `& "$env:LOCALAPPDATA\Programs\HouseVis\HouseVis.exe" --house-check …`.
 Run these commands yourself. Should the user ever have to run one, give it in the Bash form,
 `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" …`, as below: Claude Code's `!` prefix runs
 Bash, where `%LOCALAPPDATA%` is not replaced.
@@ -134,7 +135,7 @@ All options, with their defaults: `house:check` takes `--out <folder>` (default
 `--lux <n>`, `--weather <code>`, `--device <id>` (another device's pages) and `--page <n|id|title>`
 (only that page), or `--live` instead of the simulation options: the Miniserver's current values
 (the app's stored sign-in), e.g. for a picture of the finished house as it is right now; the
-check renders stay simulated, so they compare. `plans:tiles` takes `--pages 1-3,5`, `--dpi 50..600` (300),
+check renders stay simulated, so they compare. `house:tiles` takes `--pages 1-3,5`, `--dpi 50..600` (300),
 `--rotate 0|90|180|270`, `--tile <px>` (1400) and `--out <folder>` (default
 `test-output/plan-tiles/`). `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --house-check --help` prints the complete list. Exit codes:
 0 done, 1 failed (errors listed at the end), 2 wrong arguments. Do not try to discover options by
@@ -155,7 +156,7 @@ Open the PNGs it writes with the Read tool and compare them with the plans yours
    - A house model is there: **never** write the new one into it. Say whose model it is (the one
      the app shows now), suggest `plans/<project>/config/` instead and ask.
    - For an existing project, take the folder `model-notes.md` names (*Model folder*); for a
-     correction of the model the app shows, the folder `config:folder` prints.
+     correction of the model the app shows, the folder `house:folder` prints.
    Note the choice in `model-notes.md` under *Model folder*. When it is not the app's folder,
    tell the user to open it in HouseVis (menu **Konfigurationsordner …**, the app restarts with
    it) to watch the house take shape.
@@ -398,7 +399,7 @@ Treat such a warning as a lost mapping until the user says the room stays withou
    device editor.
 
 Views and devices (pages) for everyday use are not part of this skill: the user makes them in the
-Windows app (menus "Ansichten bearbeiten …" and "Geräte / Seiten bearbeiten …"); the check views are only
+desktop app (menus "Ansichten bearbeiten …" and "Geräte / Seiten bearbeiten …"); the check views are only
 for comparison. So are data panels (any Loxone value with icon and unit on a page, e.g. PV power or
 energy: "+ Datenpanel" in the device editor, which lists the Miniserver's values; they live in
 `devices.json`, not in `datapoints.json`). Mention that the user's own views must list the room ids

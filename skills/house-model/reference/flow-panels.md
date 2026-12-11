@@ -200,8 +200,8 @@ lines that look tangled even without crossing. Fix and look again; show the user
 ## Fit the stage
 
 Once the layout stands, **always fit the stage to the drawing**, so the panel has no empty space
-around it, only a small margin to the edges (4 units; 12 at the top, where the panel's title and its
-"Live" or range badge sit over the stage), and fills the area it is placed in:
+around it, only a small margin to the edges (4 units; 12 at the top, where the panel's title sits
+over the stage), and fills the area it is placed in:
 `house:check` prints "room to spare" per side beyond that margin (negative where the drawing comes
 closer or runs over the edge, so the fit grows the stage there) with the stage that holds the
 drawing and the shift for every `at` and corner, and prints nothing once it fits. Apply it every
@@ -265,7 +265,8 @@ without sun (`actual` > 0).
 A value's history comes from its control's Statistics V2 counters: `loxone_controls` lists them
 as "statistics of total, totalNeg" on the control. Without them the node shows no value in a
 history range (its icon stays). `counters` names other outputs where they are not `total` /
-`totalNeg`. `ranges` limits the ranges the tap steps through.
+`totalNeg`. `ranges` limits the ranges offered in the diagram's full-screen view (a tap on it opens that;
+on the page it stays live).
 
 ## Mapping from Loxone
 

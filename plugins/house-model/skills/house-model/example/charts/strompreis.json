@@ -1,0 +1,97 @@
+{
+  "title": "Strompreis",
+  "range": "hour",
+  "ranges": [
+    "hour",
+    "day"
+  ],
+  "ahead": 36,
+  "frameColor": "#4a5a7a",
+  "axes": {
+    "left": {
+      "unit": "€/kWh",
+      "decimals": 2
+    }
+  },
+  "series": [
+    {
+      "name": "Gezahlt",
+      "color": "#9ab0d0",
+      "style": "area",
+      "fill": 0.3,
+      "colorScale": [
+        {
+          "value": 0.2,
+          "color": "#1f3fbf"
+        },
+        {
+          "value": 0.3,
+          "color": "#2fbf4f"
+        },
+        {
+          "value": 0.4,
+          "color": "#ffd34d"
+        },
+        {
+          "value": 0.5,
+          "color": "#ff8a3c"
+        },
+        {
+          "value": 0.6,
+          "color": "#e5413a"
+        }
+      ],
+      "format": "%.3f €/kWh",
+      "source": {
+        "kind": "loxone",
+        "control": "1c0de0f0-0000-0000-ffffdec0de000000",
+        "output": "current"
+      }
+    },
+    {
+      "name": "Prognose",
+      "color": "#ffd34d",
+      "dash": true,
+      "colorScale": [
+        {
+          "value": 0.2,
+          "color": "#1f3fbf"
+        },
+        {
+          "value": 0.3,
+          "color": "#2fbf4f"
+        },
+        {
+          "value": 0.4,
+          "color": "#ffd34d"
+        },
+        {
+          "value": 0.5,
+          "color": "#ff8a3c"
+        },
+        {
+          "value": 0.6,
+          "color": "#e5413a"
+        }
+      ],
+      "format": "%.3f €/kWh",
+      "source": {
+        "kind": "forecast",
+        "control": "1c0de0f0-0000-0000-ffffdec0de000000",
+        "field": "price"
+      }
+    },
+    {
+      "name": "Geplant",
+      "color": "#6fd08c",
+      "style": "area",
+      "fill": 0.4,
+      "format": "%.3f €/kWh",
+      "source": {
+        "kind": "forecast",
+        "control": "1c0de0f0-0000-0000-ffffdec0de000000",
+        "field": "planned"
+      }
+    }
+  ]
+}

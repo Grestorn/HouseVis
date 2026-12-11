@@ -80,7 +80,11 @@ Quirks that matter here:
   color and brightness; `masterColor`/`masterValue` are inputs and useless as feedback. Plain
   switch outputs (subcontrol type `Switch`, state `active`) have no color: use only `light`.
 - Which output belongs to which room is not always obvious (one controller may serve several
-  areas, e.g. bedroom and walk-in closet). Ask.
+  areas, e.g. bedroom and walk-in closet). Ask. With one controller for several rooms, map its
+  moods (`light`) only in the room it belongs to; the others get just their outputs
+  (`lightColor`). The app's room control switches a controller as a whole (moods, "Aus", "Raum
+  verlassen"), so it offers the controller only in the room with its moods, and the others none:
+  tell the user so.
 - Contacts: write the draft first, then read the live values (see step 4). If (almost) every
   contact reads `true` while the windows are surely closed (night, winter), they report 1 when
   closed → `invert` on all of them. Contacts named "… offen"/"… open" usually report 1 when open.
@@ -164,9 +168,37 @@ Quirks that matter here:
 - **Areas with controls of their own** (a sauna with its control's `tempActual`/`tempTarget`/
   `power`, its own light output and audio zone) can become a room of their own even if Loxone
   files their controls under another room; suggest it.
+- **A sauna and a wallbox** get controls of their own in the app, found through an indicator that
+  reads the block, as a room's music is through its music indicator. A `Sauna` block: an
+  indicator in the sauna's room (`room`) on its states, e.g. `"kind": "sauna"` on `active` with
+  rules for `drying` and `error` before it, a `value` on `tempActual` with Loxone's format; the
+  room control then offers on, off with drying, the target temperature, the timer and, with an
+  evaporator, humidity and mode. A `Wallbox2`: its indicator (usually at a point by the parking
+  space, `value` on `actual`, a rule on `connected`, a second for unplugged) is tapped to choose
+  its charging mode. Without such an indicator neither is offered; say so when the user has
+  either. You write no command here either.
+- **Further switches and buttons in the room control** (house.json `rooms[].actions`,
+  `${CLAUDE_PLUGIN_ROOT}/skills/house-model/reference/model-format.md`, *Rooms and their values*): **only when the user asks** ("put the
+  display cabinet light in the kitchen's control", "a button for the sauna"). The app controls a
+  room's light, climate, presence and shading from its roles by itself; an action is for anything
+  else the user wants to switch from there. It must be a `Switch` (on and off, its state shown) or
+  a `Pushbutton` (a pulse): find it in the inventory, map its `active` state (`"as": "boolean"`;
+  reuse a datapoint that already reads it, e.g. a light output's), and add
+  `{ "name": <short, as the button says it>, "datapoint": <id> }` to that room's `actions` (at
+  most 8). Any other block type the app would not offer: say so instead of adding it. You never
+  write a command: what a switch or button does is fixed by its type.
+- **The house panel** (house.json `controls`, `${CLAUDE_PLUGIN_ROOT}/skills/house-model/reference/model-format.md`, *Rooms and their values*): **only when
+  the user asks** ("house-wide controls", "a panel for the whole house", "Haus verlassen"). Offer
+  the installation's house-wide central blocks from the inventory (`CentralLightController`,
+  `CentralAudioZone`, `CentralJalousie`, `CentralWindow`, `CentralGate`; usually in a room like
+  "Zentral", not the per-room ones named "Alle") and the switches the user names (e.g. "Abwesend"
+  for leaving the house, a `Switch` or `Pushbutton`). Map a central block's `events` state, a
+  switch's `active` (`"as": "boolean"`), and add `{ "name": <short>, "datapoint": <id> }` (at most
+  12, in the order the user wants them). Never the alarm system (`Alarm`, `CentralAlarm`): the
+  app does not offer it (owner's decision); say so if asked.
 - An interior door's contact goes on that door's `data.open`, as for an exterior one (the door is
   an opening on the interior wall, *Openings* in format.md). Values without a place in the model
-  yet (a sauna's "active" state) are kept as unreferenced datapoints, so they need no second
+  yet (a sauna's bench temperature) are kept as unreferenced datapoints, so they need no second
   search later.
 
 ## Procedure

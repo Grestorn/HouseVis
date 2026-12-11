@@ -143,6 +143,30 @@ roof planes exactly.
   indicator with a value in the room's row: that stays for values without a room role (a pond, a
   heat pump).
 
+**Actions**: `rooms[].actions` (optional, at most 8) are further switches and buttons the room
+control offers, which a tap on the room (its floor or a wall) opens,
+added on the user's request: `{ "name": "Vitrine", "datapoint": "light.kueche.vitrine" }`. The
+datapoint's Loxone block decides what it does: a `Switch` turns on and off and shows its state, a
+`Pushbutton` gives a pulse; one of another type is not offered. The datapoint must exist; names
+are unique per room.
+
+**The house panel**: top-level `controls` (optional, at most 12), the same `{ name, datapoint }`
+entries for the whole house, which a tap on the house outside any room or window opens,
+added on the user's request. The datapoint's block decides
+what an entry offers: a `CentralLightController` how many lights are on and "all off", a
+`CentralAudioZone` play, pause, quieter and louder for all zones, a `CentralJalousie` the shading
+row, a `CentralWindow` or `CentralGate` the window's or gate's row (each sent to the central), a
+`Switch` or `Pushbutton` as in a room (e.g. "Haus verlassen" on the installation's own "Abwesend"
+switch: HouseVis does nothing beyond switching it). A central block has no state worth showing:
+map its `events` state. Names are unique.
+
+```json
+"controls": [
+  { "name": "Licht", "datapoint": "zentral.licht" },
+  { "name": "Haus verlassen", "datapoint": "zentral.abwesend" }
+]
+```
+
 ## Openings
 
 ```json

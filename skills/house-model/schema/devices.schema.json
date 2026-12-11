@@ -86,6 +86,10 @@
           "type": "boolean",
           "description": "Every animation (presence glow, anemometer, moving windows, clouds, rain, snow) steps 10 times a second instead of 30, for weak devices. Default false."
         },
+        "control": {
+          "type": "boolean",
+          "description": "The house can be controlled from this device: a tap on a room or a window offers its light, climate, presence and shading (docs/house-control.md). Default true; false shows the house only."
+        },
         "landscape": { "$ref": "#/$defs/orientation" },
         "portrait": { "$ref": "#/$defs/orientation", "description": "If missing, the landscape pages apply (and vice versa)." }
       }
@@ -116,6 +120,10 @@
           "description": "What the page shows, each placed in percent of the page: views, and optionally a clock, a date, data panels, cameras and diagrams from the panel library.",
           "items": { "$ref": "#/$defs/component" }
         },
+        "linkCharts": {
+          "type": "boolean",
+          "description": "Only with components: the page's charts share one time window. Choosing a range, swiping, \"Jetzt\" and a tap's crosshair in one chart move all of them; a chart reaches as far ahead as the farthest on the page. Each keeps its own value scales (docs/charts.md)."
+        },
         "weather": {
           "type": "boolean",
           "description": "Only with components: the current weather as the page's sky behind all its views, rain or snow lightly over them (docs/weather.md). Needs the weather roles in house.json (\"data\"); drawn once however many views the page holds."
@@ -143,15 +151,34 @@
     "component": {
       "type": "object",
       "required": ["type"],
-      "properties": { "type": { "enum": ["view", "clock", "date", "panel", "camera", "diagram", "chart"] } },
+      "properties": { "type": { "enum": ["view", "clock", "date", "panel", "camera", "diagram", "chart", "weatherForecast"] } },
       "oneOf": [
         { "$ref": "#/$defs/viewComponent" },
         { "$ref": "#/$defs/widgetComponent" },
         { "$ref": "#/$defs/panelComponent" },
         { "$ref": "#/$defs/cameraComponent" },
         { "$ref": "#/$defs/diagramComponent" },
-        { "$ref": "#/$defs/chartComponent" }
+        { "$ref": "#/$defs/chartComponent" },
+        { "$ref": "#/$defs/weatherForecastComponent" }
       ]
+    },
+    "weatherForecastComponent": {
+      "type": "object",
+      "description": "The Loxone weather service's forecast (docs/forecasts.md): the coming hours or days side by side, each with the weather type's icon, the temperature and the precipitation; drawn over the page's views like a data panel, hidden while the Miniserver has no forecast.",
+      "required": ["type", "id", "area"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "weatherForecast" },
+        "id": { "$ref": "#/$defs/id", "description": "Unique among the page's forecast panels." },
+        "area": { "$ref": "#/$defs/area" },
+        "mode": { "enum": ["hours", "days"], "description": "One column per coming hour, or per day from today (highest and lowest temperature, the day's precipitation). Default hours." },
+        "count": { "type": "integer", "minimum": 1, "maximum": 24, "description": "Columns; default 8 hours or 4 days (the forecast reaches about 3.5 days, so at most 4 days)." },
+        "direction": { "enum": ["horizontal", "vertical"], "description": "Columns side by side (default) or rows one below the other." },
+        "frame": { "type": "boolean", "description": "Drawn on a plate (\"background\") with a border." },
+        "background": { "$ref": "#/$defs/background" },
+        "pv": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$", "description": "A PV production forecast's (PvProductionForecast) uuid: its full screen shows each day's expected yield." },
+        "price": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$", "description": "A spot price optimizer's (SpotPriceOptimizer) uuid: its full screen shades the hours it planned to switch on." }
+      }
     },
     "chartComponent": {
       "type": "object",
@@ -226,12 +253,14 @@
     },
     "panelEntry": {
       "type": "object",
-      "description": "One value of a data panel. More fields may come (e.g. icons depending on the value).",
-      "required": ["id", "loxone"],
+      "description": "One value of a data panel: a Loxone state (\"loxone\") or a value derived from the Miniserver's forecasts (\"forecast\"), exactly one of the two. More fields may come (e.g. icons depending on the value).",
+      "required": ["id"],
+      "oneOf": [{ "required": ["loxone"] }, { "required": ["forecast"] }],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id", "description": "Unique within the panel." },
         "loxone": { "$ref": "#/$defs/loxoneAddress" },
+        "forecast": { "$ref": "#/$defs/forecastValue" },
         "name": { "type": "string", "maxLength": 60, "description": "Shown with the value; absent or empty: no name." },
         "icon": {
           "$ref": "#/$defs/icon",
@@ -241,7 +270,63 @@
           "type": "string",
           "maxLength": 40,
           "description": "Loxone's format of the value, copied from the structure file, e.g. \"%.1f kWh\" or \"%.0f%%\". Absent: the number as it is."
+        },
+        "showWhen": { "$ref": "#/$defs/panelCondition" }
+      }
+    },
+    "forecastValue": {
+      "description": "A value derived from the Miniserver's forecasts (docs/forecasts.md). A time's value for \"showWhen\" is the hours until it (0 while it runs); the panel shows the time.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["pick", "control"],
+          "additionalProperties": false,
+          "description": "From a spot price optimizer (SpotPriceOptimizer): the start of the cheapest whole hour still to come, its price, or the start of the next hour it planned to switch on.",
+          "properties": {
+            "pick": { "enum": ["cheapestStart", "cheapestPrice", "nextPlanned"] },
+            "control": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$", "description": "The block's uuid." }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["pick", "control"],
+          "additionalProperties": false,
+          "description": "From a PV production forecast (PvProductionForecast): the kWh of the next hour, or of the rest of today.",
+          "properties": {
+            "pick": { "enum": ["nextHour", "restOfToday"] },
+            "control": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$", "description": "The block's uuid." }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["pick", "hours"],
+          "additionalProperties": false,
+          "description": "From the weather service: the temperature in so many hours, or the precipitation (mm) over the next so many hours.",
+          "properties": {
+            "pick": { "enum": ["temperatureIn", "precipitationNext"] },
+            "hours": { "type": "integer", "minimum": 1, "maximum": 72 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["pick"],
+          "additionalProperties": false,
+          "description": "From the weather service: when the next rain starts.",
+          "properties": { "pick": { "const": "nextRain" } }
         }
+      ]
+    },
+    "panelCondition": {
+      "type": "object",
+      "description": "The entry shows only while its own value meets this one comparison; a value not received yet does not. Absent: always shown. A panel none of whose entries shows is hidden.",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "equals": { "type": ["string", "number"], "maxLength": 60, "description": "Compared as numbers when both sides are numbers, else as text." },
+        "notEquals": { "type": ["string", "number"], "maxLength": 60 },
+        "above": { "type": "number" },
+        "below": { "type": "number" }
       }
     },
     "loxoneAddress": {

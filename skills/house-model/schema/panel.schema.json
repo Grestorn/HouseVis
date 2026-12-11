@@ -55,7 +55,7 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "enum": ["24h", "7d", "30d", "12m"] },
-      "description": "The history ranges a tap steps through after the live values; absent: all of them. A range shows only where the Miniserver keeps a counter's statistics."
+      "description": "The history ranges offered besides the live values in the diagram's full-screen view; absent: all of them. A range shows only where the Miniserver keeps a counter's statistics."
     }
   },
   "$defs": {

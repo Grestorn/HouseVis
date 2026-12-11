@@ -1,0 +1,43 @@
+{
+  "title": "PV-Prognose",
+  "range": "hour",
+  "ranges": [
+    "hour",
+    "day"
+  ],
+  "ahead": 60,
+  "frameColor": "#4a5a7a",
+  "axes": {
+    "left": {
+      "unit": "kWh",
+      "decimals": 1
+    }
+  },
+  "series": [
+    {
+      "name": "Erzeugt",
+      "color": "#ffa63d",
+      "style": "bar",
+      "amount": "integral",
+      "fill": 0.5,
+      "format": "%.2f kWh",
+      "source": {
+        "kind": "loxone",
+        "control": "1c0de0a0-0000-0000-ffffdec0de000000",
+        "output": "actual"
+      }
+    },
+    {
+      "name": "Prognose",
+      "color": "#ffd34d",
+      "style": "bar",
+      "amount": "integral",
+      "format": "%.2f kWh",
+      "source": {
+        "kind": "forecast",
+        "control": "1c0de0f1-0000-0000-ffffdec0de000000",
+        "field": "energy"
+      }
+    }
+  ]
+}

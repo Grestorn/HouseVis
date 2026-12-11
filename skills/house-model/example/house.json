@@ -27,7 +27,7 @@
     { "id": "garderobe", "name": "Garderobe", "data": { "light": "garderobe.light" } },
     { "id": "diele", "name": "Diele", "data": { "temperature": "diele.temperature", "targetTemperature": "diele.target", "heating": "diele.heating", "cooling": "diele.cooling", "climateMode": "diele.mode", "climateOverride": "diele.override", "presence": "diele.presence", "light": "diele.light", "lightColor": "light.diele.decke" } },
     { "id": "speis", "name": "Speis" },
-    { "id": "kueche", "name": "Küche", "data": { "temperature": "kueche.temperature", "targetTemperature": "kueche.target", "heating": "kueche.heating", "cooling": "kueche.cooling", "climateMode": "kueche.mode", "climateOverride": "kueche.override", "presence": "kueche.presence", "light": "kueche.light", "lightLevel": "light.kueche.spots" } },
+    { "id": "kueche", "name": "Küche", "data": { "temperature": "kueche.temperature", "targetTemperature": "kueche.target", "heating": "kueche.heating", "cooling": "kueche.cooling", "climateMode": "kueche.mode", "climateOverride": "kueche.override", "presence": "kueche.presence", "light": "kueche.light", "lightLevel": "light.kueche.spots" }, "actions": [{ "name": "Vitrine", "datapoint": "light.kueche.vitrine" }] },
     {
       "id": "wohnen-essen",
       "name": "Wohnen/Essen",
@@ -415,6 +415,12 @@
     ]
   },
   "data": { "outsideBrightness": "aussen.helligkeit", "outsideTemperature": "aussen.temperatur", "feltTemperature": "aussen.gefuehlte-temperatur", "humidity": "aussen.luftfeuchte", "windSpeed": "aussen.wind", "windDirection": "aussen.windrichtung", "windWarning": "aussen.windwarnung", "rain": "aussen.regen", "sunshine": "aussen.sonnenschein", "weatherType": "aussen.wettertyp" },
+  "controls": [
+    { "name": "Licht", "datapoint": "zentral.licht" },
+    { "name": "Musik", "datapoint": "zentral.audio" },
+    { "name": "Jalousien", "datapoint": "zentral.jalousien" },
+    { "name": "Haus verlassen", "datapoint": "zentral.abwesend" }
+  ],
   "indicators": [
     {
       "id": "musik-wohnen-essen",
@@ -459,6 +465,16 @@
       "rules": [
         { "when": { "datapoint": "kind-1.audio", "equals": 2 } },
         { "when": { "datapoint": "kind-1.audio", "equals": 1 }, "kind": "music-paused" }
+      ]
+    },
+    {
+      "id": "sauna",
+      "kind": "sauna",
+      "room": "bad",
+      "value": { "datapoint": "bad.sauna-temperatur" },
+      "rules": [
+        { "when": { "datapoint": "bad.sauna-trocknung", "equals": 1 }, "kind": "sauna-drying" },
+        { "when": { "datapoint": "bad.sauna", "equals": 1 } }
       ]
     },
     {
@@ -510,7 +526,7 @@
       "kind": "wallbox",
       "position": { "floor": "eg", "x": -0.4, "y": 5, "height": 1.2 },
       "value": { "datapoint": "wallbox.leistung" },
-      "rules": [{ "when": { "datapoint": "wallbox.connected", "equals": 1 } }],
+      "rules": [{ "when": { "datapoint": "wallbox.connected", "equals": 1 } }, { "when": { "datapoint": "wallbox.connected", "equals": 0 }, "kind": "wallbox-unplugged" }],
       "tags": ["Carport"]
     },
     { "id": "pv-dach-sued", "kind": "pv", "pvArray": "pv-sued", "value": { "datapoint": "pv.dach-sued" }, "rules": [{}] },

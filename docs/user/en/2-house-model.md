@@ -116,9 +116,7 @@ hard cap, set a monthly spend limit in the Console.
 ### Later changes
 
 Open the house assistant and say what is wrong, e.g. *"The bathroom window is 20 cm too far
-right"* or *"The garage has a flat roof."* Claude changes only that. A roof that an older
-model built from several pieces (say a cross gable from overlapping parts) Claude merges into
-one on request: *"Make the main roof and the cross gable one roof."* A bay is part of its room
+right"* or *"The garage has a flat roof."* Claude changes only that. A bay is part of its room
 and gets its own small roof: *"The kitchen has a bay to the north, 1 m deep and 2.3 m wide, with a
 shed roof against the wall."* Dormers too: *"On the south slope a shed dormer, front 1.6 m wide
 from 7.1 m, 1 m in from the eave, front wall 2.4 m high, with a two-leaf window."* A room open

@@ -130,6 +130,20 @@
             "maxLength": 40,
             "description": "Display name on the wall, as short as possible."
           },
+          "actions": {
+            "description": "Further switches and buttons the room control offers (docs/house-control.md), added on demand: each a name and a datapoint whose Loxone block is a Switch (on and off, its state shown) or a Pushbutton (a pulse). What a block of another type would be is not offered.",
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": ["name", "datapoint"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "What the button says, e.g. \"Vitrine\" or \"Sauna\"." },
+                "datapoint": { "$ref": "#/$defs/datapointRef", "description": "A datapoint mapped to the block's state (a Switch's or Pushbutton's \"active\")." }
+              }
+            }
+          },
           "data": {
             "description": "Datapoints from datapoints.json per role. Value types: temperature, targetTemperature, humidity, lightLevel, climateMode and climateOverride number; heating, light and presence true/false; lightColor color.",
             "type": "object",
@@ -1782,6 +1796,20 @@
             }
           }
         ]
+      }
+    },
+    "controls": {
+      "description": "The house panel (docs/house-control.md), opened by a tap on the house outside any room or window: house-wide controls, each a name and a datapoint whose Loxone block decides what it offers. A central light controller (all off), central audio (play, pause, louder, quieter), central shading or windows (as a window's), a Switch (on and off) or a Pushbutton (a pulse); a block of another type is not offered. Added on demand, e.g. the central blocks and a switch such as \"Abwesend\" for leaving the house.",
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["name", "datapoint"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "What the panel calls it, e.g. \"Licht\", \"Musik\", \"Jalousien\" or \"Haus verlassen\"." },
+          "datapoint": { "$ref": "#/$defs/datapointRef", "description": "A datapoint mapped to a state of the block (a central block's \"events\", a Switch's or Pushbutton's \"active\")." }
+        }
       }
     },
     "indicators": {

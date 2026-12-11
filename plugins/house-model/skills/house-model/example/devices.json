@@ -17,6 +17,17 @@
               { "type": "view", "view": "suedwest", "area": { "x": 0, "y": 0, "width": 100, "height": 100 } },
               { "type": "clock", "area": { "x": 0, "y": 5, "width": 17, "height": 13 } },
               { "type": "date", "area": { "x": 0, "y": 0, "width": 24, "height": 5 } },
+              { "type": "weatherForecast", "id": "wetter", "area": { "x": 74, "y": 7, "width": 24, "height": 14 }, "mode": "days", "frame": true, "pv": "1c0de0f1-0000-0000-ffffdec0de000000", "price": "1c0de0f0-0000-0000-ffffdec0de000000" },
+              {
+                "type": "panel",
+                "id": "netzbezug",
+                "area": { "x": 35, "y": 2, "width": 30, "height": 7 },
+                "frame": true,
+                "background": { "color": "#b3261e", "opacity": 0.85 },
+                "entries": [
+                  { "id": "netzbezug", "loxone": { "control": "1c0de0a1-0000-0000-ffffdec0de000000", "state": "actual" }, "name": "Hoher Netzbezug", "icon": "warning", "format": "%.1f kW", "showWhen": { "above": 5 } }
+                ]
+              },
               {
                 "type": "panel",
                 "id": "energie",
@@ -63,6 +74,30 @@
             ]
           },
           { "id": "bilanz", "title": "Bilanz", "icon": "chart-column", "components": [{ "type": "chart", "chart": "energie", "area": { "x": 2, "y": 9, "width": 96, "height": 88 }, "frame": true }] },
+          {
+            "id": "prognose",
+            "title": "Prognose",
+            "icon": "cloud-sun",
+            "linkCharts": true,
+            "components": [
+              { "type": "chart", "chart": "strompreis", "area": { "x": 2, "y": 9, "width": 96, "height": 24 }, "frame": true },
+              { "type": "chart", "chart": "pv-prognose", "area": { "x": 2, "y": 35, "width": 96, "height": 24 }, "frame": true },
+              { "type": "chart", "chart": "wetter", "area": { "x": 2, "y": 61, "width": 96, "height": 24 }, "frame": true },
+              {
+                "type": "panel",
+                "id": "vorschau",
+                "area": { "x": 2, "y": 87, "width": 96, "height": 10 },
+                "frame": true,
+                "entries": [
+                  { "id": "guenstig", "forecast": { "pick": "cheapestStart", "control": "1c0de0f0-0000-0000-ffffdec0de000000" }, "name": "Günstigste Stunde", "icon": "alarm-clock" },
+                  { "id": "geplant", "forecast": { "pick": "nextPlanned", "control": "1c0de0f0-0000-0000-ffffdec0de000000" }, "name": "Nächste geplante Stunde", "icon": "check-mark-button" },
+                  { "id": "pv-heute", "forecast": { "pick": "restOfToday", "control": "1c0de0f1-0000-0000-ffffdec0de000000" }, "name": "PV heute noch", "icon": "sun" },
+                  { "id": "temperatur", "forecast": { "pick": "temperatureIn", "hours": 3 }, "name": "In 3 Stunden", "icon": "thermometer" },
+                  { "id": "regen", "forecast": { "pick": "nextRain" }, "name": "Regen ab", "icon": "cloud-with-rain", "showWhen": { "below": 24 } }
+                ]
+              }
+            ]
+          },
           {
             "id": "haustuer",
             "title": "Haustür",
@@ -124,6 +159,30 @@
             ]
           },
           { "id": "bilanz", "title": "Bilanz", "icon": "chart-column", "components": [{ "type": "chart", "chart": "energie", "area": { "x": 2, "y": 9, "width": 96, "height": 88 }, "frame": true }] },
+          {
+            "id": "prognose",
+            "title": "Prognose",
+            "icon": "cloud-sun",
+            "linkCharts": true,
+            "components": [
+              { "type": "chart", "chart": "strompreis", "area": { "x": 2, "y": 9, "width": 96, "height": 24 }, "frame": true },
+              { "type": "chart", "chart": "pv-prognose", "area": { "x": 2, "y": 35, "width": 96, "height": 24 }, "frame": true },
+              { "type": "chart", "chart": "wetter", "area": { "x": 2, "y": 61, "width": 96, "height": 24 }, "frame": true },
+              {
+                "type": "panel",
+                "id": "vorschau",
+                "area": { "x": 2, "y": 87, "width": 96, "height": 10 },
+                "frame": true,
+                "entries": [
+                  { "id": "guenstig", "forecast": { "pick": "cheapestStart", "control": "1c0de0f0-0000-0000-ffffdec0de000000" }, "name": "Günstigste Stunde", "icon": "alarm-clock" },
+                  { "id": "geplant", "forecast": { "pick": "nextPlanned", "control": "1c0de0f0-0000-0000-ffffdec0de000000" }, "name": "Nächste geplante Stunde", "icon": "check-mark-button" },
+                  { "id": "pv-heute", "forecast": { "pick": "restOfToday", "control": "1c0de0f1-0000-0000-ffffdec0de000000" }, "name": "PV heute noch", "icon": "sun" },
+                  { "id": "temperatur", "forecast": { "pick": "temperatureIn", "hours": 3 }, "name": "In 3 Stunden", "icon": "thermometer" },
+                  { "id": "regen", "forecast": { "pick": "nextRain" }, "name": "Regen ab", "icon": "cloud-with-rain", "showWhen": { "below": 24 } }
+                ]
+              }
+            ]
+          },
           {
             "id": "haustuer",
             "title": "Haustür",

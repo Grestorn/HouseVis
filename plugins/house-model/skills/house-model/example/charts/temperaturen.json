@@ -1,6 +1,6 @@
 {
   "title": "Temperaturen",
-  "range": "7d",
+  "range": "day",
   "gridColor": "#2a3346",
   "axes": {
     "left": { "min": 18, "max": 24, "autoMin": true, "autoMax": true, "unit": "°C" },
@@ -10,6 +10,6 @@
     { "name": "Wohnen/Essen", "color": "#ffb454", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de003-0000-0000-ffffdec0de000000", "output": "0" } },
     { "name": "Kind 1", "color": "#7ad38f", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de00a-0000-0000-ffffdec0de000000", "output": "0" } },
     { "name": "Bad", "color": "#ff7aa8", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de009-0000-0000-ffffdec0de000000", "output": "0" } },
-    { "name": "Außen", "color": "#7fb4ff", "axis": "right", "format": "%.1f°C", "source": { "kind": "loxone", "control": "1c0de05f-0000-0000-ffffdec0de000000", "output": "0" } }
+    { "name": "Außen", "color": "#7fb4ff", "axis": "right", "style": "area", "fill": 0.25, "fillTo": "bottom", "format": "%.1f°C", "colorScale": [{ "value": -10, "color": "#8a6cff" }, { "value": 0, "color": "#4aa8ff" }, { "value": 10, "color": "#5cc8a0" }, { "value": 20, "color": "#ffd34d" }, { "value": 30, "color": "#ff5a3c" }], "source": { "kind": "loxone", "control": "1c0de05f-0000-0000-ffffdec0de000000", "output": "0" } }
   ]
 }

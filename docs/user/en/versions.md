@@ -5,6 +5,76 @@
 What changed for you in each version. Update the plugin together with the app (`/plugin marketplace update
 housevis`, [chapter 2](2-house-model.md)).
 
+## 1.2.0
+
+**Important for the tablet:** a configuration with a data panel value shown only under a condition
+or taken from a forecast, a chart with a forecast, more than 8 values or a period by its new name
+or colours by value (from the assistant from 1.2.0 on), a weather forecast, a page with linked
+charts, a device with **Allow house control** turned off, a room with switches or controls for the
+whole house does not load in an app from before 1.2.0. Update the app on the tablet together with
+the desktop app before you export it.
+
+**New: Mac and iPad (beta)**
+- **HouseVis for macOS:** the desktop app as on Windows, with the editors and the house assistant,
+  for Apple Silicon and Intel ([chapter 1](1-install.md#macos-beta)). Signed and notarized by
+  Apple. Still a beta: so far only tried on a rented Mac in the cloud.
+- **HouseVis for the iPad:** the tablet app as on Android, through TestFlight
+  ([chapter 1](1-install.md#ipad-and-iphone-beta)). Still a beta.
+
+**Controlling the house**
+- A tap on a window with shading offers up, down, stop, shade and Loxone's automatic shading, one
+  with a motor of its own (roof window, garage door) open and close; the window lights up
+  meanwhile.
+- A tap on a room (floor, wall or temperature) shows its light, climate, presence, music and
+  shading, plus switches the assistant adds on request; "Raum verlassen" (leave room) switches
+  the light off too.
+- A sauna (on, off with drying, temperature, timer, with an evaporator humidity and program) and,
+  with a tap on its indicator, a wallbox's charging mode.
+- A tap on the house itself shows the controls for the whole house (light, music, shading,
+  switches such as "Haus verlassen").
+- **Allow house control** per device in the device editor.
+
+**Full screen**
+- **Diagrams:** a tap shows a diagram over the whole window; buttons there choose the ranges
+  (24 hours to 12 months), on the page it stays live.
+- **Weather forecast:** a tap shows the whole forecast over time, any hour in detail, notices of
+  rain, frost, wind and heat, and per day the expected PV yield too.
+- **Cameras:** a tap shows a camera over the whole window, live where it has a live picture.
+- **Charts:** the zoom icon shows a chart over the whole window, with range, swiping and tapping as
+  on the page.
+
+**Charts**
+- **Linked:** on a page all charts go together – range, swiping, **Now** and a tap on a moment;
+  charts stacked above each other show the same moment at the same place (a page setting in the
+  device editor).
+- **Periods by unit:** **Hour**, **Day**, **Week**, **Month**, **Year** show two of it each (hours
+  over 2 days … months over 2 years, years over 10 years), so today stands beside yesterday and this
+  month beside the last. Existing charts take this on by themselves.
+- **Zooming** with the mouse wheel and with two fingers: more or less time in the same unit.
+- **Colour by value:** a value is coloured by its height, e.g. the electricity price from dark blue
+  to red or the outside temperature from violet to red (through the assistant).
+- **Scales with a least range:** a scale with a value and "automatic" shows at least that range
+  and grows only when the values go beyond it (e.g. outside -10 to 35 °C).
+- **Up to 10 values** in a chart (8 before).
+
+**Forecasts and data panels**
+- **Forecasts in charts:** spot price (and the hours the optimizer plans), PV production and the
+  Loxone weather service's forecast, from the Miniserver; a chart's period reaches past now with a
+  line at now. The demo house shows them on a page "Prognose".
+- **Weather forecast on a page:** the coming hours or days of the Loxone weather service, each
+  with an icon, the temperature and the rain.
+- **Forecast values in data panels:** the cheapest hour still to come, the next planned hour, PV
+  for the rest of the day, the temperature in a few hours, when the rain starts.
+- **Data panels show values only when needed:** per value **Show** “Always” or only while it is =,
+  ≠, > or < a text or number, e.g. only when rain is due within two hours; a panel with nothing to
+  show disappears, e.g. a red warning while Loxone reports an emergency power mode.
+
+**Fixed**
+- With a real Miniserver the weather forecast showed only the current hour.
+- The background colour was hard to see in the device editor.
+- A view with many light sources was all see-through on some tablets: there it now draws simple
+  lighting and says so.
+
 ## 1.1.0
 
 **Important for the tablet:** a configuration with a diagram, a chart or a view with a bar, thermometer or tinted floor does not load in an app from before

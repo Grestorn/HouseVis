@@ -15,7 +15,9 @@ as music playing. The house is cut open per view, so you look into the rooms.
 
 - **Windows app**: the full app, with editors for views, devices and pages, and the house
   assistant.
-- **Android app**, for wall tablets: shows a configuration exported from the Windows app.
+- **Android app**, for wall tablets: shows a configuration exported from the desktop app.
+- **Beta:** the same desktop app for **macOS** (Apple Silicon and Intel) and the tablet app for the
+  **iPad** and **iPhone** (through TestFlight).
 
 **Downloads: [www.housevis.de/download](https://www.housevis.de/download/)** (in German). The
 [website](https://www.housevis.de) also has a demo in the browser. This repository holds the guide and

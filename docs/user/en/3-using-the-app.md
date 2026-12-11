@@ -17,7 +17,7 @@
 | Menu item | What for |
 |---|---|
 | Connect to Miniserver | sign in, change the Miniserver |
-| Loxone UI sign-in … | how the Loxone page signs in. Best sign in once directly on the Loxone page (**Go to the Loxone page** takes you there and, on Windows, adds one if the device has none): HouseVis keeps only a token, your password stays private, and the page stays signed in – without the Miniserver's login mail. HouseVis renews the token itself; only if the app is not used for a long time can it expire. Optionally, user and password can be stored in HouseVis too (encrypted; a small extra risk). Only with an encrypted connection |
+| Loxone UI sign-in … | how the Loxone page signs in. Best sign in once directly on the Loxone page (**Go to the Loxone page** takes you there and, in the desktop app, adds one if the device has none): HouseVis keeps only a token, your password stays private, and the page stays signed in – without the Miniserver's login mail. HouseVis renews the token itself; only if the app is not used for a long time can it expire. Optionally, user and password can be stored in HouseVis too (encrypted; a small extra risk). Only with an encrypted connection |
 | Cameras … | add and set up cameras (Reolink, Loxone Intercom, others), store a camera's user and password, look at a test picture ([Cameras](#cameras)); on the tablet only the sign-in |
 | Stats4Lox … | set up Stats4Lox on the LoxBerry as a second source of charts ([Values from Stats4Lox](#values-from-stats4lox)); once on each device |
 | AI assistant … | change the model with Claude ([chapter 2](2-house-model.md)) and more: create playbacks, check the mapping to Loxone |
@@ -31,7 +31,7 @@
 | Settings … | tablet only: the app's language and the size of the Loxone page for this device, apart from the global settings |
 | Device: … | test how another device's pages look; the devices are in its submenu |
 | Playbacks … | what the app shows by itself. **Demo house**: the house itself with its values, to look around in (“End the demo” in the menu brings back yours); every weather type in turn (weather demo; a click on the house shows the next); a whole day in two minutes, the pages turning by themselves (showcase, for a screen left running); and short clips (lights in the evening, …). **Your house**: your own playbacks, made for you by the house assistant, e.g. “Make a playback like ‘A day in two minutes’ for my house”, with made-up values or the current ones. Esc or a click ends a playback; “Continuous loop” keeps it running. |
-| **Forum: help and feedback (German)** | opens [forum.housevis.de](https://forum.housevis.de) in the browser: questions, bug reports, ideas (Windows only) |
+| **Forum: help and feedback (German)** | opens [forum.housevis.de](https://forum.housevis.de) in the browser: questions, bug reports, ideas (desktop app only) |
 
 ## Views: what you see
 
@@ -57,7 +57,7 @@ there shows in the column next to it. Then:
   colour from blue around 15 °C to red from 26 °C, a white tick at the target) or **tint the
   floor** (each room in the colour of its temperature; for views from above, the light then shows
   on the walls only). Tapping the bar, thermometer or floor opens the climate panel, tapping again
-  closes it. Each can also be turned off: **climate icons** (mode, heating, cooling) and **status
+  closes it; where the room has a control (see *Controlling*), it opens that instead. Each can also be turned off: **climate icons** (mode, heating, cooling) and **status
   icons** (music, open windows and other indicators). Under **Open windows and doors** their
   colour, strength and whether they pulse; under **Presence** how strongly the floor of a room
   with someone in it pulses (off at the far left). Drag climate panels and icons in the picture to
@@ -70,6 +70,55 @@ there shows in the column next to it. Then:
   to a view starts a new one from it, the trash can deletes it. On a new view's first **Save**
   (Ctrl+S) HouseVis asks whether every device should get a page with it. Ctrl+Z undoes.
 
+### Controlling
+
+**A tap on a window** with shading or a motor of its own (a roof window, a garage door) shows its
+control as icons (their names show when pointing at them): open, close, ajar and stop for the
+window itself, a gate asks once more before it opens or closes; the window lights up meanwhile, so
+you see that you hit the right one. For the shading down and up (the chevrons), stop (the square),
+shade (the sun) and **A** for Loxone's automatic shading by the sun: the A is lit while it is on,
+and any command by hand switches it off. At the top it says how far the shading is closed and
+whether it is moving. A command shows a spinner in its button until the Miniserver
+has carried it out. A tap beside it (which does nothing else), **✕** or Esc closes the control; after half a minute without a touch it closes by
+itself.
+
+![Controlling a window's shading](../images/en/shade-control.jpg)
+
+**A tap on a room** (its floor or one of its walls) shows its control, the room outlined meanwhile: the **light** with
+its moods and **Off**, the **climate** with actual and target temperature, **−** and **+** (0.5°
+each) and **Comfort** (for two hours), **presence** with **Leave room** (which switches the light off too), the **music** (play or pause, next track, quieter, louder), the **windows** together
+where Loxone has a central block for the room's windows, and the **shading** of all the room's
+windows together. Under **More** are switches and buttons you want for the room
+(e.g. a display cabinet light): tell the house assistant what to add; it finds the block in
+Loxone and enters it.
+
+![Controlling a room](../images/en/room-control.jpg)
+
+A **sauna** appears in its room's control once one of the room's indicators shows it: **Switch
+on**, **Switch off (dry)** (starts its drying phase; while drying or airing the button says **Off
+now**), the target temperature with **−** and **+** (1° each) and the **timer**; with an evaporator
+also the humidity (5 % each) and the program. A tap on a **wallbox**'s indicator chooses its
+charging mode: the modes named in Loxone and **Manual**. The house assistant adds the indicators
+for them.
+
+![Controlling a sauna](../images/en/sauna-control.jpg)
+
+![Choosing a wallbox's charging mode](../images/en/wallbox-control.jpg)
+
+**A tap on the house itself** (a roof, a slab's edge, an outbuilding; not on a room, a window or
+the garden) opens the controls for the whole house: e.g. the **light** (how many rooms are lit,
+**All off**), the **music** in every zone, the central **shading** and switches such as **Haus
+verlassen**. The house assistant sets up what is there on request, from the central blocks of your
+Loxone configuration; "Haus verlassen" switches your own Loxone switch for it (e.g. "Abwesend").
+The alarm system stays in the Loxone app.
+
+![Controlling the whole house](../images/en/house-control.jpg)
+
+Only what is in the Loxone mapping can be controlled, and only if HouseVis's Miniserver user has
+the right to; otherwise the control says that the Miniserver refuses. In the device editor
+**Allow house control** (at the top of the settings) switches it off for a device (e.g. a display in the hall that should only
+show). In the demonstrations every command goes to the demo house, never to your Miniserver.
+
 ## Pages and devices
 
 ![Device editor](../images/en/device-editor.jpg)
@@ -78,8 +127,8 @@ Menu → **Edit devices / pages …**: every device (PC, tablet, phone) has its 
 **Pages** adds a **HouseVis page** (views, clock, date and data panels, placed in the preview,
 which shows the views themselves) or a **Loxone UI** page with the Loxone interface. Per page: the
 **Title**, with its icon in the page bar in front of it (a click chooses it from the same sets as
-the indicators, one-colour ones with a color, or "Show no icon"), and **Show the current
-weather**. The **+** beside **Panels** adds what lies on the page: a **View** (beside it the views
+the indicators, one-colour ones with a color, or "Show no icon"), **Show the current
+weather** and **Link charts**. The **+** beside **Panels** adds what lies on the page: a **View** (beside it the views
 not on the page yet), **Clock**, **Date** (the time and the long date with weekday and month as the
 device's system settings format them, e.g. 12 or 24 hours), **Data panel** and **Camera**
 ([Cameras](#cameras)). Only the chosen
@@ -139,6 +188,42 @@ the **format** (`%.1f` one decimal, `%d` none, `%%` a percent sign, the unit aft
 Loxone** fetches it again). The list needs a connection to the Miniserver; it shows only what the
 signed-in user may see in Loxone.
 
+**Show** decides when a value appears: **Always**, or only while the value itself is **=**, **≠**,
+**>** or **<** what you enter (a text such as “Ok”, case does not matter, or a number). A value that
+has not arrived yet does not show. A panel with no value showing disappears entirely, so a warning
+appears only when needed: e.g. a Loxone **Status** block that writes “Ok”, “Notstrom” or
+“Stromsparen”, in a panel at the top of the page with a red background and **Show** “Only if value
+≠ Ok”. In the editor's preview, values hidden right now are faded.
+
+**+ Forecast** adds a value from the Miniserver's forecasts instead: per spot price optimizer the
+**cheapest hour** still to come, its **price** and the **next planned hour**; per PV production
+forecast the **PV of the next hour** and of the **rest of today**; from the weather the
+**temperature in a few hours**, the **rain in the next hours** and when the **rain starts**. A time
+counts as the hours until it for **Show**: "Rain from" with "Only if value < 2" appears only when
+rain is due within two hours.
+
+### Weather forecast
+
+![A weather forecast in the device editor](../images/en/weather-forecast.jpg)
+
+A **weather forecast** shows the coming hours or days of the Loxone weather service on a page:
+per hour or day an icon for the weather, the temperature (for a day its highest and lowest) and the
+rain in mm. **+** → **Weather forecast** adds one at the top of the page; **Shows** chooses
+**Hours** (up to 24, from the current one) or **Days** (up to 4, from today), **Count** how many,
+**Arrangement** side by side or one below the other, and the background as with a data panel. It
+needs the Loxone weather service on the Miniserver; without a forecast the panel stays invisible.
+
+**A tap** on the weather forecast shows it large: at the top the current hour with feels like,
+precipitation, humidity, pressure, dew point, solar radiation and wind, beside it **notices** such
+as “Frost from 11:00 PM, down to -3.4°” or “Rain from Wed 3:00 PM” (rain, snow, thunderstorm,
+frost, strong wind, heat). Below, the whole forecast over time (temperature, feels like dashed,
+precipitation as an area, the nights darker): **a tap** on it shows that hour at the top. At the
+bottom a tile per day; a tap shows that day alone, a second one all of them again. In the device
+editor a **PV forecast** (the expected yield per day) and a **spot price** (its planned hours
+shaded green) can be chosen for it.
+
+![The weather forecast large](../images/en/weather-fullscreen.jpg)
+
 ### Diagrams
 
 ![Energy and heating](../images/en/diagram-live.jpg)
@@ -150,14 +235,15 @@ pump serves flows, and it shows its flow rate, heat output and COP. The rooms ap
 summary ("5 of 14 heating"). The dots on the lines move the way it flows, faster the more flows;
 what stands still does not move.
 The house shows what it uses in all (worked out from PV, grid and battery); **Other** beside it
-what is left of that once the measured consumers are taken off. **A tap** on the diagram shows,
-instead of the live values, what flowed in the last **24 hours**, **7 days**, **30 days** and **12
-months**, from the Miniserver's statistics (meter blocks with statistics); after the last range
-the live values come back.
+what is left of that once the measured consumers are taken off. On a page a diagram always shows
+the live values; **a tap** on it shows it large over the whole window. There the buttons at the top
+choose, instead of **Live**, what flowed in the last **24 hours**, **7 days**, **30 days** and **12
+months**, from the Miniserver's statistics (meter blocks with statistics); **✕**, Esc or a tap
+beside it goes back to the page.
 
 ![The last 24 hours](../images/en/diagram-history.jpg)
 
-The **house assistant** makes diagrams (Windows app), e.g. “Make me an energy flow diagram”: it
+The **house assistant** makes diagrams (desktop app), e.g. “Make me an energy flow diagram”: it
 finds the meters in Loxone and asks when a direction is unclear. It goes on a page in the device
 editor with **+** → **Diagram**, moved and sized like a data panel; dragged by its handles it keeps
 its shape (not with **Shift** held). As with a data panel **Background** and **Opacity**, and on
@@ -166,8 +252,8 @@ them all with a preview; **New diagram …** there opens the assistant for anoth
 
 ![Diagrams](../images/en/diagrams.jpg)
 
-A tap on a preview shows the diagram large over the whole window; there a tap steps through the
-ranges as on a page, **✕** (or Esc) goes back to the list:
+A tap on a preview shows the diagram large as from a page, with the same buttons for the ranges;
+**✕** (or Esc) goes back to the list:
 
 ![A diagram large](../images/en/diagram-enlarged.jpg)
 
@@ -179,18 +265,36 @@ A **chart** shows values over time: the room temperatures of the last week, the 
 and battery over the day. Each value is a line in its colour, an area or a **bar** per hour, day,
 week, month or year (e.g. kWh per day); areas and bars also stacked on each other (e.g. two PV
 arrays), other bars stand side by side. Values in another unit stand on a second scale on the
-right, a third and fourth unit on a further scale outside it. The values
-come from the **Miniserver's statistics**: only what it records can be shown (in Loxone Config the
+right, a third and fourth unit on a further scale outside it. A value can also be **coloured by
+its height**, e.g. the electricity price from dark blue (cheap) through green and yellow to red
+(expensive), or the outside temperature from violet to red; the assistant sets that up with your
+thresholds on request. The values come from the **Miniserver's statistics**: only what it records can be shown (in Loxone Config the
 block's "Statistics" property).
 
-- **Day**, **Week**, **Month**, **Year** in the top right choose the period: the last 24 hours,
-  7 days, 30 days or 12 months; a chart with bars offers **5 years** as well.
+- **Hour**, **Day**, **Week**, **Month** in the top right choose the unit of the time axis and with
+  it the period: hours over 2 days, days over 2 weeks, weeks over 2 months, months over 2 years, so
+  the current day (month …) always stands beside the one before. A chart with bars offers **Year**
+  as well: years over 10 years.
 - **Swiping** moves the period into the past and back; **Now** returns to the current values.
-- A chart up to now **updates itself**: the day every 5 minutes, the week every 15 minutes, month,
-  year and 5 years every hour. A page that is not shown waits until it shows again.
+- A chart up to now **updates itself**: hours every 5 minutes, days every 15 minutes, weeks,
+  months and years every hour. A page that is not shown waits until it shows again.
 - **A tap** shows the values at that moment; a second tap on the same spot hides them.
-- **A double tap** zooms into the next shorter period around that spot (the month out of the year,
-  the week out of the month, the day out of the week).
+- **A double tap** zooms into the next shorter period around that spot (weeks out of months, days
+  out of weeks, hours out of days).
+- **The mouse wheel** and **two fingers** (apart, together) show less or more time in the same
+  unit, around the spot under the mouse pointer or between the fingers (hours e.g. over 6 hours up
+  to 7 days); a button in the top right brings back the unit's own period.
+- **The zoom icon** in the top right shows the chart large over the whole window, in the same
+  period; everything there works as on the page. Linked charts on the page stay put meanwhile and
+  take the large one's period when it closes (**✕** or Esc).
+
+A chart can also **look ahead** with what the Miniserver forecasts: the **spot price** of a
+Spot Price Optimizer block (today's, tomorrow's from about 1 pm, and the hours it plans to switch
+on), the **PV production** of a PV Production Forecast block, and the **weather** of the Loxone
+weather service (temperature, rain, wind, sun, about three and a half days). Its period then
+reaches past now, a line marks **now**: recorded values left of it, expected ones right. The house
+assistant makes such charts ("zeig mir den Strompreis bis morgen"); nothing goes to the internet,
+the Miniserver has it all already.
 
 ![The values at a moment](../images/en/chart-crosshair.jpg)
 
@@ -201,10 +305,17 @@ as in the Loxone app) or from a power over time (kW to kWh).
 
 ![Bars: energy per day](../images/en/chart-bars.jpg)
 
-The **house assistant** makes charts (Windows app), e.g. “Make me a chart of the room
+![A chart large](../images/en/chart-fullscreen.jpg)
+
+The **house assistant** makes charts (desktop app), e.g. “Make me a chart of the room
 temperatures”: it looks in Loxone for what the Miniserver records and says where statistics are
 missing. A chart goes on a page in the device editor with **+** → **Chart**, with
-**Background**, **Opacity** and **With title** as a diagram has. **Charts …** in the
+**Background**, **Opacity** and **With title** as a diagram has. With **Link charts** in the
+page's settings its charts go together: another range, swiping, **Now** and a tap act on all of
+them, and charts stacked above each other show the same moment at the same place (e.g. the power
+price, PV and heating over the same day). One that does not offer the chosen range itself goes
+along all the same; where another looks further ahead, it stays empty right of now. Each keeps its
+own scales. **Charts …** in the
 menu shows them all with a preview; a tap on one shows the chart large, **New chart …** opens the
 assistant for another one:
 
@@ -270,6 +381,12 @@ camera. Per camera: which **Camera**, **Live picture** (otherwise **Still pictur
 30 if not set) and **With frame and title**. The preview always shows a still picture.
 
 ![A camera on a page of its own](../images/en/camera-page.jpg)
+
+**A tap** on a camera shows it large over the whole window, as a live picture where the camera has
+one (also when the page shows a still); otherwise the still picture renews every two seconds.
+**✕**, Esc or a tap beside it goes back to the page.
+
+![A camera large](../images/en/camera-fullscreen.jpg)
 
 The live picture is best on a page of cameras alone; beside a 3D view a still picture is usually
 enough. A live picture is about a second behind reality. To try it, the demo house has a camera

@@ -52,6 +52,7 @@
 | Problem | Was tun |
 |---|---|
 | Langsam oder ruckelig, besonders auf dem Tablet | Am PC unter **Geräte / Seiten bearbeiten …** beim Gerät **Einfache Beleuchtung** und **Reduzierte Bildrate** einschalten, dann neu exportieren und einlesen. Weniger Ansichten pro Seite helfen auch. |
+| „Zu viele Lichtquellen für die Grafik dieses Geräts“ unten in einer Ansicht | Die Grafik des Tablets kann nicht alle Lampen dieser Ansicht als echtes Licht zeichnen; die Ansicht nimmt dafür die einfache Beleuchtung. Für echtes Licht: in der Ansicht Stockwerke oder Gruppen (z. B. außen) weglassen. Oder beim Gerät **Einfache Beleuchtung** einschalten, dann kommt der Hinweis nicht mehr. Antippen blendet ihn aus. |
 | Der Bildschirm wird dunkel | **Automatische Präsenz-Erkennung** ist für dieses Gerät an, oder **Sleepmodus erlauben** (Menü → **Geräte / Seiten bearbeiten …**). |
 
 ## Das Modell mit Claude erstellen
@@ -62,3 +63,4 @@
 | Claude hält an: Nutzungslimit erreicht | Normal mit einem Pro-Abo. Bis zu der Uhrzeit warten, die Claude nennt, dann „weiter" schreiben. |
 | Claude findet HouseVis nicht | HouseVis auf demselben PC installieren ([Kapitel 1](1-installation.md)); liegt es woanders, Claude den Pfad sagen. |
 | Windows warnt bei der Installation | SmartScreen kennt eine neue Version noch nicht. Zeigt **Weitere Informationen** den Herausgeber „Martin Korndörfer": **Trotzdem ausführen**. Ein anderer oder unbekannter Herausgeber: nicht ausführen, erneut von der Download-Seite laden. |
+| macOS öffnet HouseVis nicht („beschädigt“ oder „nicht überprüft“) | Die Mac-App von der Download-Seite ist signiert und von Apple geprüft; diese Meldung heißt, dass die Datei nicht die echte oder unvollständig ist. Nicht öffnen, erneut von der Download-Seite laden ([Kapitel 1](1-installation.md#macos-beta)). |

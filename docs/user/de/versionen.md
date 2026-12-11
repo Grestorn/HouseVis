@@ -5,6 +5,78 @@
 Was sich in jeder Version für dich geändert hat. Das Plugin mit der App zusammen aktualisieren
 (`/plugin marketplace update housevis`, [Kapitel 2](2-hausmodell.md)).
 
+## 1.2.0
+
+**Wichtig fürs Tablet:** eine Konfiguration mit einem Datenpanel-Wert, der nur unter einer Bedingung
+erscheint oder aus einer Vorhersage kommt, einer Zeitreihe mit Prognose, mehr als 8 Werten oder
+einem Zeitraum mit neuem Namen oder Farben nach Wert (vom Assistenten ab 1.2.0),
+einer Wettervorhersage, einer Seite mit verknüpften Zeitreihen, einem Gerät mit ausgeschalteter
+**Haussteuerung zulassen**, einem Raum mit Schaltern oder einer Steuerung fürs ganze Haus lädt nicht
+in einer App vor 1.2.0. Aktualisiere die App auf dem Tablet zusammen mit der Desktop-App, bevor du
+sie exportierst.
+
+**Neu: Mac und iPad (Beta)**
+- **HouseVis für macOS:** die Desktop-App wie unter Windows, mit Editoren und Haus-Assistent, für
+  Apple Silicon und Intel ([Kapitel 1](1-installation.md#macos-beta)). Signiert und von Apple
+  geprüft. Noch Beta: bisher nur auf einem gemieteten Mac in der Cloud ausprobiert.
+- **HouseVis fürs iPad:** die Tablet-App wie unter Android, über TestFlight
+  ([Kapitel 1](1-installation.md#ipad-und-iphone-beta)). Noch Beta.
+
+**Haussteuerung**
+- Ein Tippen auf ein Fenster mit Beschattung bietet Auf, Ab, Stopp, Beschatten und Loxones
+  Automatik an, eines mit eigenem Antrieb (Dachfenster, Garagentor) Öffnen und Schließen; das
+  Fenster leuchtet dabei auf.
+- Ein Tippen auf einen Raum (Boden, Wand oder Temperatur) zeigt dessen Licht, Klima, Anwesenheit,
+  Musik und Beschattung, dazu Schalter, die der Assistent auf Wunsch einträgt; „Raum verlassen“
+  schaltet auch das Licht aus.
+- Eine Sauna (Ein, Aus mit Trocknung, Temperatur, Timer, mit Verdampfer Feuchte und Programm) und
+  per Tippen auf ihre Anzeige der Lademodus einer Wallbox.
+- Ein Tippen auf das Haus selbst zeigt die Steuerung für das ganze Haus (Licht, Musik, Beschattung,
+  Schalter wie „Haus verlassen“).
+- Im Geräte-Editor **Haussteuerung zulassen** je Gerät.
+
+**Groß anzeigen**
+- **Schaubilder:** ein Tippen zeigt ein Schaubild über das ganze Fenster; die Zeiträume
+  (24 Stunden bis 12 Monate) wählen dort Knöpfe, auf der Seite bleibt es live.
+- **Wettervorhersage:** ein Tippen zeigt den ganzen Verlauf, jede Stunde im Detail, Hinweise auf
+  Regen, Frost, Wind und Hitze und je Tag auch den erwarteten PV-Ertrag.
+- **Kameras:** ein Tippen zeigt eine Kamera über das ganze Fenster, live, wenn sie ein Livebild hat.
+- **Zeitreihen:** das Lupen-Symbol zeigt eine Zeitreihe über das ganze Fenster, mit Zeitraum,
+  Wischen und Tippen wie auf der Seite.
+
+**Zeitreihen**
+- **Verknüpfen:** auf einer Seite gehen alle Zeitreihen gemeinsam – Zeitraum, Wischen, **Jetzt**
+  und das Tippen auf einen Zeitpunkt; untereinander stehende zeigen denselben Zeitpunkt an
+  derselben Stelle (Einstellung der Seite im Geräte-Editor).
+- **Zeiträume nach Einheit:** **Stunde**, **Tag**, **Woche**, **Monat**, **Jahr** zeigen je zwei
+  davon (Stunden über 2 Tage … Monate über 2 Jahre, Jahre über 10 Jahre), so steht heute neben
+  gestern und dieser Monat neben dem vorigen. Vorhandene Zeitreihen übernehmen das von selbst.
+- **Zoomen** mit dem Mausrad und mit zwei Fingern: mehr oder weniger Zeit in derselben Einheit.
+- **Farbe nach Wert:** ein Wert färbt sich nach seiner Höhe, z. B. der Strompreis von Dunkelblau
+  bis Rot oder die Außentemperatur von Violett bis Rot (über den Assistenten).
+- **Skalen mit Mindestbereich:** eine Skala mit Wert und „automatisch“ zeigt mindestens diesen
+  Bereich und wächst nur, wenn die Werte darüber hinausgehen (z. B. außen -10 bis 35 °C).
+- **Bis zu 10 Werte** in einer Zeitreihe (bisher 8).
+
+**Prognosen und Datenpanels**
+- **Prognosen in Zeitreihen:** Strompreis (und die vom Optimierer geplanten Stunden),
+  PV-Erzeugung und die Vorhersage des Loxone-Wetterdiensts, vom Miniserver; der Zeitraum reicht
+  über jetzt hinaus, eine Linie markiert jetzt. Das Demohaus zeigt sie auf einer Seite „Prognose“.
+- **Wettervorhersage auf einer Seite:** die kommenden Stunden oder Tage des Loxone-Wetterdiensts,
+  je mit Symbol, Temperatur und Regen.
+- **Vorhersagewerte in Datenpanels:** die günstigste Stunde, die noch kommt, die nächste geplante
+  Stunde, PV für den Rest des Tages, die Temperatur in einigen Stunden, wann der Regen beginnt.
+- **Datenpanels zeigen Werte nur, wenn nötig:** je Wert **Zeigen** „Immer“ oder nur solange er =,
+  ≠, > oder < einem Text oder einer Zahl ist, z. B. nur, wenn in den nächsten zwei Stunden Regen
+  kommt; ein Panel ohne sichtbaren Wert verschwindet, z. B. eine rote Warnung, solange Loxone einen
+  Notstrom-Betrieb meldet.
+
+**Behoben**
+- Die Wettervorhersage zeigte mit einem echten Miniserver nur die aktuelle Stunde.
+- Die Farbe des Hintergrunds war im Geräte-Editor kaum zu sehen.
+- Eine Ansicht mit vielen Lichtquellen war auf manchen Tablets ganz durchsichtig: sie zeichnet dort
+  jetzt einfache Beleuchtung und sagt es.
+
 ## 1.1.0
 
 **Wichtig fürs Tablet:** eine Konfiguration mit einem Schaubild, einer Zeitreihe oder einer Ansicht mit Balken, Thermometer oder eingefärbtem Boden lädt nicht in einer App vor 1.1.0.

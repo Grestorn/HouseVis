@@ -1,0 +1,75 @@
+{
+  "title": "Wetter",
+  "range": "hour",
+  "ranges": [
+    "hour",
+    "day"
+  ],
+  "ahead": 72,
+  "frameColor": "#4a5a7a",
+  "axes": {
+    "left": {
+      "unit": "°C",
+      "decimals": 0
+    },
+    "right": {
+      "unit": "mm",
+      "decimals": 1,
+      "min": 0,
+      "autoMax": true
+    },
+    "right2": {
+      "unit": "W/m²",
+      "decimals": 0,
+      "min": 0,
+      "autoMax": true
+    }
+  },
+  "series": [
+    {
+      "name": "Außen",
+      "color": "#e6edf7",
+      "format": "%.1f °C",
+      "source": {
+        "kind": "loxone",
+        "control": "1c0de05f-0000-0000-ffffdec0de000000",
+        "output": "0"
+      }
+    },
+    {
+      "name": "Erwartet",
+      "color": "#ff8a5c",
+      "dash": true,
+      "format": "%.1f °C",
+      "source": {
+        "kind": "weather",
+        "field": "temperature"
+      }
+    },
+    {
+      "name": "Regen",
+      "color": "#5ca8ff",
+      "axis": "right",
+      "style": "bar",
+      "amount": "integral",
+      "fill": 0.6,
+      "format": "%.1f mm",
+      "source": {
+        "kind": "weather",
+        "field": "precipitation"
+      }
+    },
+    {
+      "name": "Sonne",
+      "color": "#ffd34d",
+      "axis": "right2",
+      "style": "area",
+      "fill": 0.15,
+      "format": "%.0f W/m²",
+      "source": {
+        "kind": "weather",
+        "field": "solarRadiation"
+      }
+    }
+  ]
+}

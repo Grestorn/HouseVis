@@ -2,9 +2,11 @@
 
 A chart shows values over time: room temperatures over the last week, the power of PV, grid and
 battery over a day, or as bars the energy per day, month or year. A selector in its top right
-corner picks the window (Tag, Woche, Monat, Jahr, 5 Jahre: the last 24 hours, 7, 30 days, 12
-months, five years), a swipe moves it back and forth in time, a double tap zooms into the next
-shorter window, a tap shows every series' value at that moment. The values come from the
+corner picks the window by the unit of its time axis (Stunde, Tag, Woche, Monat, Jahr: hours over
+two days, days over two weeks, weeks over two months, months over two years, years over ten), so
+the current unit always stands beside the one before. A swipe moves it back and forth in time; the
+mouse wheel or a pinch shows more or less time in the same unit; a double tap zooms into the next
+shorter unit; a tap shows every series' value at that moment. The values come from the
 Miniserver's own statistics. Typical requests: "mach mir eine Zeitreihe der Raumtemperaturen", "zeig
 PV und Netzbezug als Kurve", "nimm die Außentemperatur dazu", "zeig mir PV-Ertrag und Netzbezug
 pro Tag als Balken". In German the app calls it a **Zeitreihe** (plural Zeitreihen; "Verlauf"
@@ -16,7 +18,10 @@ before); use that word with a German-speaking user.
 `strom`). Format: `${CLAUDE_PLUGIN_ROOT}/skills/house-model/schema/chart.schema.json`. The app lists it in its menu **Zeitreihen …**
 (English: Charts …); the user places it on a page in the device editor ("+ → Zeitreihe"). In the house assistant the file is
 created whole: `apply_patch` with one `add` at path `""`. Do not place it in `devices.json`
-yourself unless the user asks; tell them where to place it.
+yourself unless the user asks; tell them where to place it. Charts stacked on one page (the same
+x and width) can move together: the page's **Zeitreihen verknüpfen** (`"linkCharts": true` on the
+page) gives them one time window, swipe and crosshair and lines their plots up; their value scales
+stay their own. Worth mentioning when the user wants to compare charts over the same time.
 
 ## Only what the Miniserver records
 
@@ -58,12 +63,47 @@ When the user records with Stats4Lox on a LoxBerry and has set it up on this dev
 - Each device that shows such a chart needs Stats4Lox set up once (the tablet too); without it the
   series shows no data.
 
+## Forecasts: charts that reach ahead
+
+The Miniserver also knows what is to come, and a chart can show it past now. Typical requests:
+"zeig mir den Strompreis bis morgen", "PV-Prognose gegen den echten Ertrag", "wie wird das Wetter".
+
+- **Spot price**: a Spotpreis-Optimierer (`SpotPriceOptimizer`) block; `loxone_controls` names its
+  `forecast fields "price", "planned"`. `price` is the price per slot, today's and, from about
+  13:00, tomorrow's; `planned` the same only in the slots the block plans to switch its output on
+  (draw it as an area). Its past prices are its statistic `"current"` (a `loxone` source).
+- **PV production**: a PV-Produktionsvorhersage (`PvProductionForecast`) block, `forecast field
+  "energy"`: the kWh expected per hour, today to the day after tomorrow. That is the hour's average
+  power in kW, so as bars it takes `"amount": "integral"` (kWh per hour or day), next to the PV
+  Meter's `actual` as bars with `integral` too.
+- **Weather**: where `loxone_controls` says the Miniserver has the Loxone weather service, the
+  hourly forecast about three and a half days ahead, `{ "kind": "weather", "field": … }` with
+  `temperature`, `perceivedTemperature`, `dewPoint` (°C), `precipitation` (mm per hour; bars with
+  `integral` give mm), `windSpeed` (km/h), `windDirection` (°), `solarRadiation` (W/m²),
+  `relativeHumidity` (%), `pressure` (hPa). Its past is the weather station's or the outdoor
+  sensor's statistics.
+
+```json
+{ "name": "Prognose", "color": "#ffd34d", "dash": true, "format": "%.3f €/kWh", "source": { "kind": "forecast", "control": "<block uuid>", "field": "price" } }
+{ "name": "Erwartet", "color": "#ff8a5c", "dash": true, "format": "%.1f °C", "source": { "kind": "weather", "field": "temperature" } }
+```
+
+- The chart's **`"ahead"`** (hours) lets its window reach past now: at most half of each window
+  (`"ahead": 36` shows 24 hours ahead in `hour`, two days, and 36 in `day`, two weeks). A line
+  marks now. Without `ahead` a forecast would only show where it overlaps the past.
+- Dash a forecast drawn beside its recorded past (price paid and expected, temperature measured
+  and expected), so the two read apart.
+- A forecast is no counter: never `"amount": "delta"`. Forecasts only reach a few days, so offer
+  hours and days (`"ranges": ["hour", "day"]`).
+- `check_house` warns about a forecast series on a block of the wrong type and about weather
+  without the weather service.
+
 ## A chart
 
 ```json
 {
   "title": "Temperaturen",
-  "range": "7d",
+  "range": "day",
   "axes": {
     "left": { "min": 18, "max": 24, "autoMin": true, "autoMax": true, "unit": "°C" },
     "right": { "unit": "°C außen" }
@@ -75,7 +115,7 @@ When the user records with Stats4Lox on a LoxBerry and has set it up on this dev
 }
 ```
 
-- **series**: up to 8, each with a `name` (legend, the values at a tap), a `color` (`#rrggbb`; pick
+- **series**: up to 10, each with a `name` (legend, the values at a tap), a `color` (`#rrggbb`; pick
   colours that stay apart on a dark background) and a `format` (printf style as in
   datapoints.json: the values at a tap and the axis' unit).
 - **style** `line` (default), `area` (filled down to zero) or `bar` (see *Bars*). **stack**:
@@ -89,18 +129,23 @@ When the user records with Stats4Lox on a LoxBerry and has set it up on this dev
   lies flat. Each scale costs width; use one only where a unit really needs its own. A filled `area` on the right axis (a battery's charge)
   lies behind the lines and reads well as a background.
 - **axes**: each end is fixed (`min`, `max`) or follows the data (`autoMin`, `autoMax`, or no value
-  given), rounded out to the next tick; with both, the value applies while there is no data.
+  given), rounded out to the next tick; with both, the value is the least range and the end grows
+  past it only when the data does (outside `"min": -10, "max": 35` with both `auto…`); an end at
+  its value is not rounded.
   `unit` stands above the axis (default: the unit of its first series' format), `decimals` fixes
   its numbers' decimals.
 - **invert** swaps a series' sign (export drawn below zero).
 - **dash**: `true` draws a line dashed, e.g. a set point beside its actual value in the same
   colour (lines and areas only).
 - An **area** fills down to zero, so its axis always shows zero: draw temperatures (40–55 °C hot
-  water) as lines, or the scale wastes its lower half.
+  water) as lines, or as an area with `"fillTo": "bottom"` (filled to the plot's bottom, the scale
+  following the values), or the scale wastes its lower half.
 - **lines**: horizontal reference lines, `{ "value": 0, "color": "#6d7c96" }`, with an optional
   `label` (a set point, a threshold).
-- **range**: the window it opens with (`24h`, `7d`, `30d`, `12m`, `5y`; default `24h`); **ranges**
-  limits the selector (absent: all but `5y`, and `5y` too when the chart has bars).
+- **range**: the window it opens with, by its time axis' unit: `hour` (2 days), `day` (2 weeks),
+  `week` (2 months), `month` (2 years), `year` (10 years); default `hour`. **ranges** limits the
+  selector (absent: all but `year`, and `year` too when the chart has bars). Files up to 1.1.0 say
+  `24h`, `7d`, `30d`, `12m`, `5y`; the app reads them as `hour` … `year`, write the new names.
 - **frameColor**, **gridColor**, **background**: the frame's border when the page frames the
   chart, the grid lines, the plot's background (`#rrggbb`).
 
@@ -126,7 +171,7 @@ output that is no counter.
 ```json
 {
   "title": "Energie",
-  "range": "7d",
+  "range": "day",
   "axes": { "left": { "unit": "kWh", "decimals": 0 } },
   "series": [
     { "name": "PV Dach", "color": "#ffd34d", "style": "bar", "amount": "delta", "fill": 0.55, "stack": "pv", "format": "%.1f kWh", "source": { "kind": "loxone", "control": "<PV meter uuid>", "output": "total" } },
@@ -142,14 +187,40 @@ output that is no counter.
   or none.
 - **fill**: the filling's opacity (0 to 1); the outline is the series' `color`. Without `fill` a bar
   is an outline only. (`fill` works for areas too; their default is 0.35.)
-- **Periods**: by default an hour in the 24 h window, a day in 7 and 30 days, a month in 12
-  months, a year in 5 years. **bars** changes them per window, e.g. `"bars": { "30d": "week",
-  "12m": "week" }`; at most 400 bars (no hours in 30 days, no days in 5 years). A chart with bars
-  shows whole periods: the window ends with the current day (month, year) so far.
-- A chart with bars offers **5y** by default; list `ranges` to leave it out.
+- **Periods**: by default the window's own unit: 48 hours in `hour`, 14 days in `day`, 9 weeks in
+  `week`, 24 months in `month`, 10 years in `year`. **bars** changes them per window, e.g.
+  `"bars": { "week": "day" }` (61 days); at most 400 bars (no hours in `week`, no days in `month`).
+  A chart with bars shows whole periods: the window ends with the current day (month, year) so far.
+- A chart with bars offers **year** by default; list `ranges` to leave it out.
 - Bars and lines may share a chart (energy per day as bars, the daily mean temperature on the right
   axis as bars with `mean`, or a line), but keep the units apart by axis.
 - A `format` with the amount's unit (`%.1f kWh`), not the rate's.
+
+## Colour scales
+
+When the user wants a value coloured by how high it is (a price cheap to expensive, a temperature
+cold to hot), give the series a **colorScale**: stops with rising values, each with its colour. The
+line, an area's filling and bars take at each height the colour of the value there; below the first
+stop its colour, above the last the last one's; blended in between, or `"blend": false` for hard
+steps. Not on a stacked series. The value is the one drawn (after `invert`).
+
+```json
+{ "name": "Strompreis", "color": "#9ab0d0", "style": "area", "fill": 0.3, "format": "%.3f €/kWh",
+  "colorScale": [
+    { "value": 0.2, "color": "#1f3fbf" }, { "value": 0.3, "color": "#2fbf4f" }, { "value": 0.4, "color": "#ffd34d" },
+    { "value": 0.5, "color": "#ff8a3c" }, { "value": 0.6, "color": "#e5413a" }
+  ],
+  "source": { "kind": "loxone", "control": "<spot price optimizer uuid>", "output": "current" } }
+```
+
+- An outside temperature: -10 `#8a6cff`, 0 `#4aa8ff`, 10 `#5cc8a0`, 20 `#ffd34d`, 30 `#ff5a3c`; as
+  an area with `"fillTo": "bottom"`.
+- An area fills down to zero: right for power taken or fed in. For a value whose zero means
+  nothing (a temperature), add `"fillTo": "bottom"`: it fills to the bottom of the plot and its
+  scale follows the values alone (areas outside a stack only). For a scale that should read only
+  along the curve, draw a line.
+- Ask the user for the thresholds that matter to them (their tariff, their climate) rather than
+  inventing them.
 
 ## Computed series
 
@@ -168,12 +239,12 @@ of the consumption, the total minus every metered consumer, on top of a stack.
 } }
 ```
 
-- `of` (added) and `minus` (subtracted) hold `loxone` or `stats4lox` sources, at most 24 together;
+- `of` (added) and `minus` (subtracted) hold single sources (`loxone`, `stats4lox`, `forecast`, `weather`), at most 24 together;
   no sum inside a sum, so a rest lists every consumer again (also those summed in another series).
 - Sources are bridged over their own gaps before they are added, so meters recording at different
   intervals sum smoothly; a missing one counts as zero.
 - Every source counts towards the limit of 32 sources per chart (each source once, however many
-  sums use it). A sum is a way to stay within the 8 series too: two wallboxes as one "Wallboxen".
+  sums use it). A sum is a way to stay within the 10 series too: two wallboxes as one "Wallboxen".
 - Bars work as well: `delta` sums the counters' increases, `integral` the powers.
 - `check_house` lists each sum's sources and checks each one.
 

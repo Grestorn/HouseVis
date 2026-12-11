@@ -1,6 +1,6 @@
 {
   "title": "Energie",
-  "range": "7d",
+  "range": "day",
   "frameColor": "#4a5a7a",
   "axes": { "left": { "unit": "kWh", "decimals": 0 } },
   "series": [

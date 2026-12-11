@@ -17,7 +17,7 @@
 | Menüpunkt | Wofür |
 |---|---|
 | Mit Miniserver verbinden | anmelden, Miniserver wechseln |
-| Loxone-UI-Anmeldung … | wie sich die Loxone-Seite anmeldet. Am besten meldest du dich einmal direkt auf der Loxone-Seite an (**Zur Loxone-Seite** führt hin und legt sie unter Windows an, wenn das Gerät noch keine hat): HouseVis merkt sich nur ein Token, dein Kennwort bleibt privat, und die Seite bleibt angemeldet – ohne Anmelde-Mail des Miniservers. HouseVis erneuert das Token selbst; nur wenn die App längere Zeit nicht genutzt wird, kann es ablaufen. Wahlweise lassen sich Benutzer und Kennwort auch in HouseVis speichern (verschlüsselt; ein kleines zusätzliches Risiko). Nur bei verschlüsselter Verbindung |
+| Loxone-UI-Anmeldung … | wie sich die Loxone-Seite anmeldet. Am besten meldest du dich einmal direkt auf der Loxone-Seite an (**Zur Loxone-Seite** führt hin und legt sie in der Desktop-App an, wenn das Gerät noch keine hat): HouseVis merkt sich nur ein Token, dein Kennwort bleibt privat, und die Seite bleibt angemeldet – ohne Anmelde-Mail des Miniservers. HouseVis erneuert das Token selbst; nur wenn die App längere Zeit nicht genutzt wird, kann es ablaufen. Wahlweise lassen sich Benutzer und Kennwort auch in HouseVis speichern (verschlüsselt; ein kleines zusätzliches Risiko). Nur bei verschlüsselter Verbindung |
 | Kameras … | Kameras anlegen und einrichten (Reolink, Loxone Intercom, andere), Benutzer und Kennwort einer Kamera speichern, ein Testbild ansehen ([Kameras](#kameras)); am Tablet nur die Anmeldung |
 | Stats4Lox … | Stats4Lox auf dem LoxBerry als zweite Quelle für Zeitreihen einrichten ([Werte aus Stats4Lox](#werte-aus-stats4lox)); auf jedem Gerät einmal |
 | KI-Assistent … | das Modell mit Claude ändern ([Kapitel 2](2-hausmodell.md)) und mehr: Vorführungen anlegen, Zuordnungen zu Loxone prüfen |
@@ -31,7 +31,7 @@
 | Einstellungen … | nur Tablet: Sprache der App und Größe der Loxone-Seite für dieses Gerät, abweichend von den Globalen Einstellungen |
 | Gerät: … | ausprobieren, wie die Seiten eines anderen Geräts aussehen; die Geräte stehen im Untermenü |
 | Vorführungen … | was die App von selbst zeigt. **Demo-Haus**: das Haus selbst mit seinen Werten, zum Umschauen („Demo beenden“ im Menü bringt deins zurück); alle Wettertypen nacheinander (Wetter-Demo; ein Klick aufs Haus zeigt den nächsten); ein ganzer Tag in zwei Minuten, die Seiten wechseln von selbst (Vorführung, für einen Bildschirm, der einfach läuft); dazu kurze Filme (Licht am Abend, …). **Dein Haus**: deine eigenen Vorführungen, die der Haus-Assistent dir anlegt, z. B. „Mach eine Vorführung wie ‚Ein Tag in zwei Minuten‘ für mein Haus“, mit ausgedachten oder mit den aktuellen Werten. Esc oder ein Klick beendet eine Vorführung; „Dauerschleife“ lässt sie endlos laufen. |
-| **Forum: Hilfe und Feedback** | öffnet [forum.housevis.de](https://forum.housevis.de) im Browser: Fragen, Fehler melden, Ideen (nur Windows) |
+| **Forum: Hilfe und Feedback** | öffnet [forum.housevis.de](https://forum.housevis.de) im Browser: Fragen, Fehler melden, Ideen (nur Desktop-App) |
 
 ## Ansichten: was du siehst
 
@@ -58,7 +58,8 @@ was du dort wählst, erscheint in der Spalte daneben. Dann:
   (Füllstand und Farbe von Blau um 15 °C bis Rot ab 26 °C, ein weißer Strich beim Soll) oder
   **Boden einfärben** (jeder Raum in der Farbe seiner Temperatur; für Ansichten von oben, das Licht
   zeigen dann nur die Wände). Balken, Thermometer oder Boden antippen öffnet das Klimapanel,
-  nochmals tippen schließt es. Dazu je für sich abschaltbar: **Klimasymbole** (Modus, Heizen,
+  nochmals tippen schließt es; hat der Raum eine Steuerung (siehe *Steuern*), öffnet es stattdessen
+  die. Dazu je für sich abschaltbar: **Klimasymbole** (Modus, Heizen,
   Kühlen) und **Statussymbole** (Musik, offene Fenster und andere Anzeigen). Unter **Offene Fenster
   und Türen** ihre Farbe, Stärke und ob sie pulsieren; unter **Anwesenheit**, wie stark der Boden
   eines Raums pulsiert, in dem jemand ist (ganz links aus). Klimapanel und Symbole im Bild an
@@ -74,6 +75,56 @@ was du dort wählst, erscheint in der Spalte daneben. Dann:
   ersten **Speichern** (Strg+S) einer neuen Ansicht fragt HouseVis, ob sie auf jedem Gerät eine
   eigene Seite bekommen soll. Strg+Z macht rückgängig.
 
+### Steuern
+
+**Ein Tippen auf ein Fenster** mit Beschattung oder eigenem Antrieb (ein Dachfenster, ein
+Garagentor) zeigt seine Steuerung als Symbole (ihr Name erscheint beim Darüberfahren): Öffnen,
+Schließen, Spalt und Stopp für das Fenster selbst, ein Tor fragt vor dem Öffnen und Schließen noch
+einmal nach; das Fenster leuchtet dabei auf, damit du siehst, dass du das richtige getroffen hast.
+Für die Beschattung Ab und Auf (die Pfeile), Stopp (das Quadrat), Beschatten (die Sonne) und **A**
+für Loxones Automatik nach dem Sonnenstand: Das A leuchtet, solange sie aktiv ist, und jeder Befehl
+von Hand schaltet sie aus. Oben steht, wie weit die Beschattung geschlossen ist und ob sie fährt. Ein
+Befehl zeigt ein Drehsymbol im Knopf, bis der Miniserver ihn ausgeführt hat. Ein Tippen daneben (es löst sonst nichts aus), **✕** oder Esc schließt
+die Steuerung; nach einer halben Minute ohne Berührung schließt sie von selbst.
+
+![Die Beschattung eines Fensters steuern](../images/de/shade-control.jpg)
+
+**Ein Tippen auf einen Raum** (seinen Boden oder eine seiner Wände) zeigt seine Steuerung, der Raum ist dabei umrandet: das
+**Licht** mit seinen Stimmungen und **Aus**, das **Klima** mit Ist- und Soll-Temperatur, **−**
+und **+** (je 0,5°) und **Komfort** (für zwei Stunden), die **Anwesenheit** mit **Raum
+verlassen** (schaltet auch das Licht aus), die **Musik** (Abspielen oder Pause, nächster Titel, leiser, lauter), die **Fenster** zusammen, wenn es in Loxone eine Zentrale für die Fenster des Raums
+gibt, und die **Beschattung** aller Fenster des Raums zusammen. Unter **Weiteres** stehen
+Schalter und Taster, die du für den Raum haben möchtest (z. B. eine Vitrinenbeleuchtung): Sag dem
+Haus-Assistenten, was dazukommen soll; er sucht den Baustein in Loxone und trägt ihn ein.
+
+![Einen Raum steuern](../images/de/room-control.jpg)
+
+Eine **Sauna** steht in der Steuerung ihres Raums, sobald eine Anzeige des Raums sie zeigt:
+**Einschalten**, **Ausschalten (Trocknen)** (startet die Trocknungsphase; während Trocknung oder
+Lüften heißt der Knopf **Sofort aus**), die Soll-Temperatur mit **−** und **+** (je 1°) und der
+**Timer**; mit Verdampfer auch die Feuchte (je 5 %) und das Programm. Ein Tippen auf die Anzeige
+einer **Wallbox** wählt ihren Lademodus: die in Loxone benannten Modi und **Manuell**. Der
+Haus-Assistent legt die Anzeigen dafür an.
+
+![Eine Sauna steuern](../images/de/sauna-control.jpg)
+
+![Den Lademodus einer Wallbox wählen](../images/de/wallbox-control.jpg)
+
+**Ein Tippen auf das Haus selbst** (ein Dach, eine Deckenkante, ein Nebengebäude; nicht auf einen
+Raum, ein Fenster oder den Garten) öffnet die Steuerung für das ganze Haus: z. B. das **Licht**
+(wie viele Räume leuchten, **Alles aus**), die **Musik** in allen Zonen, die zentrale
+**Beschattung** und Schalter wie **Haus verlassen**. Was dort steht, legt der Haus-Assistent auf
+Wunsch an, aus den Zentral-Bausteinen deiner Loxone-Konfiguration; „Haus verlassen“ schaltet
+deinen eigenen Loxone-Schalter dafür (z. B. „Abwesend“). Die Alarmanlage bleibt in der Loxone-App.
+
+![Das ganze Haus steuern](../images/de/house-control.jpg)
+
+Steuern lässt sich nur, was im Loxone-Mapping steht, und nur, wenn der Miniserver-Benutzer von
+HouseVis das Recht dazu hat; sonst sagt die Steuerung, dass der Miniserver ablehnt. Im
+Geräte-Editor schaltet **Haussteuerung zulassen** (ganz oben in den Einstellungen) es für ein Gerät aus (z. B. für eine Anzeige im Flur,
+die nur zeigen soll). In den Vorführungen geht jeder Befehl an das Demo-Haus, nie an deinen
+Miniserver.
+
 ## Seiten und Geräte
 
 ![Geräte und Seiten](../images/de/device-editor.jpg)
@@ -83,7 +134,7 @@ Menü → **Geräte / Seiten bearbeiten …**: jedes Gerät (PC, Tablet, Handy) 
 in der Vorschau platziert; die Vorschau zeigt die Ansichten selbst) oder eine **Loxone-UI**-Seite
 mit der Loxone-Oberfläche. Pro Seite: der **Titel**, davor ihr Symbol in der Seitenleiste (ein
 Klick darauf wählt es aus denselben Sätzen wie die Anzeigen, einfarbige mit Farbe, oder „Kein
-Symbol zeigen“), und **Aktuelles Wetter anzeigen**. Das **+** neben **Panele** fügt hinzu, was auf
+Symbol zeigen“), **Aktuelles Wetter anzeigen** und **Zeitreihen verknüpfen**. Das **+** neben **Panele** fügt hinzu, was auf
 der Seite liegt: eine **Ansicht** (daneben die Ansichten, die noch nicht auf der Seite sind),
 **Uhr**, **Datum** (Uhrzeit und langes Datum mit Wochentag und Monat, so wie die
 Systemeinstellungen des Geräts sie schreiben, z. B. 12 oder 24 Stunden), **Datenpanel** und
@@ -149,6 +200,44 @@ Symbol und Wert) und das **Format** (`%.1f` eine Nachkommastelle, `%d` keine, `%
 Prozentzeichen, dahinter die Einheit; **Aus Loxone** holt es neu). Die Liste braucht eine Verbindung
 zum Miniserver; sie zeigt nur, was der angemeldete Benutzer in Loxone sehen darf.
 
+**Zeigen** bestimmt, wann ein Wert erscheint: **Immer**, oder nur solange der Wert selbst **=**,
+**≠**, **>** oder **<** dem Eingetragenen ist (ein Text wie „Ok“, Groß- und Kleinschreibung egal,
+oder eine Zahl). Ein Wert, der noch nicht angekommen ist, erscheint nicht. Ein Panel, in dem gerade
+kein Wert erscheint, verschwindet ganz; so zeigt sich eine Warnung nur, wenn sie nötig ist: z. B.
+ein Loxone-Baustein **Status**, der „Ok“, „Notstrom“ oder „Stromsparen“ schreibt, in einem Panel oben
+auf der Seite mit rotem Hintergrund und **Zeigen** „Nur wenn Wert ≠ Ok“. In der Vorschau des
+Editors sind gerade versteckte Werte blass.
+
+**+ Vorhersage** nimmt stattdessen einen Wert aus den Vorhersagen des Miniservers: je
+Spotpreis-Optimierer die **günstigste Stunde**, die noch kommt, ihren **Preis** und die **nächste
+geplante Stunde**; je PV-Produktionsvorhersage die **PV der nächsten Stunde** und **heute noch**;
+vom Wetter die **Temperatur in einigen Stunden**, den **Regen der nächsten Stunden** und wann der
+**Regen beginnt**. Eine Uhrzeit zählt für **Zeigen** als die Stunden bis dahin: „Regen ab“ mit „Nur
+wenn Wert < 2“ erscheint nur, wenn in den nächsten zwei Stunden Regen kommt.
+
+### Wettervorhersage
+
+![Eine Wettervorhersage im Geräte-Editor](../images/de/weather-forecast.jpg)
+
+Eine **Wettervorhersage** zeigt die kommenden Stunden oder Tage des Loxone-Wetterdiensts auf einer
+Seite: je Stunde oder Tag ein Symbol für das Wetter, die Temperatur (für einen Tag die höchste und
+die tiefste) und den Regen in mm. **+** → **Wettervorhersage** legt eine oben auf der Seite an;
+**Zeigt** wählt **Stunden** (bis 24, ab der aktuellen) oder **Tage** (bis 4, ab heute), **Anzahl**
+wie viele, **Anordnung** nebeneinander oder untereinander, dazu der Hintergrund wie bei einem
+Datenpanel. Sie braucht den Loxone-Wetterdienst auf dem Miniserver; ohne Vorhersage bleibt das
+Panel unsichtbar.
+
+**Ein Tippen** auf die Wettervorhersage zeigt sie groß: oben die aktuelle Stunde mit gefühlter
+Temperatur, Niederschlag, Luftfeuchte, Luftdruck, Taupunkt, Sonneneinstrahlung und Wind, daneben
+**Hinweise** wie „Frost ab 23:00, bis -3,4°“ oder „Regen ab Mi 15:00“ (Regen, Schnee, Gewitter,
+Frost, starker Wind, Hitze). Darunter der ganze Verlauf (Temperatur, gefühlt gestrichelt,
+Niederschlag als Fläche, die Nächte dunkler): **ein Tippen** darauf zeigt diese Stunde oben. Unten
+ein Feld je Tag; ein Tippen zeigt nur diesen Tag, ein zweites wieder alle. Im Geräte-Editor lassen
+sich dafür eine **PV-Prognose** (der erwartete Ertrag je Tag) und ein **Strompreis** wählen (seine
+geplanten Stunden grün hinterlegt).
+
+![Die Wettervorhersage groß](../images/de/weather-fullscreen.jpg)
+
 ### Schaubilder
 
 ![Energie und Heizung](../images/de/diagram-live.jpg)
@@ -160,13 +249,15 @@ die Wärmepumpe gerade versorgt, und dazu zeigt sie Volumenstrom, Wärmeleistung
 erscheinen zusammengefasst („5 von 14 heizen“). Die Punkte auf den Linien laufen in
 Flussrichtung, schneller, je mehr fließt; was gerade stillsteht, bewegt sich nicht. Das Haus zeigt, was es insgesamt verbraucht (aus PV,
 Netz und Batterie gerechnet); **Sonstiges** daneben, was davon übrig bleibt, wenn die gemessenen
-Verbraucher abgezogen sind. **Ein Tippen** aufs Schaubild zeigt statt der Live-Werte, was in den letzten **24 Stunden**,
-**7 Tagen**, **30 Tagen** und **12 Monaten** geflossen ist, aus der Statistik des Miniservers
-(Zähler-Bausteine mit Statistik); nach dem letzten Zeitraum kommen wieder die Live-Werte.
+Verbraucher abgezogen sind. Auf der Seite zeigt ein Schaubild immer die Live-Werte; **ein Tippen**
+darauf zeigt es groß über das ganze Fenster. Dort wählen die Knöpfe oben statt **Live**, was in den
+letzten **24 Stunden**, **7 Tagen**, **30 Tagen** und **12 Monaten** geflossen ist, aus der
+Statistik des Miniservers (Zähler-Bausteine mit Statistik); **✕**, Esc oder ein Tippen daneben
+kehrt zur Seite zurück.
 
 ![Die letzten 24 Stunden](../images/de/diagram-history.jpg)
 
-Schaubilder legt der **Haus-Assistent** an (Windows-App), z. B. „Mach mir ein Energiefluss-Schaubild“:
+Schaubilder legt der **Haus-Assistent** an (Desktop-App), z. B. „Mach mir ein Energiefluss-Schaubild“:
 er sucht die passenden Zähler in Loxone und fragt nach, wenn eine Richtung unklar ist. Auf eine
 Seite kommt es im Geräte-Editor mit **+** → **Schaubild**, verschoben und in der Größe geändert wie ein
 Datenpanel; an den Griffen gezogen behält es seine Form (mit gedrückter **Umschalttaste** nicht). Wie
@@ -176,8 +267,8 @@ Assistenten für ein weiteres:
 
 ![Schaubilder](../images/de/diagrams.jpg)
 
-Ein Tippen auf eine Vorschau zeigt das Schaubild groß über das ganze Fenster; dort führt ein Tippen
-wie auf einer Seite durch die Zeiträume, **✕** (oder Esc) kehrt zur Liste zurück:
+Ein Tippen auf eine Vorschau zeigt das Schaubild groß wie auf einer Seite, mit denselben Knöpfen
+für die Zeiträume; **✕** (oder Esc) kehrt zur Liste zurück:
 
 ![Ein Schaubild groß](../images/de/diagram-enlarged.jpg)
 
@@ -190,20 +281,38 @@ PV, Netz und Batterie über den Tag. Jeder Wert ist eine Linie in seiner Farbe, 
 **Balken** je Stunde, Tag, Woche, Monat oder Jahr (z. B. kWh pro Tag); Flächen und Balken auch
 übereinander gestapelt (z. B. zwei PV-Anlagen), andere Balken stehen nebeneinander. Werte mit
 anderer Einheit stehen an einer zweiten Skala rechts, eine dritte und vierte Einheit an einer
-weiteren Skala außen daneben. Die Werte kommen aus der **Statistik des Miniservers**: nur was dort
+weiteren Skala außen daneben. Ein Wert kann sich auch **nach seiner Höhe färben**, z. B. der
+Strompreis von Dunkelblau (günstig) über Grün und Gelb bis Rot (teuer) oder die Außentemperatur von
+Violett bis Rot; der Assistent richtet das auf Wunsch mit deinen Schwellen ein. Die Werte kommen aus der **Statistik des Miniservers**: nur was dort
 aufgezeichnet wird, lässt sich zeigen (in Loxone Config die Eigenschaft „Statistik“ des Bausteins).
 
-- **Tag**, **Woche**, **Monat**, **Jahr** oben rechts wählen den Zeitraum: die letzten 24 Stunden,
-  7 Tage, 30 Tage oder 12 Monate; eine Zeitreihe mit Balken bietet auch **5 Jahre**.
+- **Stunde**, **Tag**, **Woche**, **Monat** oben rechts wählen die Einheit der Zeitachse und damit
+  den Zeitraum: Stunden über 2 Tage, Tage über 2 Wochen, Wochen über 2 Monate, Monate über 2 Jahre,
+  so steht der aktuelle Tag (Monat …) immer neben dem vorigen. Eine Zeitreihe mit Balken bietet
+  auch **Jahr**: Jahre über 10 Jahre.
 - **Wischen** verschiebt den Zeitraum in die Vergangenheit und zurück; **Jetzt** springt wieder zu
   den aktuellen Werten.
-- Eine Zeitreihe bis jetzt **aktualisiert sich selbst**: der Tag alle 5 Minuten, die Woche alle
-  15 Minuten, Monat, Jahr und 5 Jahre stündlich. Eine Seite, die gerade nicht zu sehen ist, wartet
+- Eine Zeitreihe bis jetzt **aktualisiert sich selbst**: Stunden alle 5 Minuten, Tage alle
+  15 Minuten, Wochen, Monate und Jahre stündlich. Eine Seite, die gerade nicht zu sehen ist, wartet
   damit, bis sie wieder gezeigt wird.
 - **Ein Tippen** zeigt die Werte zu diesem Zeitpunkt; ein zweites Tippen an derselben Stelle blendet
   sie aus.
-- **Doppeltippen** vergrößert auf den nächstkürzeren Zeitraum um diese Stelle (aus dem Jahr der
-  Monat, aus dem Monat die Woche, aus der Woche der Tag).
+- **Doppeltippen** vergrößert auf den nächstkürzeren Zeitraum um diese Stelle (aus den Monaten die
+  Wochen, aus den Wochen die Tage, aus den Tagen die Stunden).
+- **Mausrad** und **zwei Finger** (auseinander, zusammen) zeigen weniger oder mehr Zeit in derselben
+  Einheit, um die Stelle unter dem Mauszeiger oder zwischen den Fingern (Stunden z. B. über 6 Stunden
+  bis 7 Tage); ein Knopf oben rechts stellt den Zeitraum der Einheit wieder her.
+- **Das Lupen-Symbol** oben rechts zeigt die Zeitreihe groß über das ganze Fenster, im selben
+  Zeitraum; dort geht alles wie auf der Seite. Verknüpfte Zeitreihen der Seite bleiben dabei stehen
+  und übernehmen beim Schließen (**✕** oder Esc) den Zeitraum der großen.
+
+Eine Zeitreihe kann auch **vorausschauen**, mit dem, was der Miniserver erwartet: den **Strompreis**
+eines Spotpreis-Optimierers (heute, morgen ab etwa 13 Uhr, und die Stunden, in denen er einschalten
+will), die **PV-Erzeugung** einer PV-Produktionsvorhersage und das **Wetter** des Loxone-Wetterdiensts
+(Temperatur, Regen, Wind, Sonne, etwa dreieinhalb Tage). Ihr Zeitraum reicht dann über jetzt hinaus,
+eine Linie markiert **jetzt**: links Gemessenes, rechts Erwartetes. Der Hausassistent legt solche
+Zeitreihen an („zeig mir den Strompreis bis morgen“); nichts geht dafür ins Internet, der
+Miniserver hat alles schon.
 
 ![Die Werte zu einem Zeitpunkt](../images/de/chart-crosshair.jpg)
 
@@ -215,10 +324,17 @@ der Loxone-App) oder aus einer Leistung über die Zeit (kW zu kWh).
 
 ![Balken: Energie pro Tag](../images/de/chart-bars.jpg)
 
-Zeitreihen legt der **Haus-Assistent** an (Windows-App), z. B. „Mach mir eine Zeitreihe der
+![Eine Zeitreihe groß](../images/de/chart-fullscreen.jpg)
+
+Zeitreihen legt der **Haus-Assistent** an (Desktop-App), z. B. „Mach mir eine Zeitreihe der
 Raumtemperaturen“: er sucht in Loxone, was der Miniserver aufzeichnet, und sagt, wo die Statistik
 fehlt. Auf eine Seite kommt eine Zeitreihe im Geräte-Editor mit **+** → **Zeitreihe**, mit
-**Hintergrund**, **Deckkraft** und **Mit Titel** wie ein Schaubild. **Zeitreihen …** im
+**Hintergrund**, **Deckkraft** und **Mit Titel** wie ein Schaubild. Mit **Zeitreihen verknüpfen**
+in den Einstellungen der Seite gehen ihre Zeitreihen gemeinsam: ein anderer Zeitraum, Wischen,
+**Jetzt** und ein Tippen wirken auf alle, und untereinander stehende Zeitreihen zeigen denselben
+Zeitpunkt an derselben Stelle (z. B. Strompreis, PV und Heizung über denselben Tag). Bietet eine
+den gewählten Zeitraum selbst nicht an, geht sie trotzdem mit; schaut eine weiter voraus, bleibt
+die andere rechts von jetzt leer. Ihre Skalen bleiben jeweils ihre eigenen. **Zeitreihen …** im
 Menü zeigt alle mit Vorschau; ein Tippen auf eine zeigt sie groß, **Neue Zeitreihe …** öffnet
 den Assistenten für eine weitere:
 
@@ -287,6 +403,12 @@ nicht entfernen; der Dialog nennt die Seiten.
 Sekunden**, ohne Angabe 30) und **Mit Rahmen und Titel**. Die Vorschau zeigt immer ein Standbild.
 
 ![Eine Kamera auf einer eigenen Seite](../images/de/camera-page.jpg)
+
+**Ein Tippen** auf eine Kamera zeigt sie groß über das ganze Fenster, als Livebild, wenn die Kamera
+eines hat (auch wenn die Seite ein Standbild zeigt); sonst erneuert sich das Standbild alle zwei
+Sekunden. **✕**, Esc oder ein Tippen daneben kehrt zur Seite zurück.
+
+![Eine Kamera groß](../images/de/camera-fullscreen.jpg)
 
 Das Livebild läuft am besten auf einer Seite nur mit Kameras; neben einer 3D-Ansicht genügt meist
 ein Standbild. Ein Livebild ist etwa eine Sekunde hinter der Wirklichkeit. Zum Ausprobieren hat das

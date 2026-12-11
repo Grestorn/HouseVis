@@ -1,6 +1,6 @@
 {
   "title": "Strom",
-  "range": "24h",
+  "range": "hour",
   "frameColor": "#4a5a7a",
   "axes": { "left": { "unit": "kW", "decimals": 1 } },
   "lines": [{ "value": 0, "color": "#6d7c96" }],
