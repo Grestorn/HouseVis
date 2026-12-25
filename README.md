@@ -15,10 +15,10 @@ as music playing. The house is cut open per view, so you look into the rooms.
 
 - **Windows app**: the full app, with editors for views, devices and pages, and the house
   assistant.
+- **Mac app** (Apple Silicon and Intel): the same full app as on Windows.
 - **Android app**, for wall tablets: shows a configuration exported from the desktop app.
 - **iPad and iPhone app**: the same app as on Android, from the
   [App Store](https://apps.apple.com/de/app/housevis/id6845551459) (so far only in Europe).
-- **Beta:** the same desktop app for **macOS** (Apple Silicon and Intel).
 
 **Downloads: [www.housevis.de/download](https://www.housevis.de/download/)** (in German). The
 [website](https://www.housevis.de) also has a demo in the browser. This repository holds the guide and

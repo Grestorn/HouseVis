@@ -14,7 +14,7 @@
 
 HouseVis zeigt dein Haus in 3D mit Live-Werten aus deinem Loxone Miniserver: Temperaturen,
 Licht in seiner echten Farbe, offene Fenster, Beschattung, Präsenz, Heizung, Wetter. Es läuft
-unter Windows, auf Android-Tablets, dem iPad und dem iPhone, als Beta auch auf dem Mac.
+unter Windows, auf dem Mac, auf Android-Tablets, dem iPad und dem iPhone.
 
 ![HouseVis mit dem Demo-Haus](../images/de/house.jpg)
 

@@ -54,7 +54,7 @@ the desktop app before you export it.
 
 **New: Mac and iPad (beta)**
 - **HouseVis for macOS:** the desktop app as on Windows, with the editors and the house assistant,
-  for Apple Silicon and Intel ([chapter 1](1-install.md#macos-beta)). Signed and notarized by
+  for Apple Silicon and Intel ([chapter 1](1-install.md#macos)). Signed and notarized by
   Apple. Still a beta: so far only tried on a rented Mac in the cloud.
 - **HouseVis for the iPad:** the tablet app as on Android, through TestFlight
   ([chapter 1](1-install.md#ipad-and-iphone)). Still a beta.

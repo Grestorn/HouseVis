@@ -16,11 +16,9 @@ Version ein neueres Format für das Hausmodell, stellt sie deine `house.json` be
 selbst um; die alte Datei bleibt daneben erhalten (`house.v<n>.json`, mit `<n>` der alten
 Formatversion). Auch Export-Dateien einer älteren Version lassen sich auf dem Tablet weiter einlesen.
 
-## macOS (Beta)
+## macOS
 
-Die Mac-App ist dieselbe Desktop-App wie unter Windows, mit Editoren und Haus-Assistent. Sie ist
-noch Beta: bisher nur auf einem gemieteten Mac in der Cloud ausprobiert. Was nicht klappt, bitte im
-Forum melden.
+Die Mac-App ist dieselbe Desktop-App wie unter Windows, mit Editoren und Haus-Assistent.
 
 1. Lade von der [Download-Seite](https://www.housevis.de/download/) die passende `.dmg`-Datei:
    `HouseVis-<Version>-arm64.dmg` für Apple Silicon (M1 und neuer), `HouseVis-<Version>-x64.dmg`
