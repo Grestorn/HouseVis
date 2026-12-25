@@ -20,7 +20,7 @@
 | Loxone-UI-Anmeldung … | wie sich die Loxone-Seite anmeldet. Am besten meldest du dich einmal direkt auf der Loxone-Seite an (**Zur Loxone-Seite** führt hin und legt sie in der Desktop-App an, wenn das Gerät noch keine hat): HouseVis merkt sich nur ein Token, dein Kennwort bleibt privat, und die Seite bleibt angemeldet – ohne Anmelde-Mail des Miniservers. HouseVis erneuert das Token selbst; nur wenn die App längere Zeit nicht genutzt wird, kann es ablaufen. Wahlweise lassen sich Benutzer und Kennwort auch in HouseVis speichern (verschlüsselt; ein kleines zusätzliches Risiko). Nur bei verschlüsselter Verbindung |
 | Kameras … | Kameras anlegen und einrichten (Reolink, Loxone Intercom, andere), Benutzer und Kennwort einer Kamera speichern, ein Testbild ansehen ([Kameras](#kameras)); am Tablet nur die Anmeldung |
 | Stats4Lox … | Stats4Lox auf dem LoxBerry als zweite Quelle für Zeitreihen einrichten ([Werte aus Stats4Lox](#werte-aus-stats4lox)); auf jedem Gerät einmal |
-| KI-Assistent … | das Modell mit Claude ändern ([Kapitel 2](2-hausmodell.md)) und mehr: Vorführungen anlegen, Zuordnungen zu Loxone prüfen |
+| Haus-Assistent (KI) … | das Modell mit Claude ändern ([Kapitel 2](2-hausmodell.md)) und mehr: Vorführungen anlegen, Zuordnungen zu Loxone prüfen |
 | Ansichten bearbeiten … | von wo du schaust, welche Räume offen sind, was ausgeblendet ist |
 | Schaubilder … | deine Schaubilder (Energiefluss, Warmwasser) mit Vorschau und auf welchen Seiten sie stehen; umbenennen, löschen, mit dem Assistenten ändern ([Schaubilder](#schaubilder)) |
 | Zeitreihen … | deine Zeitreihen (Werte über die Zeit) mit Vorschau und auf welchen Seiten sie stehen; umbenennen, löschen, mit dem Assistenten ändern ([Zeitreihen](#zeitreihen)) |
@@ -28,6 +28,7 @@
 | Globale Einstellungen … | zwei Seiten, links gewählt. **Optionen**: Sprache der App (sonst die des Geräts); Größe der Loxone-Seite (kleiner passt mehr hinein, z. B. für den Ambient-Modus der Loxone-App; Standard 90 %). **Symbole**: das Symbol für Heizung, Musik, … aus drei Sätzen: **Fluent Emoji** (farbig), **Fluent Emoji (High Contrast)** (dieselben einfarbig) und **Lucide** (schlichte Linien); zuerst Vorschläge, sonst nach Gruppe oder mit der Suche, z. B. „Lautsprecher“ oder „Waschmaschine“. Einfarbige Symbole bekommen eine **Farbe** (Standard, eine aus der Palette oder „Eigene …“; Farbe wählen, dann das Symbol). Ein Zustand lässt sich auch ganz ausblenden („Nicht anzeigen“, z. B. pausierte Musik) |
 | Konfigurationsordner … | welches Hausmodell die App zeigt |
 | Konfiguration laden … | nur Tablet: eine exportierte Datei laden ([Kapitel 1](1-installation.md)) |
+| Konfiguration entfernen … | nur Tablet: die geladene Konfiguration vom Gerät nehmen, zurück zum Startbildschirm; die Anmeldung bleibt |
 | Einstellungen … | nur Tablet: Sprache der App und Größe der Loxone-Seite für dieses Gerät, abweichend von den Globalen Einstellungen |
 | Gerät: … | ausprobieren, wie die Seiten eines anderen Geräts aussehen; die Geräte stehen im Untermenü |
 | Vorführungen … | was die App von selbst zeigt. **Demo-Haus**: das Haus selbst mit seinen Werten, zum Umschauen („Demo beenden“ im Menü bringt deins zurück); alle Wettertypen nacheinander (Wetter-Demo; ein Klick aufs Haus zeigt den nächsten); ein ganzer Tag in zwei Minuten, die Seiten wechseln von selbst (Vorführung, für einen Bildschirm, der einfach läuft); dazu kurze Filme (Licht am Abend, …). **Dein Haus**: deine eigenen Vorführungen, die der Haus-Assistent dir anlegt, z. B. „Mach eine Vorführung wie ‚Ein Tag in zwei Minuten‘ für mein Haus“, mit ausgedachten oder mit den aktuellen Werten. Esc oder ein Klick beendet eine Vorführung; „Dauerschleife“ lässt sie endlos laufen. |
@@ -55,7 +56,8 @@ was du dort wählst, erscheint in der Spalte daneben. Dann:
 - **Zustandsanzeigen** – wie die Ansicht den Zustand des Hauses zeigt, mit der Ansicht
   gespeichert. Unter **Temperatur**: das **Klimapanel** mit Zahlen (Temperatur, Soll, Feuchte,
   Heizen und Kühlen, dazu das Wetter der Wetterstation), ein **Balken** oder ein **Thermometer**
-  (Füllstand und Farbe von Blau um 15 °C bis Rot ab 26 °C, ein weißer Strich beim Soll) oder
+  (Füllstand und Farbe von Blau um 15 °C bis Rot ab 26 °C, ein weißer Strich beim Soll; daneben ein
+  bis zur Luftfeuchte gefüllter Tropfen: Bernstein unter 40 %, Hellblau bis 60 %, Violett darüber) oder
   **Boden einfärben** (jeder Raum in der Farbe seiner Temperatur; für Ansichten von oben, das Licht
   zeigen dann nur die Wände). Balken, Thermometer oder Boden antippen öffnet das Klimapanel,
   nochmals tippen schließt es; hat der Raum eine Steuerung (siehe *Steuern*), öffnet es stattdessen

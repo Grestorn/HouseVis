@@ -5,6 +5,44 @@
 What changed for you in each version. Update the plugin together with the app (`/plugin marketplace update
 housevis`, [chapter 2](2-house-model.md)).
 
+## 1.2.3
+
+- **House assistant with a local model:** with Ollama on your computer (address
+  `http://localhost:11434`) the key field stays empty; nothing leaves the computer
+  ([chapter 2](2-house-model.md)).
+- The menu item is now called **House assistant (AI) …**.
+- **Claude Sonnet 5.6 is the house assistant's recommended model:** on the demo house as accurate as
+  Opus, at a third of the cost (about €2.50 for the house from its plans) and twice as fast.
+- **Windows in a wall exterior along part of its length:** a window in a wall that borders another
+  room along the rest of its length did not show from outside.
+- **Other providers for the house assistant to choose from:** OpenAI, Google Gemini, OpenRouter, Moonshot (Kimi), Z.ai
+  (GLM), MiniMax, Alibaba (Qwen), DeepSeek and Ollama, with the address given and a link to the key page.
+- **A conversation too long for the model is reported plainly:** when it no longer fits the model's
+  context window with all the plans it looked at (a local model's, say), the assistant says so
+  instead of showing a technical error.
+- **A refused API key is reported:** the assistant then asks for a new one at once instead of only
+  not letting you choose the model.
+- **Humidity beside bar and thermometer:** a droplet filled to the humidity, amber when too dry,
+  light blue when fine, violet when too humid ([chapter 3](3-using-the-app.md)).
+- **HouseVis for iPad and iPhone is in the App Store:** no more sign-up for TestFlight
+  ([chapter 1](1-install.md#ipad-and-iphone)).
+- **The desktop app without a house model links the website** www.housevis.de with the guide (on
+  tablet and phone since 1.2.1).
+
+## 1.2.2 (tablet and phone only)
+
+- **Remove configuration …** in the menu on tablet and phone: back to the start screen without
+  resetting the app; the Miniserver sign-in and the settings stay.
+
+## 1.2.1 (tablet and phone only)
+
+- **Without a configuration the app leads to the website:** started on a tablet or phone without a
+  house, the app shows a large link to www.housevis.de with the guide and the desktop app you set
+  up the configuration with; the desktop app without a house model links the guide there.
+- **The demo house first:** the start screen on tablet and phone says in one sentence what
+  HouseVis does and offers the demo house as its main button; loading a configuration of your own
+  follows below.
+
 ## 1.2.0
 
 **Important for the tablet:** a configuration with a data panel value shown only under a condition
@@ -19,7 +57,7 @@ the desktop app before you export it.
   for Apple Silicon and Intel ([chapter 1](1-install.md#macos-beta)). Signed and notarized by
   Apple. Still a beta: so far only tried on a rented Mac in the cloud.
 - **HouseVis for the iPad:** the tablet app as on Android, through TestFlight
-  ([chapter 1](1-install.md#ipad-and-iphone-beta)). Still a beta.
+  ([chapter 1](1-install.md#ipad-and-iphone)). Still a beta.
 
 **Controlling the house**
 - A tap on a window with shading offers up, down, stop, shade and Loxone's automatic shading, one

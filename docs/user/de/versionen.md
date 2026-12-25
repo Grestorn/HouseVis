@@ -5,6 +5,44 @@
 Was sich in jeder Version für dich geändert hat. Das Plugin mit der App zusammen aktualisieren
 (`/plugin marketplace update housevis`, [Kapitel 2](2-hausmodell.md)).
 
+## 1.2.3
+
+- **Haus-Assistent mit einem lokalen Modell:** Mit Ollama auf deinem Rechner (Adresse
+  `http://localhost:11434`) bleibt das Schlüsselfeld leer; nichts verlässt den Rechner
+  ([Kapitel 2](2-hausmodell.md)).
+- Der Menüpunkt heißt jetzt **Haus-Assistent (KI) …**.
+- **Claude Sonnet 5.6 ist das empfohlene Modell des Haus-Assistenten:** Am Demo-Haus so genau wie Opus,
+  zu einem Drittel der Kosten (ca. €2,50 für das Haus aus seinen Plänen) und doppelt so schnell.
+- **Fenster in einer teils außen liegenden Wand:** Ein Fenster in einer Wand, die nur auf einem Teil
+  ihrer Länge außen liegt (daneben grenzt ein anderer Raum an), war von außen nicht zu sehen.
+- **Andere Anbieter für den Haus-Assistenten zur Auswahl:** OpenAI, Google Gemini, OpenRouter, Moonshot (Kimi), Z.ai (GLM),
+  MiniMax, Alibaba (Qwen), DeepSeek und Ollama, mit vorgegebener Adresse und Link zur Schlüsselseite.
+- **Ein zu langes Gespräch wird verständlich gemeldet:** Passt es mit allen angesehenen Plänen nicht mehr
+  in das Kontextfenster des Modells (etwa eines lokalen), sagt der Assistent das, statt einer
+  technischen Fehlermeldung.
+- **Ein abgelehnter API-Schlüssel wird gemeldet:** Der Assistent fragt dann gleich nach einem neuen,
+  statt nur das Modell nicht wählen zu lassen.
+- **Luftfeuchte neben Balken und Thermometer:** ein bis zur Feuchte gefüllter Tropfen, Bernstein bei
+  zu trocken, Hellblau bei gut, Violett bei zu feucht ([Kapitel 3](3-app-benutzen.md)).
+- **HouseVis für iPad und iPhone gibt es im App Store:** ohne Anmeldung bei TestFlight
+  ([Kapitel 1](1-installation.md#ipad-und-iphone)).
+- **Die Desktop-App ohne Hausmodell verlinkt die Website** www.housevis.de mit der Anleitung (auf
+  Tablet und Handy seit 1.2.1).
+
+## 1.2.2 (nur Tablet und Handy)
+
+- **Konfiguration entfernen …** im Menü von Tablet und Handy: zurück zum Startbildschirm, ohne die
+  App zurückzusetzen; die Anmeldung am Miniserver und die Einstellungen bleiben.
+
+## 1.2.1 (nur Tablet und Handy)
+
+- **Ohne Konfiguration führt die App zur Website:** Startet die App auf Tablet oder Handy noch ohne
+  Haus, zeigt sie groß einen Link zu www.housevis.de mit der Anleitung und der Desktop-App, mit der
+  du die Konfiguration anlegst; die Desktop-App ohne Hausmodell verlinkt dort die Anleitung.
+- **Das Demo-Haus zuerst:** Der Startbildschirm von Tablet und Handy sagt in einem Satz, was
+  HouseVis tut, und bietet das Demo-Haus als Hauptknopf an; das Laden einer eigenen Konfiguration
+  folgt darunter.
+
 ## 1.2.0
 
 **Wichtig fürs Tablet:** eine Konfiguration mit einem Datenpanel-Wert, der nur unter einer Bedingung
@@ -20,7 +58,7 @@ sie exportierst.
   Apple Silicon und Intel ([Kapitel 1](1-installation.md#macos-beta)). Signiert und von Apple
   geprüft. Noch Beta: bisher nur auf einem gemieteten Mac in der Cloud ausprobiert.
 - **HouseVis fürs iPad:** die Tablet-App wie unter Android, über TestFlight
-  ([Kapitel 1](1-installation.md#ipad-und-iphone-beta)). Noch Beta.
+  ([Kapitel 1](1-installation.md#ipad-und-iphone)). Noch Beta.
 
 **Haussteuerung**
 - Ein Tippen auf ein Fenster mit Beschattung bietet Auf, Ab, Stopp, Beschatten und Loxones

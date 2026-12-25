@@ -46,6 +46,7 @@ Ohne Hausmodell zeigt HouseVis den Startbildschirm:
   [Kapitel 2](2-hausmodell.md), Weg A).
 - **Anderen Ordner wählen …** – wenn du schon ein Modell hast (z. B. von Claude Code gebaut).
 - **Demo-Haus ansehen** – erst mal umschauen.
+- **www.housevis.de** – die Website mit dieser Anleitung.
 
 Der dort angezeigte Ordner (standardmäßig `Dokumente\HouseVis`) ist der Platz deines Hausmodells.
 Du kannst ihn jederzeit über Menü → **Konfigurationsordner …** ändern; die App startet dann neu.
@@ -72,8 +73,8 @@ Das Tablet zeigt, was du am PC eingerichtet hast; Editoren hat es nicht.
 
 1. Installiere die APK von der [Download-Seite](https://www.housevis.de/download/) (Android fragt, ob Installationen aus dieser Quelle
    erlaubt sind). Im Google Play Store ist HouseVis noch im Test; dafür meldest du dich auf
-   derselben Seite an. Beim ersten Start zeigt **Demo-Haus ansehen** das Demo-Haus mit seinen
-   Werten, ohne Miniserver.
+   derselben Seite an. Beim ersten Start führt ein Link zur Website (Anleitung und Desktop-App), und
+   **Demo-Haus ansehen** zeigt das Demo-Haus mit seinen Werten, ohne Miniserver.
 2. Am PC: Menü → **Geräte / Seiten bearbeiten …**, das Gerät wählen (z. B. „Tablet"),
    **Gerät exportieren …**. Das schreibt eine `.housevis`-Datei mit Modell und Seiten, ohne
    Anmeldedaten. Beim nächsten Export schlägt die App wieder denselben Ordner vor.
@@ -94,17 +95,17 @@ gerade geladen ist: Gerät, beobachtete Datei und Zeit des Exports, z. B. „Tab
 Tablet-Bad.housevis · 06.12.26, 09:22“. Geteilte oder mit HouseVis geöffnete Dateien werden
 nicht beobachtet.
 
-## iPad und iPhone (Beta)
+**Konfiguration entfernen …** im Menü nimmt die geladene Konfiguration wieder vom Gerät: Die App
+zeigt ihren Startbildschirm wie nach der Installation. Die Anmeldung am Miniserver und die
+Einstellungen bleiben; lädst du die Exportdatei wieder, ist alles wie vorher.
 
-Die App für iPad und iPhone ist dieselbe Tablet-App wie unter Android. Sie ist noch Beta und
-kommt über Apples TestFlight, noch nicht aus dem App Store.
+## iPad und iPhone
 
-1. Melde dich auf der [Download-Seite](https://www.housevis.de/download/#testflight) per E-Mail
-   für den Test an, mit der Adresse deiner Apple-ID. Du bekommst eine Einladung per Mail oder
-   einen Code.
-2. Installiere die App **TestFlight** aus dem App Store. Öffne dann die Einladung auf dem iPad,
-   oder gib den Code in TestFlight unter **Einlösen** ein, und tippe auf **Installieren**.
-   TestFlight meldet auch neue Versionen.
+Die App für iPad und iPhone ist dieselbe Tablet-App wie unter Android.
+
+1. Installiere HouseVis aus dem [App Store](https://apps.apple.com/de/app/housevis/id6845551459) (kostenlos,
+   ab iPadOS bzw. iOS 15; bisher nur in Europa). Auch neue Versionen kommen über den App Store.
+2. Beim ersten Start zeigt **Demo-Haus ansehen** das Demo-Haus mit seinen Werten, ohne Miniserver.
 3. Beim ersten Verbinden fragt das iPad, ob HouseVis Geräte im **lokalen Netzwerk** finden darf:
    erlauben, sonst erreicht die App den Miniserver nicht.
 4. Die Konfiguration kommt wie beim Android-Tablet als `.housevis`-Datei vom PC: in der App

@@ -222,8 +222,13 @@ area edges). Areas stay interior dimensions; the exterior walls lie outside them
   by the thickness with mitred corners; the strip gained is the ring of exterior walls. Each
   exterior wall of an area gets an outer face (its edge moved out, mitred at the area's own
   exterior corners). Stretches of the outer outline no room face covers (interior wall ends, steps
-  where an edge is only partly exterior) become filler faces; one with a room right behind it looks
-  like that room's wall.
+  in the outline) become filler faces; one with a room right behind it looks like that room's wall.
+- **An edge exterior along only part of its length** (a living room reaching past the guest room
+  beside it) gets a corner where the room behind it ends, while normalizing (`src/model/edgeSplits.ts`;
+  the file keeps its corners). Each part is then a wall of its own, the outer one exterior with its
+  windows: before, the whole edge counted as interior, its outer stretch was a filler face, and a
+  window there showed from inside only. Exterior stretches under half a metre (the gap where
+  interior walls meet) do not count. Such a part's wall id names the part's ends.
 - **Scene**: facades and the glass walls of open rooms stand at the outer face; the back walls stay
   on the area edge. Openings get reveals through the wall; windows sit 12 cm behind the outer face.
   Gable walls close at the outer face; the terrain is cut out down to it.

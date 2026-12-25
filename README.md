@@ -16,8 +16,9 @@ as music playing. The house is cut open per view, so you look into the rooms.
 - **Windows app**: the full app, with editors for views, devices and pages, and the house
   assistant.
 - **Android app**, for wall tablets: shows a configuration exported from the desktop app.
-- **Beta:** the same desktop app for **macOS** (Apple Silicon and Intel) and the tablet app for the
-  **iPad** and **iPhone** (through TestFlight).
+- **iPad and iPhone app**: the same app as on Android, from the
+  [App Store](https://apps.apple.com/de/app/housevis/id6845551459) (so far only in Europe).
+- **Beta:** the same desktop app for **macOS** (Apple Silicon and Intel).
 
 **Downloads: [www.housevis.de/download](https://www.housevis.de/download/)** (in German). The
 [website](https://www.housevis.de) also has a demo in the browser. This repository holds the guide and
@@ -34,8 +35,8 @@ version: [Versionen](docs/user/de/versionen.md) · [Version history](docs/user/e
 HouseVis needs a model of your house and its mapping to Loxone. Claude builds both with you from
 your architect's plans and photos:
 
-- **A – the house assistant in the app** (recommended): needs an Anthropic API key; under $20 for
-  a whole house.
+- **A – the house assistant in the app** (recommended): needs an API key (Anthropic, or another
+  provider); about €2.50 for a house like the demo house with the recommended model.
 - **B – Claude Code with the HouseVis plugin**, if you already pay for a Claude Pro or Max
   subscription. This repository is the plugin's marketplace; in Claude Code (two commands, both
   are needed):

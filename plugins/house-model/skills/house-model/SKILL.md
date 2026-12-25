@@ -88,7 +88,7 @@ Reference: [reference/format.md](reference/format.md) (from plans to coordinates
 
 ## Tools
 
-**First, once per session: check the versions.** This skill was built for HouseVis 1.2.0.
+**First, once per session: check the versions.** This skill was built for HouseVis 1.2.3.
 Run `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --version` (it prints `HouseVis <version>`). If it prints a different version, tell
 the user before anything else, in their language:
 - **The app is newer:** this skill is out of date and may not know what the app reads now. Update
@@ -416,6 +416,16 @@ thermometer or tinted floor, or leave out climate displays, status icons or room
   Copying the model over a house the app already shows is a separate step only the user asks for
   (back up the existing files first, keep their `views/` and `devices.json` if wanted).
 - `model-notes.md`: final list of estimated values and open questions.
+- **What else the app can show.** Once a whole house is finished, and whenever the user asks what
+  comes next, list briefly (one line each) the optional features this house does not have yet:
+  indicators (at a point, or in a room's row: windows, music, presence, humidity …), furniture and
+  lit furniture, light sources besides the room light, PV arrays on the roof (with their power),
+  the weather station, playbacks ("Vorführungen"), flow diagrams (energy, hot water), history
+  charts ("Zeitreihen"), data panels on a page (any Loxone value with icon and unit), and a view's
+  displays (temperatures as panel, bar, thermometer or tinted floor). Say that each can be added
+  any time later, in this conversation or a new one, and that the user only has to ask. Offer;
+  build only what the user picks. Leave out what the house already has and what needs a
+  Miniserver mapping that is not there yet (say it comes once the Miniserver is connected).
 - **Feedback in the forum.** Once a whole house is finished (not after small corrections), mention
   once that the HouseVis forum (in German) collects how it went in *Haus-Assistent &
   Skill-Feedback*, https://forum.housevis.de/c/skill-feedback: what was right at once, where you

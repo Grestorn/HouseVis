@@ -20,7 +20,7 @@
 | Loxone UI sign-in … | how the Loxone page signs in. Best sign in once directly on the Loxone page (**Go to the Loxone page** takes you there and, in the desktop app, adds one if the device has none): HouseVis keeps only a token, your password stays private, and the page stays signed in – without the Miniserver's login mail. HouseVis renews the token itself; only if the app is not used for a long time can it expire. Optionally, user and password can be stored in HouseVis too (encrypted; a small extra risk). Only with an encrypted connection |
 | Cameras … | add and set up cameras (Reolink, Loxone Intercom, others), store a camera's user and password, look at a test picture ([Cameras](#cameras)); on the tablet only the sign-in |
 | Stats4Lox … | set up Stats4Lox on the LoxBerry as a second source of charts ([Values from Stats4Lox](#values-from-stats4lox)); once on each device |
-| AI assistant … | change the model with Claude ([chapter 2](2-house-model.md)) and more: create playbacks, check the mapping to Loxone |
+| House assistant (AI) … | change the model with Claude ([chapter 2](2-house-model.md)) and more: create playbacks, check the mapping to Loxone |
 | Edit views … | from where you look, which rooms are open, what is left out |
 | Diagrams … | your diagrams (energy flow, hot water) with a preview and the pages they are on; rename, delete, change with the assistant ([Diagrams](#diagrams)) |
 | Charts … | your charts (values over time) with a preview and the pages they are on; rename, delete, change with the assistant ([Charts](#charts)) |
@@ -28,6 +28,7 @@
 | Global settings … | two pages, chosen on the left. **Options**: the app's language (otherwise the device's); size of the Loxone page (smaller fits more in, e.g. for the Loxone app's Ambient mode; default 90 %). **Symbols**: icons for heating, music, … from three sets: **Fluent Emoji** (colour), **Fluent Emoji (High Contrast)** (the same in one colour) and **Lucide** (plain lines); suggestions first, otherwise by group or with the search, e.g. "speaker" or "washing machine". One-colour icons take a **color** (default, one from the palette or "Custom …"; pick the color, then the icon). A state can also be hidden altogether ("Do not show", e.g. paused music) |
 | Configuration folder … | which house model the app shows |
 | Load configuration … | tablet only: load an exported file ([chapter 1](1-install.md)) |
+| Remove configuration … | tablet only: take the loaded configuration off the device, back to the start screen; the sign-in stays |
 | Settings … | tablet only: the app's language and the size of the Loxone page for this device, apart from the global settings |
 | Device: … | test how another device's pages look; the devices are in its submenu |
 | Playbacks … | what the app shows by itself. **Demo house**: the house itself with its values, to look around in (“End the demo” in the menu brings back yours); every weather type in turn (weather demo; a click on the house shows the next); a whole day in two minutes, the pages turning by themselves (showcase, for a screen left running); and short clips (lights in the evening, …). **Your house**: your own playbacks, made for you by the house assistant, e.g. “Make a playback like ‘A day in two minutes’ for my house”, with made-up values or the current ones. Esc or a click ends a playback; “Continuous loop” keeps it running. |
@@ -54,7 +55,8 @@ there shows in the column next to it. Then:
 - **Status displays** – how the view shows the state of the house, saved with the view. Under
   **Temperature**: the **climate panel** with numbers (temperature, target, humidity, heating and
   cooling, plus the weather station's weather), a **bar** or a **thermometer** (fill level and
-  colour from blue around 15 °C to red from 26 °C, a white tick at the target) or **tint the
+  colour from blue around 15 °C to red from 26 °C, a white tick at the target; beside it a droplet
+  filled to the humidity: amber below 40 %, light blue up to 60 %, violet above) or **tint the
   floor** (each room in the colour of its temperature; for views from above, the light then shows
   on the walls only). Tapping the bar, thermometer or floor opens the climate panel, tapping again
   closes it; where the room has a control (see *Controlling*), it opens that instead. Each can also be turned off: **climate icons** (mode, heating, cooling) and **status

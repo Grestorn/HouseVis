@@ -18,7 +18,7 @@ leave open, and shows you the result step by step.
 | | **A: the house assistant in the app** (recommended) | **B: Claude Code with the HouseVis plugin** |
 |---|---|---|
 | You need | an API key from Anthropic, billed per use | a **Claude Pro** subscription (or Max) |
-| Costs | a whole house from its plans **under $20** (measured on a large, far from simple house); a small change a few cents | your subscription, nothing extra |
+| Costs | a house from its plans **about €2.50** with the recommended model (measured on the demo house; a large, complex house more, probably under €10); a small change a few cents | your subscription, nothing extra |
 | Waiting | none: build the house in one sitting | with Pro, a house hits the **5-hour usage limit** several times; you wait, then continue |
 | You see | the house **grows in the 3D view** while Claude builds it | plan drawings and pictures from Claude; HouseVis shows each saved step |
 | Where the plans go | attached in the chat | a folder on your PC |
@@ -57,16 +57,62 @@ Put everything into one folder per house, e.g. `C:\Users\<you>\HouseVis-Projects
    you create one there and add a payment method under **Billing**. Create a key under **API
    Keys**; it starts with `sk-ant-`. The app shows each conversation's cost at the top of the
    window, updated after every step.
-2. HouseVis: menu → **AI assistant …**. With no Miniserver connected yet, the app asks for it
+2. HouseVis: menu → **House assistant (AI) …**. With no Miniserver connected yet, the app asks for it
    first: connected, the assistant reads your Miniserver's rooms and controls to link the house
    with Loxone; **Continue without Miniserver** works too, you can connect later.
 3. Paste the key. It is stored encrypted on this PC only.
 
-**Another service instead of Anthropic (e.g. DeepSeek):** tick **Another service with
-Anthropic's API** in the same form and enter its address, model and key; for DeepSeek
-`https://api.deepseek.com/anthropic` and `deepseek-flash` (its model that can see plans). Not
-tested by us; the app shows no cost then, and your house model, messages, plans and photos go to
-that service, under its terms (DeepSeek processes them in China).
+**Another provider instead of Anthropic:** at the top of the form you choose what the assistant
+works with: **Claude (Anthropic)**, **OpenAI**, **Google Gemini** or **Another provider**; under
+each it says briefly what it does and what a house from plans costs (see *Which provider?* below).
+With Claude, OpenAI and Gemini the key is enough; the form says in two steps how to get it (sign in
+at platform.claude.com, platform.openai.com or aistudio.google.com, then create a key; with Gemini
+also set up billing); you choose the model afterwards in the assistant's menu. Under **Another
+provider** you choose OpenRouter, Moonshot (Kimi), Z.ai (GLM), MiniMax, Alibaba (Qwen), DeepSeek or
+Ollama and enter the model (one that sees images; without that the assistant cannot read plans or
+check its work; with OpenRouter e.g. `qwen/qwen4-max`, after buying credit there). For any other service, on the net or on your computer (e.g. LM Studio), take **Own
+address**: enter address, model and key; the app finds out itself whether Anthropic's API or
+OpenAI's Responses API answers there, and removes a pasted “/v1”. A service that only knows “Chat
+Completions” is not enough: it carries no images from the tools. Providers other than Claude are
+tested less thoroughly by us; your house model, messages, plans and photos go to the chosen
+provider, under its terms (DeepSeek, for example, processes them in China; free models may often use
+input for training). The app shows the cost only with Claude, OpenAI and Gemini (from their price
+lists, before tax).
+
+**With Gemini, follow up more often.** Gemini (Flash) builds a first draft from plans cheaply, but
+coarser than Claude: expect windows, doors, dormers or the place of the pool and extensions to be
+missing or wrong, even when Gemini calls the house finished. Look at the house after every step and
+say precisely what is missing or wrong (e.g. “The ground floor lacks the south windows, see the
+south elevation in the plan”); that way you get there with Gemini too, only in more rounds. For a
+house from plans Claude is more accurate.
+
+**A local model with Ollama:** the same box, provider **Ollama (on this computer)**, the model as
+`ollama list` names it (one that sees images); no key is needed. Then nothing leaves your computer.
+Set Ollama's context length high enough (environment variable `OLLAMA_CONTEXT_LENGTH`, at least
+`65536`): the assistant's instructions alone are about 50,000 tokens, and a context too small cuts
+them off without a word. `ollama ps` shows whether the model then still fits into the graphics
+memory entirely.
+
+**Which provider?** Measured on the demo house "Haus Sonnenhang" (an 11-page plan set, room names,
+plan changes, the conservatory's plan), one run to the finished house with its surroundings,
+without the Loxone mapping, prices of December 2026 before tax. The speed is a rough impression
+from one run and varies with the provider's load:
+
+| Provider and model | Cost | Speed | Result | Your data |
+|---|---|---|---|---|
+| **Claude Sonnet 5.6** (Anthropic, recommended) | about €2.50 | fast | very accurate; asks, finds plan errors; knew by itself when the house was done | not used for training |
+| **Claude Opus 5.5** (Anthropic; Opus 5.6 costs the same) | about €7 | medium | very accurate; asks, finds plan errors | not used for training |
+| **GPT-6.2 Sol** (OpenAI) | about €8; long sessions grow disproportionately dearer: a request above 272,000 tokens costs double (about 250,000 at the end of the test) | fast | accurate, close to Claude; asks, found the same plan error | not used for training |
+| **Gemini 3.6 Flash** (Google, paid) | about €1 | fast | a coarse draft: windows, dormers, the place of pool and extensions missing or wrong; follow up more often | paid: not used for training |
+| Gemini free | €0 | – | hardly usable: mostly overloaded, lasts a few requests | used to improve Google's products |
+| **Qwen4-Max** via OpenRouter | about €1.50 | slow | good: every room with its area checked, the roof with cross gable and dormer, the full surroundings; needs several tries for windows; did not find the plan error | under the terms of OpenRouter and of the data centre running the model |
+| **Ollama** on your computer | electricity only | depends on the graphics card | the context window is not enough for a whole house from plans yet: a local Qwen 3.8 read the plans well and built basement and ground floor, then the conversation was too long; needs a strong graphics card (about 32 GB) | stay on your computer |
+| other models via OpenRouter, Kimi, GLM, MiniMax, Qwen, DeepSeek | – | – | not tested by us | under the provider's terms |
+
+Every plan the assistant looks at stays in the conversation to the end and is sent again with every
+request; a larger plan set and long conversations therefore cost more, with OpenAI
+disproportionately so. A new conversation for a new part (e.g. the Loxone mapping) keeps the cost
+down.
 
 ### Build the house
 
@@ -77,8 +123,9 @@ that service, under its terms (DeepSeek processes them in China).
 3. Claude builds the model step by step; the 3D view follows every change. **Save** writes it;
    until then **Undo** and **Discard** take changes back.
 
-The panel shows the cost of the conversation so far. A small change costs cents; building a
-large, complex house from its full plan set cost less than $20, a simpler house costs less. For a
+The panel shows the cost of the conversation so far. A small change costs cents; the demo house
+from its plan set cost about €2.50 with Claude Sonnet 5.6, a large, complex house costs more (under
+€20 with Claude Opus, about a third of that with Sonnet). For a
 hard cap, set a monthly spend limit in the Console.
 
 ### Connect to Loxone

@@ -18,7 +18,7 @@ Pläne offenlassen, und zeigt dir das Ergebnis Schritt für Schritt.
 | | **A: der Haus-Assistent in der App** (empfohlen) | **B: Claude Code mit dem HouseVis-Plugin** |
 |---|---|---|
 | Du brauchst | einen API-Schlüssel von Anthropic, nach Verbrauch abgerechnet | ein **Claude-Pro**-Abo (oder Max) |
-| Kosten | ein ganzes Haus aus seinen Plänen **unter 20 $** (gemessen an einem großen, alles andere als einfachen Haus); eine kleine Änderung wenige Cent | dein Abo, nichts extra |
+| Kosten | ein Haus aus seinen Plänen **ca. €2,50** mit dem empfohlenen Modell (gemessen am Demo-Haus; ein großes, verwinkeltes Haus mehr, voraussichtlich unter €10); eine kleine Änderung wenige Cent | dein Abo, nichts extra |
 | Warten | nicht nötig: das Haus in einem Rutsch bauen | mit Pro stößt ein Haus mehrmals an das **5-Stunden-Limit**; du wartest und machst dann weiter |
 | Du siehst | das Haus **wächst in der 3D-Ansicht**, während Claude es baut | Grundrisszeichnungen und Bilder von Claude; HouseVis zeigt jeden gespeicherten Schritt |
 | Pläne kommen | als Anhang in den Chat | in einen Ordner auf deinem PC |
@@ -57,17 +57,65 @@ Leg alles in einen Ordner pro Haus, z. B. `C:\Users\<du>\HouseVis-Projekte\plans
    legst du dort eines an und hinterlegst unter **Billing** ein Zahlungsmittel. Erstelle unter
    **API Keys** einen Schlüssel; er beginnt mit `sk-ant-`. Die Kosten jedes Gesprächs zeigt die
    App oben im Fenster, nach jedem Schritt aktualisiert.
-2. HouseVis: Menü → **KI-Assistent …**. Ist noch kein Miniserver verbunden, fragt die App
+2. HouseVis: Menü → **Haus-Assistent (KI) …**. Ist noch kein Miniserver verbunden, fragt die App
    zuerst danach: Mit Verbindung liest der Assistent die Räume und Bausteine deines Miniservers,
    um das Haus mit Loxone zu verknüpfen; **Ohne Miniserver weiter** geht auch, verbinden kannst
    du später.
 3. Schlüssel einfügen. Er wird nur auf diesem PC verschlüsselt gespeichert.
 
-**Ein anderer Dienst statt Anthropic (z. B. DeepSeek):** Hake im selben Formular **Anderer Dienst
-mit Anthropics API** an und trag Adresse, Modell und Schlüssel ein; für DeepSeek
-`https://api.deepseek.com/anthropic` und `deepseek-flash` (sein Modell, das Pläne sehen kann).
-Von uns nicht getestet; die App zeigt dann keine Kosten, und dein Hausmodell, deine Nachrichten,
-Pläne und Fotos gehen an diesen Dienst, zu dessen Bedingungen (DeepSeek verarbeitet sie in China).
+**Ein anderer Anbieter statt Anthropic:** Oben im Formular wählst du, womit der Assistent arbeitet:
+**Claude (Anthropic)**, **OpenAI**, **Google Gemini** oder **Anderer Anbieter**; unter jedem steht
+kurz, was er kann und was ein Haus aus Plänen etwa kostet (siehe *Welcher Anbieter?* unten). Bei
+Claude, OpenAI und Gemini genügt der Schlüssel; das Formular sagt in zwei Schritten, wie du ihn
+bekommst (Anmeldung auf platform.claude.com, platform.openai.com bzw. aistudio.google.com, dann
+einen Schlüssel anlegen; bei Gemini zusätzlich die Abrechnung einrichten); das Modell wählst du
+danach im Menü des Assistenten. Unter **Anderer Anbieter** wählst du OpenRouter, Moonshot (Kimi),
+Z.ai (GLM), MiniMax, Alibaba (Qwen), DeepSeek oder Ollama und trägst das Modell ein (eines, das
+Bilder sieht; ohne das kann der Assistent keine Pläne lesen und seine Arbeit nicht prüfen; bei
+OpenRouter z. B. `qwen/qwen4-max`, dort vorher Guthaben kaufen). Für
+jeden anderen Dienst, im Netz oder auf deinem Rechner (z. B. LM Studio), nimmst du **Eigene
+Adresse**: Adresse, Modell und Schlüssel eintragen; die App erkennt selbst, ob dort Anthropics API
+oder OpenAIs Responses API antwortet, und entfernt ein mitkopiertes „/v1“. Ein Dienst, der nur „Chat
+Completions“ kennt, reicht nicht: Dort gehen keine Bilder aus den Werkzeugen mit. Andere Anbieter
+als Claude sind von uns weniger gründlich getestet; dein Hausmodell, deine Nachrichten, Pläne und
+Fotos gehen an den gewählten Anbieter, zu dessen Bedingungen (DeepSeek z. B. verarbeitet sie in
+China; kostenlose Modelle dürfen Eingaben oft zum Training verwenden). Die App zeigt die Kosten nur
+bei Claude, OpenAI und Gemini (nach deren Preislisten, ohne Steuer).
+
+**Mit Gemini öfter nachhaken.** Gemini (Flash) baut aus Plänen günstig einen ersten Entwurf, aber
+gröber als Claude: Rechne damit, dass Fenster, Türen, Gauben oder die Lage von Pool und Anbauten
+fehlen oder nicht stimmen, auch wenn Gemini das Haus für fertig erklärt. Schau dir das Haus nach
+jedem Schritt an und sag konkret, was fehlt oder falsch ist (z. B. „Im Erdgeschoss fehlen die
+Fenster nach Süden, siehe Ansicht Süd im Plan“); so kommst du auch mit Gemini ans Ziel, nur mit mehr
+Runden. Für ein Haus aus Plänen ist Claude genauer.
+
+**Ein lokales Modell mit Ollama:** derselbe Haken, Anbieter **Ollama (auf diesem Rechner)**, das
+Modell, wie `ollama list` es nennt (eines, das Bilder sieht); ein Schlüssel ist nicht nötig. Dann
+verlässt nichts deinen Rechner. Stell Ollamas Kontextlänge hoch genug ein (Umgebungsvariable
+`OLLAMA_CONTEXT_LENGTH`, mindestens `65536`): Die Anleitung des Assistenten allein ist rund 50.000
+Tokens lang, und ein zu kleiner Kontext schneidet sie stillschweigend ab. `ollama ps` zeigt, ob das
+Modell dann noch ganz in den Grafikspeicher passt.
+
+**Welcher Anbieter?** Gemessen am Demo-Haus „Haus Sonnenhang“ (Plansatz mit 11 Seiten, Raumnamen,
+Planänderungen, Wintergarten-Plan), ein Durchgang bis zum fertigen Haus mit Umgebung, ohne
+Loxone-Zuordnung, Preise vom Dezember 2026 ohne Steuer. Das Tempo ist ein grober Eindruck aus einem
+Durchgang und schwankt mit der Auslastung des Anbieters:
+
+| Anbieter und Modell | Kosten | Tempo | Ergebnis | Deine Daten |
+|---|---|---|---|---|
+| **Claude Sonnet 5.6** (Anthropic, empfohlen) | ca. €2,50 | schnell | sehr genau; fragt nach, findet Planfehler; wusste selbst, wann das Haus fertig ist | nicht zum Training verwendet |
+| **Claude Opus 5.5** (Anthropic; Opus 5.6 kostet gleich viel) | ca. €7 | mittel | sehr genau; fragt nach, findet Planfehler | nicht zum Training verwendet |
+| **GPT-6.2 Sol** (OpenAI) | ca. €8; lange Sitzungen werden überproportional teurer: eine Anfrage über 272.000 Tokens kostet das Doppelte (im Test am Ende ca. 250.000) | schnell | genau, nah an Claude; fragt nach, fand denselben Planfehler | nicht zum Training verwendet |
+| **Gemini 3.6 Flash** (Google, bezahlt) | ca. €1 | schnell | grober Entwurf: Fenster, Gauben, Lage von Pool und Anbauten fehlen oder stimmen nicht; öfter nachhaken | bezahlt nicht zum Training verwendet |
+| Gemini kostenlos | €0 | – | praktisch nicht nutzbar: meist überlastet, reicht für wenige Anfragen | zur Verbesserung von Googles Produkten verwendet |
+| **Qwen4-Max** über OpenRouter | ca. €1,50 | langsam | gut: alle Räume mit Flächenvergleich, Dach mit Zwerchgiebel und Gaube, vollständige Umgebung; braucht für Fenster mehrere Anläufe; fand den Planfehler nicht | zu den Bedingungen von OpenRouter und des Rechenzentrums, das das Modell betreibt |
+| **Ollama** auf deinem Rechner | nur Strom | je nach Grafikkarte | für ein ganzes Haus aus Plänen reicht das Kontextfenster noch nicht: ein lokales Qwen 3.8 las die Pläne gut und baute Keller und Erdgeschoss, dann war das Gespräch zu lang; braucht eine starke Grafikkarte (ca. 32 GB) | bleiben auf deinem Rechner |
+| andere Modelle über OpenRouter, Kimi, GLM, MiniMax, Qwen, DeepSeek | – | – | von uns nicht getestet | zu den Bedingungen des Anbieters |
+
+Jeder Plan, den der Assistent ansieht, bleibt bis zum Ende im Gespräch und wird mit jeder Anfrage
+erneut geschickt; ein größerer Plansatz und lange Gespräche kosten daher mehr, bei OpenAI
+überproportional. Ein neues Gespräch für einen neuen Abschnitt (z. B. die Loxone-Zuordnung) hält die
+Kosten niedrig.
 
 ### Das Haus bauen
 
@@ -78,9 +126,9 @@ Pläne und Fotos gehen an diesen Dienst, zu dessen Bedingungen (DeepSeek verarbe
 3. Claude baut das Modell Schritt für Schritt; die 3D-Ansicht folgt jeder Änderung. **Speichern**
    schreibt es; bis dahin nehmen **Rückgängig** und **Verwerfen** Änderungen zurück.
 
-Oben im Fenster stehen die bisherigen Kosten des Gesprächs. Eine kleine Änderung kostet Cent; ein
-großes, verwinkeltes Haus aus seinem kompletten Plansatz hat unter 20 $ gekostet, ein einfacheres
-kostet weniger. Wer eine feste Obergrenze will, setzt in der Console ein monatliches
+Oben im Fenster stehen die bisherigen Kosten des Gesprächs. Eine kleine Änderung kostet Cent; das
+Demo-Haus aus seinem Plansatz kostete mit Claude Sonnet 5.6 ca. €2,50, ein großes, verwinkeltes
+Haus kostet mehr (mit Claude Opus unter €20, mit Sonnet etwa ein Drittel davon). Wer eine feste Obergrenze will, setzt in der Console ein monatliches
 Ausgabenlimit.
 
 ### Mit Loxone verbinden
