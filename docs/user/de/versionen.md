@@ -5,6 +5,43 @@
 Was sich in jeder Version für dich geändert hat. Das Plugin mit der App zusammen aktualisieren
 (`/plugin marketplace update housevis`, [Kapitel 2](2-hausmodell.md)).
 
+## 1.3.0
+
+- **Kacheln mit Bedienelementen:** Ein Datenpanel heißt jetzt **Kachel**. Sie kann auch **Schalter** und
+  **Taster** aus Loxone enthalten (auf Wunsch mit Nachfrage) und Tasten, die die Steuerung eines Raums
+  oder des ganzen Hauses öffnen, z. B. für ein Tablet in diesem Raum: im Geräte-Editor über das **+** neben **Einträge**
+  ([Kapitel 3](3-app-benutzen.md#kacheln)). Die App auf Tablet und Handy braucht dafür ebenfalls 1.3.0.
+- **Schriften:** Schriftart, Stärke, Kursiv und Farbe lassen sich ändern: für die **Raumnamen** im
+  Ansichten-Editor unter **Darstellung** (dort auch die Größe), für **Uhr**, **Datum**, Kachel (Werte und Namen getrennt) und
+  Wettervorhersage im Geräte-Editor, jeweils über **Schrift …**. Eine Schriftart für das ganze Haus
+  steht in den **Globalen Einstellungen**, eine für ein einzelnes Gerät im Geräte-Editor unter
+  **Standardschrift …** ([Kapitel 3](3-app-benutzen.md#schriften)). Die App auf Tablet und Handy braucht dafür ebenfalls 1.3.0.
+- **Panele kopieren:** Im Geräte-Editor lassen sich mehrere Panele auswählen (Strg+Klick), kopieren,
+  ausschneiden, einfügen, duplizieren und auf andere Geräte übernehmen, auch zwischen zwei geöffneten
+  HouseVis mit demselben Haus. Kacheln und Wettervorhersagen haben dafür einen **Namen**; eine Kamera
+  lässt sich pro Seite nur noch einmal hinzufügen ([Kapitel 3](3-app-benutzen.md#seiten-und-geräte)).
+- **Desktop-App und Tablet müssen nicht mehr zusammen aktualisiert werden:** Ab dieser Version lädt
+  die App auf Tablet und Handy auch Dateien einer neueren Desktop-App. Was sie noch nicht kennt,
+  lässt sie weg und sagt es; nach ihrem Update erscheint alles, ohne die Datei neu zu laden.
+- **Ansichten-Editor:** Zweimal kurz nacheinander gespeichert, konnte ein veralteter Stand der Ansicht
+  zurückkommen.
+- **Hinweis „wall … does not exist (any more)“:** Seit 1.2.3 konnte er ohne Änderung am Haus erscheinen.
+  Die Einstellung einer solchen Wand wirkt jetzt wieder.
+- **Ein Haus, das seit 1.2.3 nicht mehr geladen wurde:** Reichte ein Fenster oder Durchgang über die Ecke des
+  Raums hinter seiner Wand hinaus, wurde das Haus abgelehnt („start“ und „end“ lie on no edge …). Es lädt wieder.
+- **Raumnamen an einer Wand**, die nur auf einem Teil ihrer Länge an einen anderen Raum grenzt, bleiben,
+  wo du sie hingesetzt hast; seit 1.2.3 konnten sie an ihren automatischen Platz zurückspringen.
+- **Haus-Assistent:** Ein eingegebener Schlüssel wird geleert, wenn du einen anderen Anbieter wählst.
+  Eine abgebrochene Antwort von Gemini oder OpenAI wird als solche gemeldet.
+- **iPad und iPhone, beobachtete Konfigurationsdatei:** Die App konnte eine Datei, die eine Sync-App
+  wie QFile Pro ersetzt, bis zum Neustart verlieren; eine wahrscheinliche Ursache ist behoben. Der
+  Hinweis kommt jetzt nur, wenn die Datei länger fehlt, nennt den Grund und geht von selbst, sobald
+  sie wieder da ist.
+- **Android-App im offenen Test bei Google Play:** Jeder kann mitmachen, ohne Anmeldung per Mail
+  ([Kapitel 1](1-installation.md#android-tablet)).
+- **Die Apps für Mac, iPad und iPhone sind keine Beta mehr:** Der Hinweis neben der Version unter
+  **Über HouseVis …** entfällt.
+
 ## 1.2.3
 
 - **Haus-Assistent mit einem lokalen Modell:** Mit Ollama auf deinem Rechner (Adresse
@@ -335,7 +372,7 @@ bevor du so eine Konfiguration exportierst.
 - **Datenpanels:** beliebige Werte aus Loxone auf einer Seite (PV-Leistung, Netzbezug, Batterie
   …), je Wert mit Symbol, Name und dem Format, das Loxone angibt; im Geräte-Editor aus der Liste
   der Werte des Miniservers gewählt, nach Raum und Kategorie gefiltert und durchsuchbar
-  ([Kapitel 3](3-app-benutzen.md#datenpanels)).
+  ([Kapitel 3](3-app-benutzen.md#kacheln)).
 - **Geräte-Editor aufgeräumt:** Geräte, Seiten und Panele in drei Spalten; das **+** öffnet eine
   Auswahl (HouseVis- oder Loxone-Seite; Ansicht, Uhr, Datum oder Datenpanel); Panele klappen auf
   und zu; die Panel-Liste ist die Reihenfolge von vorn nach hinten, Pfeile schieben eins nach vorn

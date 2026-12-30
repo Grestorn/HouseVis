@@ -14,7 +14,8 @@
 **Updating from an older version:** just run the new installer. If the new version needs a newer
 format of the house model, it converts your `house.json` itself on its first start; the old file
 is kept beside it (`house.v<n>.json`, `<n>` being the old format version). Export files from an older version can still be read in
-on the tablet.
+on the tablet. A file from a newer version loads there too: the app leaves out what it does not know
+yet and asks for its update (since 1.3.0).
 
 ## macOS
 
@@ -70,7 +71,8 @@ do not ("Connecting to the Miniserver …", "Miniserver disconnected", "Simulate
 The tablet shows what you set up on the PC; it has no editors.
 
 1. Install the APK from the [download page](https://www.housevis.de/download/) (Android asks to allow installing from this source).
-   On Google Play, HouseVis is still in testing; sign up for the test on the same page.
+   Or from Google Play, where HouseVis is in an open test: [join the test](https://play.google.com/apps/testing/de.korndoerfer.housevis)
+   with your Google account, then install it from there.
    On first start, a link leads to the website (guide and desktop app), and **Show the demo
    house** shows the demo house with its values, no Miniserver needed.
 2. On the PC: menu → **Edit devices / pages …**, choose the device (e.g. "Tablet"),

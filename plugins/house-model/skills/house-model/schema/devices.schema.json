@@ -86,6 +86,10 @@
           "type": "boolean",
           "description": "Every animation (presence glow, anemometer, moving windows, clouds, rain, snow) steps 10 times a second instead of 30, for weak devices. Default false."
         },
+        "font": {
+          "enum": ["system", "neutral", "rounded", "narrow", "serif", "mono"],
+          "description": "The font of everything on this device's pages that names none of its own (room names, clock, date, data panels, forecasts), and of temperatures, indicators, diagrams and charts; the names as in a component's \"text\". Default: the house's font (global.json \"font\")."
+        },
         "control": {
           "type": "boolean",
           "description": "The house can be controlled from this device: a tap on a room or a window offers its light, climate, presence and shading (docs/house-control.md). Default true; false shows the house only."
@@ -170,12 +174,14 @@
       "properties": {
         "type": { "const": "weatherForecast" },
         "id": { "$ref": "#/$defs/id", "description": "Unique among the page's forecast panels." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60, "description": "What the device editor calls it and finds it by when elements are pasted; unique among the page's forecast panels. Not drawn on the page. Absent: the editor numbers it." },
         "area": { "$ref": "#/$defs/area" },
         "mode": { "enum": ["hours", "days"], "description": "One column per coming hour, or per day from today (highest and lowest temperature, the day's precipitation). Default hours." },
         "count": { "type": "integer", "minimum": 1, "maximum": 24, "description": "Columns; default 8 hours or 4 days (the forecast reaches about 3.5 days, so at most 4 days)." },
         "direction": { "enum": ["horizontal", "vertical"], "description": "Columns side by side (default) or rows one below the other." },
         "frame": { "type": "boolean", "description": "Drawn on a plate (\"background\") with a border." },
         "background": { "$ref": "#/$defs/background" },
+        "text": { "$ref": "#/$defs/textStyle" },
         "pv": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$", "description": "A PV production forecast's (PvProductionForecast) uuid: its full screen shows each day's expected yield." },
         "price": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$", "description": "A spot price optimizer's (SpotPriceOptimizer) uuid: its full screen shades the hours it planned to switch on." }
       }
@@ -231,6 +237,7 @@
       "properties": {
         "type": { "const": "panel" },
         "id": { "$ref": "#/$defs/id", "description": "Unique among the page's panels." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60, "description": "What the device editor calls it and finds it by when elements are pasted; unique among the page's panels. Not drawn on the page. Absent: the editor numbers it." },
         "area": { "$ref": "#/$defs/area" },
         "direction": {
           "enum": ["horizontal", "vertical"],
@@ -238,6 +245,8 @@
         },
         "frame": { "type": "boolean", "description": "Drawn on a plate (\"background\") with a border." },
         "background": { "$ref": "#/$defs/background" },
+        "text": { "$ref": "#/$defs/textStyle" },
+        "nameText": { "$ref": "#/$defs/textStyle", "description": "The names' style (\"text\" is the values'); font, weight and italic missing here follow \"text\", the colour stays the names' own." },
         "entries": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/panelEntry" } }
       }
     },
@@ -253,15 +262,17 @@
     },
     "panelEntry": {
       "type": "object",
-      "description": "One value of a data panel: a Loxone state (\"loxone\") or a value derived from the Miniserver's forecasts (\"forecast\"), exactly one of the two. More fields may come (e.g. icons depending on the value).",
+      "description": "One entry of a data panel, exactly one of four: a Loxone state (\"loxone\"), a value derived from the Miniserver's forecasts (\"forecast\"), a switch or trigger to press (\"action\"), a button opening a room's or the house's controls (\"opens\"). More fields may come (e.g. icons depending on the value).",
       "required": ["id"],
-      "oneOf": [{ "required": ["loxone"] }, { "required": ["forecast"] }],
+      "oneOf": [{ "required": ["loxone"] }, { "required": ["forecast"] }, { "required": ["action"] }, { "required": ["opens"] }],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id", "description": "Unique within the panel." },
         "loxone": { "$ref": "#/$defs/loxoneAddress" },
         "forecast": { "$ref": "#/$defs/forecastValue" },
-        "name": { "type": "string", "maxLength": 60, "description": "Shown with the value; absent or empty: no name." },
+        "action": { "$ref": "#/$defs/panelAction" },
+        "opens": { "$ref": "#/$defs/panelOpens" },
+        "name": { "type": "string", "maxLength": 60, "description": "Shown with the value or on the button; absent or empty: no name (a button opening a room: the room's name)." },
         "icon": {
           "$ref": "#/$defs/icon",
           "description": "\"set:name\" (a bare name is Fluent), or with a colour an object; absent: no icon."
@@ -329,6 +340,32 @@
         "below": { "type": "number" }
       }
     },
+    "panelAction": {
+      "description": "A switch or trigger to press (docs/house-control.md). It names a block and what a press does, never a command.",
+      "type": "object",
+      "required": ["control", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "control": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}$",
+          "description": "The block's UUID (uuidAction): a Switch for \"toggle\", a Pushbutton for \"pulse\"."
+        },
+        "kind": { "enum": ["toggle", "pulse"], "description": "toggle: turns a switch on or off, by its state; pulse: one short press of a push button." },
+        "confirm": { "type": "boolean", "description": "Asks before it sends (a gate, a door opener); absent: false." }
+      }
+    },
+    "panelOpens": {
+      "description": "A button that opens the controls of a room, or of the house (house.json \"controls\"); exactly one of the two.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "room": { "$ref": "#/$defs/id", "description": "A room's id in house.json; one that does not exist there leaves the button out, with a notice." },
+        "house": { "const": true }
+      }
+    },
     "loxoneAddress": {
       "description": "A state of a Loxone control, as in datapoints.json: the control's UUID (uuidAction, a subcontrol with a suffix such as \"/AI1\") and the name of the state.",
       "type": "object",
@@ -370,7 +407,19 @@
       "additionalProperties": false,
       "properties": {
         "type": { "enum": ["clock", "date"] },
-        "area": { "$ref": "#/$defs/area" }
+        "area": { "$ref": "#/$defs/area" },
+        "text": { "$ref": "#/$defs/textStyle" }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "description": "How the component's text is written; what is missing keeps its default. Its size follows from the area, which the text fills.",
+      "additionalProperties": false,
+      "properties": {
+        "font": { "enum": ["system", "neutral", "rounded", "narrow", "serif", "mono"], "description": "neutral (Inter), rounded (Nunito), narrow (Barlow Condensed), serif (Source Serif 4), mono (JetBrains Mono), system (the device's own). Default: the device's font, else the house's (global.json \"font\")." },
+        "weight": { "enum": ["normal", "bold"], "description": "Default: the component's own (the clock's digits are light)." },
+        "italic": { "type": "boolean" },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "#rrggbb; in a data panel's \"text\" the values', in a forecast the temperatures' (times and precipitation keep theirs)." }
       }
     }
   }

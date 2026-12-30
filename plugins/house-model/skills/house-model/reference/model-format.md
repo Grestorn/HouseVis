@@ -210,7 +210,10 @@ warning.
 
 Faces of the outer outline that belong to no room wall (interior wall ends, steps in the facade)
 get the same kind of id with the floor in place of the area: `eg@1,4.21-1,4.34`. They cannot clash
-with a room wall, since they exist only where no room face lies. `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --house-check --walls`
+with a room wall, since they exist only where no room face lies. A setting naming one that a room
+wall has taken over since moves to that wall on loading (`src/model/movedWalls.ts`), without a warning,
+and so does a room name pinned to an edge that is several walls now: it keeps its place, on the part
+it stands on. `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --house-check --walls`
 lists every id a view can set.
 
 ## Exterior walls
@@ -229,6 +232,8 @@ area edges). Areas stay interior dimensions; the exterior walls lie outside them
   windows: before, the whole edge counted as interior, its outer stretch was a filler face, and a
   window there showed from inside only. Exterior stretches under half a metre (the gap where
   interior walls meet) do not count. Such a part's wall id names the part's ends.
+  A corner that would cut an opening is left out, since an opening lies on one edge: that stretch
+  stays one interior wall, its window seen from inside only.
 - **Scene**: facades and the glass walls of open rooms stand at the outer face; the back walls stay
   on the area edge. Openings get reveals through the wall; windows sit 12 cm behind the outer face.
   Gable walls close at the outer face; the terrain is cut out down to it.

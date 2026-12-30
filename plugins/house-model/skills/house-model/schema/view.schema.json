@@ -195,6 +195,18 @@
           "minimum": 0,
           "maximum": 1,
           "description": "How strongly the floor of a room with presence pulses, 0 (no pulsing) to 1. Default 0.5."
+        },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The text of the room names; what is missing keeps its default.",
+          "properties": {
+            "font": { "enum": ["system", "neutral", "rounded", "narrow", "serif", "mono"], "description": "neutral (Inter), rounded (Nunito), narrow (Barlow Condensed), serif (Source Serif 4), mono (JetBrains Mono), system (the device's own). Default: the font of the device showing the view (devices.json \"font\"), else the house's (global.json \"font\")." },
+            "weight": { "enum": ["normal", "bold"], "description": "Default: semi-bold." },
+            "italic": { "type": "boolean" },
+            "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "#rrggbb. Default: light in a dark room, dark in a lit one; a fixed colour may be hard to read in one of them." },
+            "size": { "type": "integer", "minimum": 50, "maximum": 200, "description": "Percent of the usual size (letters about 0.3 m high in the house). Default 100." }
+          }
         }
       }
     },

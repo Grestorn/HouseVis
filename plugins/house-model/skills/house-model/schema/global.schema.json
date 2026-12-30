@@ -26,6 +26,10 @@
       "minimum": 50,
       "maximum": 150,
       "description": "Scale of the Loxone page (the Miniserver's web interface) in percent. Below 100 it lays itself out in more room than the page has and is drawn smaller, so it shows more (e.g. the Loxone app's Ambient mode, which needs a large screen). Without it: 90."
+    },
+    "font": {
+      "enum": ["system", "neutral", "rounded", "narrow", "serif", "mono"],
+      "description": "The font of temperatures, indicators, diagrams and charts, and of room names, clock, date, data panels and forecasts that name none of their own, on every device without a font of its own (devices.json). The app brings the fonts along: neutral (Inter), rounded (Nunito), narrow (Barlow Condensed), serif (Source Serif 4), mono (JetBrains Mono, digits of equal width). Without it, or \"system\": the device's own font."
     }
   },
   "$defs": {

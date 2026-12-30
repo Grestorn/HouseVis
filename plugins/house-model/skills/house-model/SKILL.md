@@ -88,7 +88,7 @@ Reference: [reference/format.md](reference/format.md) (from plans to coordinates
 
 ## Tools
 
-**First, once per session: check the versions.** This skill was built for HouseVis 1.2.3.
+**First, once per session: check the versions.** This skill was built for HouseVis 1.3.0.
 Run `"$LOCALAPPDATA/Programs/HouseVis/HouseVis.exe" --version` (it prints `HouseVis <version>`). If it prints a different version, tell
 the user before anything else, in their language:
 - **The app is newer:** this skill is out of date and may not know what the app reads now. Update
@@ -356,7 +356,7 @@ Treat such a warning as a lost mapping until the user says the room stays withou
    - **Values at a place** (a pond's or wine cellar's temperature, a heat pump's power; a
      room's humidity is the room role `humidity` instead, block 7): an indicator with `value`, its datapoint with Loxone's `format`; ask the
      same way whether it goes in a room's row or at a point. A value of the whole house (the
-     whole plant's PV power, the day's energy) belongs on a page as a data panel, the user's
+     whole plant's PV power, the day's energy) belongs in a tile on a page, the user's
      (device editor).
    - **PV power per array**: when Loxone measures arrays separately (a `Meter` per roof side or
      string, its `actual` state), an indicator with that `value` at the array (`"pvArray"`,
@@ -400,8 +400,8 @@ Treat such a warning as a lost mapping until the user says the room stays withou
 
 Views and devices (pages) for everyday use are not part of this skill: the user makes them in the
 desktop app (menus "Ansichten bearbeiten …" and "Geräte / Seiten bearbeiten …"); the check views are only
-for comparison. So are data panels (any Loxone value with icon and unit on a page, e.g. PV power or
-energy: "+ Datenpanel" in the device editor, which lists the Miniserver's values; they live in
+for comparison. So are tiles ("Kachel": Loxone values with icon and unit on a page, e.g. PV power or
+energy, switches, buttons for a room's controls: "+" → "Kachel" in the device editor; they live in
 `devices.json`, not in `datapoints.json`). Mention that the user's own views must list the room ids
 of the new model. Exception: on request a view may get `floors` (only some storeys) and `hide`
 (leave out tags such as `outside` or `roof`) or `show` (the temperatures as panel, bar,
@@ -421,7 +421,7 @@ thermometer or tinted floor, or leave out climate displays, status icons or room
   indicators (at a point, or in a room's row: windows, music, presence, humidity …), furniture and
   lit furniture, light sources besides the room light, PV arrays on the roof (with their power),
   the weather station, playbacks ("Vorführungen"), flow diagrams (energy, hot water), history
-  charts ("Zeitreihen"), data panels on a page (any Loxone value with icon and unit), and a view's
+  charts ("Zeitreihen"), tiles ("Kacheln") on a page (any Loxone value with icon and unit, switches, a room's controls), and a view's
   displays (temperatures as panel, bar, thermometer or tinted floor). Say that each can be added
   any time later, in this conversation or a new one, and that the user only has to ask. Offer;
   build only what the user picks. Leave out what the house already has and what needs a

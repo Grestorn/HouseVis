@@ -5,6 +5,40 @@
 What changed for you in each version. Update the plugin together with the app (`/plugin marketplace update
 housevis`, [chapter 2](2-house-model.md)).
 
+## 1.3.0
+
+- **Tiles with controls:** a data panel is now called a **tile**. It can also hold **switches** and **push
+  buttons** from Loxone (asking first if you like) and buttons that open the controls of a room or of the
+  whole house, e.g. for a tablet in that room: the **+** next to **Entries** in the device editor
+  ([chapter 3](3-using-the-app.md#tiles)). The app on tablet and phone needs 1.3.0 for it too.
+- **Fonts:** font, weight, italic and colour can be changed: for the **room names** in the view
+  editor under **Appearance** (their size too), for **clock**, **date**, tile (values and names apart) and weather forecast
+  in the device editor, each with **Text …**. One font for the whole house is in the **Global
+  settings**, one for a single device in the device editor under **Default font …** ([chapter 3](3-using-the-app.md#fonts)). The app on tablet and phone needs 1.3.0 for it too.
+- **Copying panels:** in the device editor several panels can be selected (Ctrl+click), copied, cut,
+  pasted, duplicated and applied to other devices, also between two open HouseVis with the same
+  house. Tiles and weather forecasts have a **name** for it; a camera can be added only once per page
+  from now on ([chapter 3](3-using-the-app.md#pages-and-devices)).
+- **Desktop app and tablet need not be updated together any more:** from this version on, the app on
+  tablet and phone also loads files from a newer desktop app. It leaves out what it does not know
+  yet and says so; after its update everything appears without loading the file again.
+- **View editor:** saving twice in quick succession could bring back an outdated state of the view.
+- **The notice "wall … does not exist (any more)":** since 1.2.3 it could appear without a change to the
+  house. The setting of such a wall works again.
+- **A house that no longer loaded since 1.2.3:** with a window or passage reaching past the corner of the room
+  behind its wall, the house was refused ("start" and "end" lie on no edge …). It loads again.
+- **Room names on a wall** that borders another room along part of its length stay where you put them;
+  since 1.2.3 they could jump back to their automatic place.
+- **House assistant:** a key typed in is cleared when you choose another provider. An answer of
+  Gemini or OpenAI that broke off is reported as such.
+- **iPad and iPhone, watched configuration file:** the app could lose a file that a sync app such as
+  QFile Pro replaces, until it was restarted; a likely cause is fixed. The notice now comes only
+  when the file stays away, gives the reason, and goes by itself once the file is back.
+- **Android app in an open test on Google Play:** anyone can take part, without signing up by mail
+  ([chapter 1](1-install.md#android-tablet)).
+- **The apps for Mac, iPad and iPhone are no longer a beta:** the note next to the version
+  under **About HouseVis …** is gone.
+
 ## 1.2.3
 
 - **House assistant with a local model:** with Ollama on your computer (address
@@ -319,7 +353,7 @@ export such a configuration.
 **Pages and devices**
 - **Data panels:** any Loxone value on a page (PV power, grid, battery …), each with icon, name and
   the format Loxone gives it; picked in the device editor from the list of the Miniserver's values,
-  filtered by room and category and searchable ([chapter 3](3-using-the-app.md#data-panels)).
+  filtered by room and category and searchable ([chapter 3](3-using-the-app.md#tiles)).
 - **Device editor tidied up:** devices, pages and panels in three columns; **+** opens a choice
   (HouseVis or Loxone page; view, clock, date or data panel); panels fold open and shut; the panel
   list is the order from front to back, arrows move one forward or back. **Separate

@@ -25,7 +25,7 @@
 | Diagrams … | your diagrams (energy flow, hot water) with a preview and the pages they are on; rename, delete, change with the assistant ([Diagrams](#diagrams)) |
 | Charts … | your charts (values over time) with a preview and the pages they are on; rename, delete, change with the assistant ([Charts](#charts)) |
 | Edit devices / pages … | which pages a PC, tablet or phone shows; per device also simple lighting and a reduced frame rate for slower devices; export for the tablet |
-| Global settings … | two pages, chosen on the left. **Options**: the app's language (otherwise the device's); size of the Loxone page (smaller fits more in, e.g. for the Loxone app's Ambient mode; default 90 %). **Symbols**: icons for heating, music, … from three sets: **Fluent Emoji** (colour), **Fluent Emoji (High Contrast)** (the same in one colour) and **Lucide** (plain lines); suggestions first, otherwise by group or with the search, e.g. "speaker" or "washing machine". One-colour icons take a **color** (default, one from the palette or "Custom …"; pick the color, then the icon). A state can also be hidden altogether ("Do not show", e.g. paused music) |
+| Global settings … | two pages, chosen on the left. **Options**: the app's language (otherwise the device's); size of the Loxone page (smaller fits more in, e.g. for the Loxone app's Ambient mode; default 90 %); the house's **font** ([Fonts](#fonts)). **Symbols**: icons for heating, music, … from three sets: **Fluent Emoji** (colour), **Fluent Emoji (High Contrast)** (the same in one colour) and **Lucide** (plain lines); suggestions first, otherwise by group or with the search, e.g. "speaker" or "washing machine". One-colour icons take a **color** (default, one from the palette or "Custom …"; pick the color, then the icon). A state can also be hidden altogether ("Do not show", e.g. paused music) |
 | Configuration folder … | which house model the app shows |
 | Load configuration … | tablet only: load an exported file ([chapter 1](1-install.md)) |
 | Remove configuration … | tablet only: take the loaded configuration off the device, back to the start screen; the sign-in stays |
@@ -68,6 +68,7 @@ there shows in the column next to it. Then:
 - **Appearance** – how opaque glass is, how strong the outlines are, and the **room names**. A
   name can be dragged onto another wall of the room or onto its floor, which suits a view looking
   down on a storey; such views put names on the floor by themselves where no wall shows them well.
+  **Text …** changes how they are written ([Fonts](#fonts)).
 - **Views** – **+** creates a new view (every room open, from the southwest); the copy icon next
   to a view starts a new one from it, the trash can deletes it. On a new view's first **Save**
   (Ctrl+S) HouseVis asks whether every device should get a page with it. Ctrl+Z undoes.
@@ -116,6 +117,9 @@ The alarm system stays in the Loxone app.
 
 ![Controlling the whole house](../images/en/house-control.jpg)
 
+A button on a tile opens the same controls, e.g. on a tablet mounted in that room
+([tiles](#tiles)).
+
 Only what is in the Loxone mapping can be controlled, and only if HouseVis's Miniserver user has
 the right to; otherwise the control says that the Miniserver refuses. In the device editor
 **Allow house control** (at the top of the settings) switches it off for a device (e.g. a display in the hall that should only
@@ -126,19 +130,41 @@ show). In the demonstrations every command goes to the demo house, never to your
 ![Device editor](../images/en/device-editor.jpg)
 
 Menu → **Edit devices / pages …**: every device (PC, tablet, phone) has its pages. The **+** beside
-**Pages** adds a **HouseVis page** (views, clock, date and data panels, placed in the preview,
+**Pages** adds a **HouseVis page** (views, clock, date and tiles, placed in the preview,
 which shows the views themselves) or a **Loxone UI** page with the Loxone interface. Per page: the
 **Title**, with its icon in the page bar in front of it (a click chooses it from the same sets as
 the indicators, one-colour ones with a color, or "Show no icon"), **Show the current
 weather** and **Link charts**. The **+** beside **Panels** adds what lies on the page: a **View** (beside it the views
 not on the page yet), **Clock**, **Date** (the time and the long date with weekday and month as the
-device's system settings format them, e.g. 12 or 24 hours), **Data panel** and **Camera**
+device's system settings format them, e.g. 12 or 24 hours), **Tile** and **Camera**
 ([Cameras](#cameras)). Only the chosen
 panel is open and marked in the preview; a click on its name opens or closes it. The list is also
 the order from front to back: what is higher lies in front and covers everything below it; the
 arrows at the top right of each panel move it one layer forward or back, the trash can removes it.
 
 ![Adding to the page](../images/en/device-add-menu.jpg)
+
+**Copying panels:** **Ctrl+click** in the preview or the list selects several panels,
+**Ctrl+A** all of them (Ctrl+click takes single ones out again); they can be
+moved, copied and deleted together. With the usual keys or a right click:
+
+- **Copy**, **Cut**, **Paste** (Ctrl+C, X, V): to another page, another device or a second open HouseVis
+  with the same house. What the page already has is replaced, with all its settings: the same view,
+  camera, chart or diagram, clock and date, and of tiles and weather forecasts the one with the same
+  **name**. Everything else is added.
+- **Paste, keep position** (Ctrl+Shift+V): a replaced panel stays where it lies on the page and keeps
+  its size, e.g. on a device with another aspect ratio.
+- **Duplicate** (Ctrl+D): a second tile or weather forecast, slightly offset.
+- **Apply to**: straight onto the page of the same title on one or all other devices. If something
+  is missing there, HouseVis asks whether to add it.
+
+Tiles and weather forecasts are first called "Tile 1", "Tile 2" and so on; change that under
+**Name**. The name appears only in the editor. Give the same tile the same name on every device: a
+renamed tile is a new one for the other devices. If two tiles share only such an automatic name and show
+different things, HouseVis asks before replacing one with the other.
+
+With two HouseVis open: save in one before you go on changing things in the other. With unsaved
+changes in both, only those of one are kept.
 
 Per view on the page:
 **With frame and title**, **Hide climate panels and status icons** (the house alone, e.g. for a small
@@ -154,7 +180,7 @@ shape. Under **Settings**: **Allow sleep mode** (off for wall tablets), **Automa
 detection** (dark while nobody is in the room; the screen then stays on anyway), **Loxone page on
 doorbell** (on from the start; when a Loxone Intercom rings, the device shows its Loxone page with the door dialog,
 wakes a dimmed screen, and goes back to the page before once the ring ends, after a minute),
-**Simple lighting** and **Reduced frame rate** (both for weaker devices). Right-click a device to make it
+**Simple lighting** and **Reduced frame rate** (both for weaker devices), and **Default font …** ([Fonts](#fonts)). Right-click a device to make it
 the **default** (the device the PC shows without a choice of its own) or to copy all its pages to
 another device; right-click a page to copy it. Where the target keeps landscape and portrait
 pages apart, you choose where: **Landscape**, **Portrait** or both; that also turns a landscape
@@ -169,17 +195,40 @@ whether to save them first. Each device remembers the file it was last exported 
 devices** writes all those devices there again without asking. An export never overwrites another
 device's file: a tablet loading it would show the wrong device.
 
-### Data panels
+### Fonts
 
-![A data panel in the device editor](../images/en/data-panel.jpg)
+![The dialog for the text of the room names](../images/en/text-style.jpg)
 
-A **data panel** shows any values from Loxone on a page, e.g. the power of the PV system, the power
-drawn from the grid or the battery's charge: for each value an icon, a name and the number in the
-format Loxone gives for it (e.g. “%.2f kW”). **+** → **Data panel** adds one (in front of everything); it is placed and sized like
-the clock, and a page can hold several. Per panel: **Arrangement** (side by side or one below the
-other; every value gets the same space, the text as large as fits) and the **Background**: its color and
-its **Opacity** (0 %: no background and no border; double-click the slider: the default). **+ Data point** opens the list of every value of the connected Miniserver, filtered by **Room**
-and **Category** and searchable by name, each with its current value:
+**Text …** changes how a text is written: its **font** (Neutral, Rounded, Narrow, With serifs,
+Technical or the system font), **weight**, **italic** and **color**. HouseVis brings the fonts along, so
+they look the same on every device. The button is
+
+- in the view editor under **Appearance** for the **room names**, per view and with their **size** too
+  (50 to 200 %). By itself their colour is light in dark rooms and dark in lit ones; a fixed colour may
+  be hard to read in one of the two.
+- in the device editor for **clock**, **date**, **tile** and **weather forecast**. Their size follows
+  from their area: drag it larger for larger text. A tile has two: **Text of the values …** and **Text
+  of the names …**; the names follow the values until you change them, only their color is always their own.
+
+**Global settings → Font** is for everything without a font of its own, and for temperatures,
+indicators, diagrams and charts. A device can differ: in the device editor under **Settings → Default
+font …**. So a text's own font counts, else the device's, else the global one. The first entry of the
+list ("Default font", for a device "As global") takes a font of its own back, **Reset** everything.
+
+### Tiles
+
+![A tile in the device editor](../images/en/data-panel.jpg)
+
+A **tile** shows any values from Loxone on a page, e.g. the power of the PV system, the power drawn
+from the grid or the battery's charge: each with an icon, a name and the number in the format
+Loxone gives for it (e.g. “%.2f kW”). It can also hold switches and buttons that open a room's
+controls. **+** → **Tile** adds one (in front of everything); it is placed and sized like the clock, and a
+page can hold several. Per tile: **Arrangement** (side by side or one below the
+other; every entry gets the same space, the text as large as fits) and the **Background**: its color and
+its **Opacity** (0 %: no background and no border; double-click the slider: the default).
+
+The **+** next to **Entries** adds an entry and asks what it should be. **Data point …** opens the
+list of every value of the connected Miniserver, filtered by **Room** and **Category** and searchable by name, each with its current value:
 
 ![Choose a data point](../images/en/value-picker.jpg)
 
@@ -192,12 +241,26 @@ signed-in user may see in Loxone.
 
 **Show** decides when a value appears: **Always**, or only while the value itself is **=**, **≠**,
 **>** or **<** what you enter (a text such as “Ok”, case does not matter, or a number). A value that
-has not arrived yet does not show. A panel with no value showing disappears entirely, so a warning
+has not arrived yet does not show. A tile with no entry showing disappears entirely, so a warning
 appears only when needed: e.g. a Loxone **Status** block that writes “Ok”, “Notstrom” or
-“Stromsparen”, in a panel at the top of the page with a red background and **Show** “Only if value
-≠ Ok”. In the editor's preview, values hidden right now are faded.
+“Stromsparen”, in a tile at the top of the page with a red background and **Show** “Only if value
+≠ Ok”. In the editor's preview, entries hidden right now are faded.
 
-**+ Forecast** adds a value from the Miniserver's forecasts instead: per spot price optimizer the
+The same **+** also adds something to tap:
+
+- **Switch or push button …** takes a **Switch** block (shows **On** or **Off**, a tap turns it over)
+  or a **Push button** (triggers once) from Loxone. **Ask first** puts a question before it;
+  recommended for anything that must not happen by accident, e.g. a gate.
+- **Controls of a room** opens that room's controls, as a tap on the room in the picture does.
+  Without a name of its own the button shows the room's name.
+- **Controls of the house** opens the controls for the whole house.
+
+![Controls on a tile](../images/en/panel-controls.jpg)
+
+Faded controls cannot be used right now: without a connection to the Miniserver, or because **Allow
+house control** is off for the device. Blocks protected by the visualization password are not offered.
+
+**Forecast** (also in the **+**) adds a value from the Miniserver's forecasts instead: per spot price optimizer the
 **cheapest hour** still to come, its **price** and the **next planned hour**; per PV production
 forecast the **PV of the next hour** and of the **rest of today**; from the weather the
 **temperature in a few hours**, the **rain in the next hours** and when the **rain starts**. A time
@@ -212,19 +275,19 @@ A **weather forecast** shows the coming hours or days of the Loxone weather serv
 per hour or day an icon for the weather, the temperature (for a day its highest and lowest) and the
 rain in mm. **+** → **Weather forecast** adds one at the top of the page; **Shows** chooses
 **Hours** (up to 24, from the current one) or **Days** (up to 4, from today), **Count** how many,
-**Arrangement** side by side or one below the other, and the background as with a data panel. It
+**Arrangement** side by side or one below the other, and the background as with a tile. It
 needs the Loxone weather service on the Miniserver; without a forecast the panel stays invisible.
 
-**A tap** on the weather forecast shows it large: at the top the current hour with feels like,
+**A tap** on the weather forecast shows it full screen: at the top the current hour with feels like,
 precipitation, humidity, pressure, dew point, solar radiation and wind, beside it **notices** such
 as “Frost from 11:00 PM, down to -3.4°” or “Rain from Wed 3:00 PM” (rain, snow, thunderstorm,
 frost, strong wind, heat). Below, the whole forecast over time (temperature, feels like dashed,
 precipitation as an area, the nights darker): **a tap** on it shows that hour at the top. At the
-bottom a tile per day; a tap shows that day alone, a second one all of them again. In the device
-editor a **PV forecast** (the expected yield per day) and a **spot price** (its planned hours
-shaded green) can be chosen for it.
+bottom a box per day; a tap shows that day alone, a second one all of them again. In the device
+editor the **PV forecast** (the expected yield per day) and the **spot price** (its planned hours
+shaded green) can be ticked for it; if Loxone has several, you choose which one below.
 
-![The weather forecast large](../images/en/weather-fullscreen.jpg)
+![The weather forecast on the full screen](../images/en/weather-fullscreen.jpg)
 
 ### Diagrams
 
@@ -238,7 +301,7 @@ summary ("5 of 14 heating"). The dots on the lines move the way it flows, faster
 what stands still does not move.
 The house shows what it uses in all (worked out from PV, grid and battery); **Other** beside it
 what is left of that once the measured consumers are taken off. On a page a diagram always shows
-the live values; **a tap** on it shows it large over the whole window. There the buttons at the top
+the live values; **a tap** on it shows it full screen, over the whole window. There the buttons at the top
 choose, instead of **Live**, what flowed in the last **24 hours**, **7 days**, **30 days** and **12
 months**, from the Miniserver's statistics (meter blocks with statistics); **✕**, Esc or a tap
 beside it goes back to the page.
@@ -247,17 +310,17 @@ beside it goes back to the page.
 
 The **house assistant** makes diagrams (desktop app), e.g. “Make me an energy flow diagram”: it
 finds the meters in Loxone and asks when a direction is unclear. It goes on a page in the device
-editor with **+** → **Diagram**, moved and sized like a data panel; dragged by its handles it keeps
-its shape (not with **Shift** held). As with a data panel **Background** and **Opacity**, and on
+editor with **+** → **Diagram**, moved and sized like a tile; dragged by its handles it keeps
+its shape (not with **Shift** held). As with a tile **Background** and **Opacity**, and on
 its own **With title**. **Diagrams …** in the menu shows
 them all with a preview; **New diagram …** there opens the assistant for another one:
 
 ![Diagrams](../images/en/diagrams.jpg)
 
-A tap on a preview shows the diagram large as from a page, with the same buttons for the ranges;
+A tap on a preview shows the diagram full screen as from a page, with the same buttons for the ranges;
 **✕** (or Esc) goes back to the list:
 
-![A diagram large](../images/en/diagram-enlarged.jpg)
+![A diagram on the full screen](../images/en/diagram-enlarged.jpg)
 
 ### Charts
 
@@ -286,9 +349,9 @@ block's "Statistics" property).
 - **The mouse wheel** and **two fingers** (apart, together) show less or more time in the same
   unit, around the spot under the mouse pointer or between the fingers (hours e.g. over 6 hours up
   to 7 days); a button in the top right brings back the unit's own period.
-- **The zoom icon** in the top right shows the chart large over the whole window, in the same
+- **The zoom icon** in the top right shows the chart full screen, over the whole window, in the same
   period; everything there works as on the page. Linked charts on the page stay put meanwhile and
-  take the large one's period when it closes (**✕** or Esc).
+  take the full screen's period when it closes (**✕** or Esc).
 
 A chart can also **look ahead** with what the Miniserver forecasts: the **spot price** of a
 Spot Price Optimizer block (today's, tomorrow's from about 1 pm, and the hours it plans to switch
@@ -307,7 +370,7 @@ as in the Loxone app) or from a power over time (kW to kWh).
 
 ![Bars: energy per day](../images/en/chart-bars.jpg)
 
-![A chart large](../images/en/chart-fullscreen.jpg)
+![A chart on the full screen](../images/en/chart-fullscreen.jpg)
 
 The **house assistant** makes charts (desktop app), e.g. “Make me a chart of the room
 temperatures”: it looks in Loxone for what the Miniserver records and says where statistics are
@@ -318,7 +381,7 @@ them, and charts stacked above each other show the same moment at the same place
 price, PV and heating over the same day). One that does not offer the chosen range itself goes
 along all the same; where another looks further ahead, it stays empty right of now. Each keeps its
 own scales. **Charts …** in the
-menu shows them all with a preview; a tap on one shows the chart large, **New chart …** opens the
+menu shows them all with a preview; a tap on one shows the chart full screen, **New chart …** opens the
 assistant for another one:
 
 ![Charts](../images/en/charts.jpg)
@@ -379,16 +442,16 @@ only watch. **Show a test picture** shows whether everything is right and fetche
 every few seconds. A camera still on a page cannot be removed; the dialog names the pages.
 
 **Putting it on a page:** menu → **Edit devices / pages …**, at the page **+** → **Camera** → the
-camera. Per camera: which **Camera**, **Live picture** (otherwise **Still picture every … seconds**,
-30 if not set) and **With frame and title**. The preview always shows a still picture.
+camera. Per camera: which **Camera**, **Live picture** (otherwise a still picture,
+**Refresh (seconds)** says how often a new one comes, 30 if not set) and **With frame and title**. The preview always shows a still picture.
 
 ![A camera on a page of its own](../images/en/camera-page.jpg)
 
-**A tap** on a camera shows it large over the whole window, as a live picture where the camera has
+**A tap** on a camera shows it full screen, over the whole window, as a live picture where the camera has
 one (also when the page shows a still); otherwise the still picture renews every two seconds.
 **✕**, Esc or a tap beside it goes back to the page.
 
-![A camera large](../images/en/camera-fullscreen.jpg)
+![A camera on the full screen](../images/en/camera-fullscreen.jpg)
 
 The live picture is best on a page of cameras alone; beside a 3D view a still picture is usually
 enough. A live picture is about a second behind reality. To try it, the demo house has a camera

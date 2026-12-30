@@ -147,7 +147,7 @@ hard cap, set a monthly spend limit in the Console.
    temperature in the garden"* or *"the heat pump's power"*: in the format Loxone gives for the
    value (e.g. "21.4°", "55%"), temperatures in their colour. For the value alone without an icon,
    set its kind's icon to "Do not show" under **Global settings …**. Values that belong to no
-   place (the whole plant's PV power, the day's energy) go on a page as a [data panel](3-using-the-app.md#data-panels).
+   place (the whole plant's PV power, the day's energy) go on a page in a [tile](3-using-the-app.md#tiles).
    Claude draws **PV panels** on the roof from roof photos or drone shots (*"the PV panels on the
    south roof, 5 × 2"*), one array per block of panels. If Loxone measures the arrays separately
    (a meter per roof side), an indicator above each array shows what it delivers right now

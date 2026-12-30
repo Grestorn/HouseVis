@@ -15,6 +15,8 @@
 Version ein neueres Format für das Hausmodell, stellt sie deine `house.json` beim ersten Start
 selbst um; die alte Datei bleibt daneben erhalten (`house.v<n>.json`, mit `<n>` der alten
 Formatversion). Auch Export-Dateien einer älteren Version lassen sich auf dem Tablet weiter einlesen.
+Eine Datei einer neueren Version lädt die App dort ebenfalls: Was sie noch nicht kennt, lässt sie weg
+und bittet um ihr Update (ab 1.3.0).
 
 ## macOS
 
@@ -70,8 +72,8 @@ wenn sie es nicht tun („Verbinde mit dem Miniserver …", „Miniserver getren
 Das Tablet zeigt, was du am PC eingerichtet hast; Editoren hat es nicht.
 
 1. Installiere die APK von der [Download-Seite](https://www.housevis.de/download/) (Android fragt, ob Installationen aus dieser Quelle
-   erlaubt sind). Im Google Play Store ist HouseVis noch im Test; dafür meldest du dich auf
-   derselben Seite an. Beim ersten Start führt ein Link zur Website (Anleitung und Desktop-App), und
+   erlaubt sind). Oder aus dem Google Play Store, wo HouseVis im offenen Test ist: mit deinem
+   Google-Konto [am Test teilnehmen](https://play.google.com/apps/testing/de.korndoerfer.housevis), dann von dort installieren. Beim ersten Start führt ein Link zur Website (Anleitung und Desktop-App), und
    **Demo-Haus ansehen** zeigt das Demo-Haus mit seinen Werten, ohne Miniserver.
 2. Am PC: Menü → **Geräte / Seiten bearbeiten …**, das Gerät wählen (z. B. „Tablet"),
    **Gerät exportieren …**. Das schreibt eine `.housevis`-Datei mit Modell und Seiten, ohne

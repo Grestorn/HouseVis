@@ -735,8 +735,8 @@ placeholder until they pick one, so say so. If they ask you to set one, `global.
   `"rules": [{}]` always. To show only the value, without an icon, the kind's icon is set to
   `"hidden"` in `global.json` (menu "Globale Einstellungen …", "Nicht anzeigen"); say so rather
   than inventing a kind for it. A value that belongs to no place (the whole plant's PV power, the
-  day's energy) goes on a page as a **data panel** instead, which the user adds in the device editor
-  ("Geräte bearbeiten …", "+ Datenpanel"); point them there.
+  day's energy) goes in a **tile** ("Kachel") on a page instead, which the user adds in the device editor
+  ("Geräte / Seiten bearbeiten …", "+" → "Kachel"); point them there.
 
   ```json
   { "id": "teich", "kind": "thermometer", "position": { "floor": "eg", "x": 6.5, "y": -5.2, "height": 0.4 },
@@ -830,7 +830,10 @@ and `hide` directly:
   Write only what differs from the default. One room's name alone: `labels.<area>.name:
   "hidden"`. A page can also hide climate displays and status icons for its view (`hideLabels` in
   devices.json). The presence pulse of a view is `appearance.presencePulse`, 0 (none) to 1
-  (default 0.5).
+  (default 0.5). How the room names are written is `appearance.names`: `font` (`neutral`, `rounded`,
+  `narrow`, `serif`, `mono` or `system`; default the device's `font` in devices.json, else the house's in global.json), `weight`
+  (`normal`, `bold`), `italic`, `color` (default follows the room's light) and `size` in percent
+  (50 to 200). Only when the user asks for it.
 - Check with `house:check` (it warns about unknown storeys, tags no element carries, a view
   without a visible active room, switches for tags that are left out) and render the view.
 

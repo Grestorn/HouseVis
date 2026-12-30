@@ -152,8 +152,8 @@ Ausgabenlimit.
    Teichtemperatur im Garten"* oder *„die Leistung der Wärmepumpe"*: im Format, das Loxone für den Wert
    angibt (z. B. „21,4°“, „55%“), Temperaturen in ihrer Farbe. Soll nur der Wert ohne Symbol
    erscheinen, stell das Symbol seiner Art unter **Globale Einstellungen …** auf „Nicht anzeigen“.
-   Werte, die zu keinem Ort gehören (PV-Leistung der ganzen Anlage, Energie des Tages), kommen als
-   [Datenpanel](3-app-benutzen.md#datenpanels) auf eine Seite.
+   Werte, die zu keinem Ort gehören (PV-Leistung der ganzen Anlage, Energie des Tages), kommen in
+   eine [Kachel](3-app-benutzen.md#kacheln) auf einer Seite.
    **PV-Module** zeichnet Claude aus Dachfotos oder Drohnenaufnahmen aufs Dach (*„die PV-Module
    auf dem Süddach, 5 × 2"*), ein Feld je Modulblock. Misst Loxone die Felder einzeln (ein Zähler je
    Dachseite), zeigt eine Anzeige über jedem Feld, was es gerade liefert (*„zeig die Leistung

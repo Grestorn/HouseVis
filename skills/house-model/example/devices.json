@@ -15,9 +15,9 @@
             "weather": true,
             "components": [
               { "type": "view", "view": "suedwest", "area": { "x": 0, "y": 0, "width": 100, "height": 100 } },
-              { "type": "clock", "area": { "x": 0, "y": 5, "width": 17, "height": 13 } },
-              { "type": "date", "area": { "x": 0, "y": 0, "width": 24, "height": 5 } },
-              { "type": "weatherForecast", "id": "wetter", "area": { "x": 74, "y": 7, "width": 24, "height": 14 }, "mode": "days", "frame": true, "pv": "1c0de0f1-0000-0000-ffffdec0de000000", "price": "1c0de0f0-0000-0000-ffffdec0de000000" },
+              { "type": "clock", "area": { "x": 0, "y": 5, "width": 17, "height": 13 }, "text": { "font": "neutral" } },
+              { "type": "date", "area": { "x": 0, "y": 0, "width": 24, "height": 5 }, "text": { "font": "neutral" } },
+              { "type": "weatherForecast", "id": "wetter", "area": { "x": 74, "y": 7, "width": 24, "height": 14 }, "mode": "days", "frame": true, "pv": "1c0de0f1-0000-0000-ffffdec0de000000", "price": "1c0de0f0-0000-0000-ffffdec0de000000", "name": "Wettervorhersage 1" },
               {
                 "type": "panel",
                 "id": "netzbezug",
@@ -26,11 +26,13 @@
                 "background": { "color": "#b3261e", "opacity": 0.85 },
                 "entries": [
                   { "id": "netzbezug", "loxone": { "control": "1c0de0a1-0000-0000-ffffdec0de000000", "state": "actual" }, "name": "Hoher Netzbezug", "icon": "warning", "format": "%.1f kW", "showWhen": { "above": 5 } }
-                ]
+                ],
+                "name": "Kachel 1"
               },
               {
                 "type": "panel",
                 "id": "energie",
+                "name": "Energie",
                 "area": { "x": 2, "y": 87, "width": 40, "height": 9 },
                 "frame": true,
                 "entries": [
@@ -39,7 +41,20 @@
                   { "id": "batterie", "loxone": { "control": "1c0de0a2-0000-0000-ffffdec0de000000", "state": "value" }, "name": "Batterie", "icon": "battery", "format": "%.0f%%" }
                 ]
               },
-              { "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 2, "y": 63.7, "width": 19, "height": 21 }, "frame": true },
+              {
+                "type": "panel",
+                "id": "bedienung",
+                "name": "Bedienung",
+                "area": { "x": 2, "y": 75.7, "width": 40, "height": 9 },
+                "frame": true,
+                "entries": [
+                  { "id": "wohnen", "opens": { "room": "wohnen-essen" }, "name": "Wohnen", "icon": "couch-and-lamp" },
+                  { "id": "kueche", "opens": { "room": "kueche" }, "icon": "cooking" },
+                  { "id": "silentio", "action": { "control": "1c0de0c5-0000-0000-ffffdec0de000000", "kind": "toggle" }, "name": "Silentio", "icon": "muted-speaker" },
+                  { "id": "kino", "action": { "control": "1c0de0c6-0000-0000-ffffdec0de000000", "kind": "toggle" }, "name": "Kinomodus", "icon": "clapper-board" }
+                ]
+              },
+              { "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 2, "y": 21, "width": 19, "height": 21 }, "frame": true },
               { "type": "diagram", "panel": "energie", "area": { "x": 68.5, "y": 64.4, "width": 29.7, "height": 31.6 }, "frame": true, "background": { "color": "#251c54", "opacity": 0.62 } }
             ]
           },
@@ -94,7 +109,8 @@
                   { "id": "pv-heute", "forecast": { "pick": "restOfToday", "control": "1c0de0f1-0000-0000-ffffdec0de000000" }, "name": "PV heute noch", "icon": "sun" },
                   { "id": "temperatur", "forecast": { "pick": "temperatureIn", "hours": 3 }, "name": "In 3 Stunden", "icon": "thermometer" },
                   { "id": "regen", "forecast": { "pick": "nextRain" }, "name": "Regen ab", "icon": "cloud-with-rain", "showWhen": { "below": 24 } }
-                ]
+                ],
+                "name": "Kachel 1"
               }
             ]
           },
@@ -102,7 +118,22 @@
             "id": "haustuer",
             "title": "Haustür",
             "icon": "cctv",
-            "components": [{ "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 3, "y": 9, "width": 94, "height": 88 }, "live": true, "frame": true }]
+            "components": [
+              { "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 3, "y": 9, "width": 94, "height": 73 }, "live": true, "frame": true },
+              {
+                "type": "panel",
+                "id": "bedienung",
+                "area": { "x": 3, "y": 84, "width": 94, "height": 13 },
+                "frame": true,
+                "entries": [
+                  { "id": "gartentor", "action": { "control": "1c0de0c7-0000-0000-ffffdec0de000000", "kind": "pulse", "confirm": true }, "name": "Gartentor", "icon": "key" },
+                  { "id": "diele", "opens": { "room": "diele" }, "icon": "door" },
+                  { "id": "haus", "opens": { "house": true }, "icon": "house" },
+                  { "id": "abwesend", "action": { "control": "1c0de0c4-0000-0000-ffffdec0de000000", "kind": "toggle" }, "name": "Abwesend", "icon": "person-walking" }
+                ],
+                "name": "Kachel 1"
+              }
+            ]
           },
           { "id": "loxone", "title": "Loxone", "icon": "layout-grid", "loxone": {} }
         ]
@@ -129,12 +160,26 @@
               {
                 "type": "panel",
                 "id": "energie",
+                "name": "Energie",
                 "area": { "x": 2, "y": 87, "width": 40, "height": 9 },
                 "frame": true,
                 "entries": [
                   { "id": "pv", "loxone": { "control": "1c0de0a0-0000-0000-ffffdec0de000000", "state": "actual" }, "name": "PV", "icon": "sun", "format": "%.2f kW" },
                   { "id": "netz", "loxone": { "control": "1c0de0a1-0000-0000-ffffdec0de000000", "state": "actual" }, "name": "Netz", "icon": "electric-plug", "format": "%.2f kW" },
                   { "id": "batterie", "loxone": { "control": "1c0de0a2-0000-0000-ffffdec0de000000", "state": "value" }, "name": "Batterie", "icon": "battery", "format": "%.0f%%" }
+                ]
+              },
+              {
+                "type": "panel",
+                "id": "bedienung",
+                "name": "Bedienung",
+                "area": { "x": 58, "y": 87, "width": 40, "height": 9 },
+                "frame": true,
+                "entries": [
+                  { "id": "wohnen", "opens": { "room": "wohnen-essen" }, "name": "Wohnen", "icon": "couch-and-lamp" },
+                  { "id": "kueche", "opens": { "room": "kueche" }, "icon": "cooking" },
+                  { "id": "silentio", "action": { "control": "1c0de0c5-0000-0000-ffffdec0de000000", "kind": "toggle" }, "name": "Silentio", "icon": "muted-speaker" },
+                  { "id": "kino", "action": { "control": "1c0de0c6-0000-0000-ffffdec0de000000", "kind": "toggle" }, "name": "Kinomodus", "icon": "clapper-board" }
                 ]
               }
             ]
@@ -179,7 +224,8 @@
                   { "id": "pv-heute", "forecast": { "pick": "restOfToday", "control": "1c0de0f1-0000-0000-ffffdec0de000000" }, "name": "PV heute noch", "icon": "sun" },
                   { "id": "temperatur", "forecast": { "pick": "temperatureIn", "hours": 3 }, "name": "In 3 Stunden", "icon": "thermometer" },
                   { "id": "regen", "forecast": { "pick": "nextRain" }, "name": "Regen ab", "icon": "cloud-with-rain", "showWhen": { "below": 24 } }
-                ]
+                ],
+                "name": "Kachel 1"
               }
             ]
           },
@@ -187,7 +233,22 @@
             "id": "haustuer",
             "title": "Haustür",
             "icon": "cctv",
-            "components": [{ "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 3, "y": 9, "width": 94, "height": 88 }, "live": true, "frame": true }]
+            "components": [
+              { "type": "camera", "id": "haustuer", "camera": "haustuer", "area": { "x": 3, "y": 9, "width": 94, "height": 73 }, "live": true, "frame": true },
+              {
+                "type": "panel",
+                "id": "bedienung",
+                "area": { "x": 3, "y": 84, "width": 94, "height": 13 },
+                "frame": true,
+                "entries": [
+                  { "id": "gartentor", "action": { "control": "1c0de0c7-0000-0000-ffffdec0de000000", "kind": "pulse", "confirm": true }, "name": "Gartentor", "icon": "key" },
+                  { "id": "diele", "opens": { "room": "diele" }, "icon": "door" },
+                  { "id": "haus", "opens": { "house": true }, "icon": "house" },
+                  { "id": "abwesend", "action": { "control": "1c0de0c4-0000-0000-ffffdec0de000000", "kind": "toggle" }, "name": "Abwesend", "icon": "person-walking" }
+                ],
+                "name": "Kachel 1"
+              }
+            ]
           },
           { "id": "loxone", "title": "Loxone", "icon": "layout-grid", "loxone": {} }
         ]
@@ -225,6 +286,7 @@
       "aspect": { "width": 20, "height": 9 },
       "lightMode": "simple",
       "reducedFrameRate": true,
+      "font": "neutral",
       "landscape": {
         "pages": [
           {

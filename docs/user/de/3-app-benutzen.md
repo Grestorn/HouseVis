@@ -25,7 +25,7 @@
 | Schaubilder … | deine Schaubilder (Energiefluss, Warmwasser) mit Vorschau und auf welchen Seiten sie stehen; umbenennen, löschen, mit dem Assistenten ändern ([Schaubilder](#schaubilder)) |
 | Zeitreihen … | deine Zeitreihen (Werte über die Zeit) mit Vorschau und auf welchen Seiten sie stehen; umbenennen, löschen, mit dem Assistenten ändern ([Zeitreihen](#zeitreihen)) |
 | Geräte / Seiten bearbeiten … | welche Seiten PC, Tablet oder Handy zeigen; pro Gerät auch einfache Beleuchtung und reduzierte Bildrate für langsamere Geräte; Export fürs Tablet |
-| Globale Einstellungen … | zwei Seiten, links gewählt. **Optionen**: Sprache der App (sonst die des Geräts); Größe der Loxone-Seite (kleiner passt mehr hinein, z. B. für den Ambient-Modus der Loxone-App; Standard 90 %). **Symbole**: das Symbol für Heizung, Musik, … aus drei Sätzen: **Fluent Emoji** (farbig), **Fluent Emoji (High Contrast)** (dieselben einfarbig) und **Lucide** (schlichte Linien); zuerst Vorschläge, sonst nach Gruppe oder mit der Suche, z. B. „Lautsprecher“ oder „Waschmaschine“. Einfarbige Symbole bekommen eine **Farbe** (Standard, eine aus der Palette oder „Eigene …“; Farbe wählen, dann das Symbol). Ein Zustand lässt sich auch ganz ausblenden („Nicht anzeigen“, z. B. pausierte Musik) |
+| Globale Einstellungen … | zwei Seiten, links gewählt. **Optionen**: Sprache der App (sonst die des Geräts); Größe der Loxone-Seite (kleiner passt mehr hinein, z. B. für den Ambient-Modus der Loxone-App; Standard 90 %); **Schriftart** des Hauses ([Schriften](#schriften)). **Symbole**: das Symbol für Heizung, Musik, … aus drei Sätzen: **Fluent Emoji** (farbig), **Fluent Emoji (High Contrast)** (dieselben einfarbig) und **Lucide** (schlichte Linien); zuerst Vorschläge, sonst nach Gruppe oder mit der Suche, z. B. „Lautsprecher“ oder „Waschmaschine“. Einfarbige Symbole bekommen eine **Farbe** (Standard, eine aus der Palette oder „Eigene …“; Farbe wählen, dann das Symbol). Ein Zustand lässt sich auch ganz ausblenden („Nicht anzeigen“, z. B. pausierte Musik) |
 | Konfigurationsordner … | welches Hausmodell die App zeigt |
 | Konfiguration laden … | nur Tablet: eine exportierte Datei laden ([Kapitel 1](1-installation.md)) |
 | Konfiguration entfernen … | nur Tablet: die geladene Konfiguration vom Gerät nehmen, zurück zum Startbildschirm; die Anmeldung bleibt |
@@ -71,7 +71,7 @@ was du dort wählst, erscheint in der Spalte daneben. Dann:
 - **Darstellung** – wie deckend Glas ist, wie kräftig die Kanten sind, und die **Raumnamen**. Einen
   Namen zieht man auf eine andere Wand des Raums oder auf seinen Boden – passend für eine Ansicht,
   die von oben auf ein Stockwerk schaut; solche Ansichten legen Namen von selbst auf den Boden, wo
-  keine Wand sie gut zeigt.
+  keine Wand sie gut zeigt. **Schrift …** ändert, wie sie geschrieben sind ([Schriften](#schriften)).
 - **Ansichten** – **+** legt eine neue Ansicht an (alle Räume offen, von Südwesten); das
   Kopiersymbol neben einer Ansicht beginnt eine neue aus ihr, der Papierkorb löscht sie. Beim
   ersten **Speichern** (Strg+S) einer neuen Ansicht fragt HouseVis, ob sie auf jedem Gerät eine
@@ -121,6 +121,9 @@ deinen eigenen Loxone-Schalter dafür (z. B. „Abwesend“). Die Alarmanlage bl
 
 ![Das ganze Haus steuern](../images/de/house-control.jpg)
 
+Dieselbe Steuerung öffnet auch eine Taste auf einer Kachel, z. B. auf einem Tablet, das in dem Raum
+hängt ([Kacheln](#kacheln)).
+
 Steuern lässt sich nur, was im Loxone-Mapping steht, und nur, wenn der Miniserver-Benutzer von
 HouseVis das Recht dazu hat; sonst sagt die Steuerung, dass der Miniserver ablehnt. Im
 Geräte-Editor schaltet **Haussteuerung zulassen** (ganz oben in den Einstellungen) es für ein Gerät aus (z. B. für eine Anzeige im Flur,
@@ -132,14 +135,14 @@ Miniserver.
 ![Geräte und Seiten](../images/de/device-editor.jpg)
 
 Menü → **Geräte / Seiten bearbeiten …**: jedes Gerät (PC, Tablet, Handy) hat seine Seiten. Das
-**+** neben **Seiten** fügt eine **HouseVis-Seite** hinzu (Ansichten, Uhr, Datum und Datenpanels,
+**+** neben **Seiten** fügt eine **HouseVis-Seite** hinzu (Ansichten, Uhr, Datum und Kacheln,
 in der Vorschau platziert; die Vorschau zeigt die Ansichten selbst) oder eine **Loxone-UI**-Seite
 mit der Loxone-Oberfläche. Pro Seite: der **Titel**, davor ihr Symbol in der Seitenleiste (ein
 Klick darauf wählt es aus denselben Sätzen wie die Anzeigen, einfarbige mit Farbe, oder „Kein
 Symbol zeigen“), **Aktuelles Wetter anzeigen** und **Zeitreihen verknüpfen**. Das **+** neben **Panele** fügt hinzu, was auf
 der Seite liegt: eine **Ansicht** (daneben die Ansichten, die noch nicht auf der Seite sind),
 **Uhr**, **Datum** (Uhrzeit und langes Datum mit Wochentag und Monat, so wie die
-Systemeinstellungen des Geräts sie schreiben, z. B. 12 oder 24 Stunden), **Datenpanel** und
+Systemeinstellungen des Geräts sie schreiben, z. B. 12 oder 24 Stunden), **Kachel** und
 **Kamera** ([Kameras](#kameras)). Nur das
 gewählte Panel ist aufgeklappt und in der Vorschau markiert; ein Klick auf seinen Namen klappt es
 auf oder zu. Die Liste ist auch die Reihenfolge von vorn nach hinten: was oben steht, liegt vorn
@@ -147,6 +150,28 @@ und verdeckt alles darunter; die Pfeile rechts oben an jedem Panel schieben es e
 oder hinten, der Papierkorb entfernt es.
 
 ![Hinzufügen auf der Seite](../images/de/device-add-menu.jpg)
+
+**Panele kopieren:** **Strg+Klick** in der Vorschau oder in der Liste wählt mehrere Panele aus,
+**Strg+A** alle (Strg+Klick nimmt einzelne wieder heraus); sie
+lassen sich zusammen verschieben, kopieren und löschen. Mit den üblichen Tasten oder per Rechtsklick:
+
+- **Kopieren**, **Ausschneiden**, **Einfügen** (Strg+C, X, V): auf eine andere Seite, ein anderes Gerät
+  oder in ein zweites geöffnetes HouseVis mit demselben Haus. Was die Seite schon hat, wird
+  dabei ersetzt, mit allen Einstellungen: dieselbe Ansicht, Kamera, Zeitreihe, dasselbe Schaubild, Uhr
+  und Datum, bei Kacheln und Wettervorhersagen die mit demselben **Namen**. Alles andere kommt dazu.
+- **Einfügen, Position behalten** (Strg+Umschalt+V): Ein ersetztes Panel bleibt, wo es auf der Seite
+  liegt, und behält seine Größe, z. B. auf einem Gerät mit anderem Seitenverhältnis.
+- **Duplizieren** (Strg+D): eine zweite Kachel oder Wettervorhersage, leicht versetzt.
+- **Übernehmen auf**: gleich auf die Seite mit demselben Titel auf einem oder allen anderen Geräten.
+  Fehlt dort etwas, fragt HouseVis, ob es dazukommen soll.
+
+Kacheln und Wettervorhersagen heißen zunächst „Kachel 1“, „Kachel 2“ usw.; unter **Name** änderst du
+das. Der Name erscheint nur im Editor. Gib gleichen Kacheln auf allen Geräten denselben Namen: Eine
+umbenannte Kachel ist für die anderen Geräte eine neue. Haben zwei Kacheln nur einen solchen automatischen
+Namen gemeinsam und zeigen Verschiedenes, fragt HouseVis, bevor es die eine durch die andere ersetzt.
+
+Mit zwei geöffneten HouseVis: erst in dem einen speichern, dann im anderen weiter ändern. Sind in
+beiden Änderungen offen, bleiben nur die von einem.
 
 Pro Ansicht auf der Seite: **Mit Rahmen und Titel**, **Klimapanel und Statussymbole
 ausblenden** (nur das Haus, z. B. für eine kleine Nebenansicht) und **Größe von Klimapanel und
@@ -161,7 +186,7 @@ in beiden Formen. Unter **Einstellungen**: **Sleepmodus erlauben** (für Wandtab
 ohnehin an), **Bei Türklingel zur Loxone-Seite** (von Anfang an ein; klingelt es an einer Loxone Intercom, zeigt das
 Gerät seine Loxone-Seite mit dem Türdialog, weckt einen abgedunkelten Bildschirm und kehrt nach dem
 Klingeln, nach einer Minute, zur vorigen Seite zurück), **Einfache Beleuchtung** und **Reduzierte
-Bildrate** (beide für schwächere Geräte).
+Bildrate** (beide für schwächere Geräte) sowie **Standardschrift …** ([Schriften](#schriften)).
 Ein Rechtsklick auf ein Gerät macht es zum **Standard** (das Gerät, das der PC ohne eigene Wahl
 zeigt) oder kopiert alle seine Seiten auf ein anderes Gerät; ein Rechtsklick auf eine Seite kopiert
 sie. Hat das Ziel getrennte Seiten für Quer- und Hochformat, wählst du, wohin: **Querformat**,
@@ -178,18 +203,42 @@ wurde: **Alle Geräte exportieren** schreibt alle diese Geräte ohne Nachfrage w
 Datei eines anderen Geräts überschreibt der Export nicht: Ein Tablet, das sie lädt, zeigte sonst
 das falsche Gerät.
 
-### Datenpanels
+### Schriften
 
-![Ein Datenpanel im Geräte-Editor](../images/de/data-panel.jpg)
+![Der Dialog für die Schrift der Raumnamen](../images/de/text-style.jpg)
 
-Ein **Datenpanel** zeigt beliebige Werte aus Loxone auf einer Seite, z. B. die Leistung der
-PV-Anlage, den Netzbezug oder den Ladestand der Batterie: je Wert ein Symbol, ein Name und die Zahl
-im Format, das Loxone für sie angibt (z. B. „%.2f kW“). **+** → **Datenpanel** legt eins an (ganz vorn); es wird
-platziert und in der Größe geändert wie die Uhr, eine Seite kann mehrere haben. Pro Panel:
-**Anordnung** (nebeneinander oder untereinander; jeder Wert bekommt gleich viel Platz, die Schrift
+**Schrift …** ändert, wie ein Text geschrieben ist: **Schriftart** (Neutral, Rund, Schmal, Mit Serifen,
+Technisch oder die Systemschrift), **Stärke**, **Kursiv** und **Farbe**. Die Schriftarten bringt HouseVis mit,
+sie sehen auf jedem Gerät gleich aus. Den Knopf gibt es
+
+- im Ansichten-Editor unter **Darstellung** für die **Raumnamen**, je Ansicht und auch mit **Größe**
+  (50 bis 200 %). Ihre Farbe ist von selbst hell in dunklen und dunkel in beleuchteten Räumen; eine
+  feste Farbe kann in einem der beiden schwer lesbar sein.
+- im Geräte-Editor für **Uhr**, **Datum**, **Kachel** und **Wettervorhersage**. Ihre Größe folgt aus
+  der Fläche: größer ziehen macht den Text größer. Eine Kachel hat zwei: **Schrift der Werte …** und
+  **Schrift der Namen …**; die Namen folgen den Werten, bis du sie änderst, nur ihre Farbe ist immer eine eigene.
+
+**Globale Einstellungen → Schriftart** gilt für alles, was keine eigene hat, und für Temperaturen,
+Zustandsanzeigen, Schaubilder und Zeitreihen. Ein Gerät kann davon abweichen: im Geräte-Editor unter
+**Einstellungen → Standardschrift …**. Es gilt also die eigene Schriftart, sonst die des Geräts, sonst die
+globale. Der erste Eintrag der Liste („Standardschrift“, beim Gerät „Wie global“) nimmt eine eigene
+Schriftart wieder zurück, **Zurücksetzen** alles.
+
+### Kacheln
+
+![Eine Kachel im Geräte-Editor](../images/de/data-panel.jpg)
+
+Eine **Kachel** zeigt beliebige Werte aus Loxone auf einer Seite, z. B. die Leistung der PV-Anlage, den
+Netzbezug oder den Ladestand der Batterie: je Wert ein Symbol, ein Name und die Zahl im Format,
+das Loxone für sie angibt (z. B. „%.2f kW“). Sie kann auch Schalter enthalten und Tasten, die
+die Bedienung eines Raums öffnen. **+** → **Kachel** legt eine an (ganz vorn); sie wird platziert und in der
+Größe geändert wie die Uhr, eine Seite kann mehrere haben. Pro Kachel:
+**Anordnung** (nebeneinander oder untereinander; jeder Eintrag bekommt gleich viel Platz, die Schrift
 wird so groß, wie es passt) und der **Hintergrund**: seine Farbe und seine **Deckkraft** (0 %: kein
-Hintergrund und kein Rand; Doppelklick auf den Regler: der Standard). **+ Datenpunkt** öffnet die Liste aller Werte
-des verbundenen Miniservers, nach **Raum** und **Kategorie** gefiltert und nach Namen durchsuchbar,
+Hintergrund und kein Rand; Doppelklick auf den Regler: der Standard).
+
+Das **+** neben **Einträge** fügt einen Eintrag hinzu und fragt, was es sein soll.
+**Datenpunkt …** öffnet die Liste aller Werte des verbundenen Miniservers, nach **Raum** und **Kategorie** gefiltert und nach Namen durchsuchbar,
 jeder mit seinem aktuellen Wert:
 
 ![Datenpunkt wählen](../images/de/value-picker.jpg)
@@ -204,13 +253,28 @@ zum Miniserver; sie zeigt nur, was der angemeldete Benutzer in Loxone sehen darf
 
 **Zeigen** bestimmt, wann ein Wert erscheint: **Immer**, oder nur solange der Wert selbst **=**,
 **≠**, **>** oder **<** dem Eingetragenen ist (ein Text wie „Ok“, Groß- und Kleinschreibung egal,
-oder eine Zahl). Ein Wert, der noch nicht angekommen ist, erscheint nicht. Ein Panel, in dem gerade
-kein Wert erscheint, verschwindet ganz; so zeigt sich eine Warnung nur, wenn sie nötig ist: z. B.
-ein Loxone-Baustein **Status**, der „Ok“, „Notstrom“ oder „Stromsparen“ schreibt, in einem Panel oben
+oder eine Zahl). Ein Wert, der noch nicht angekommen ist, erscheint nicht. Eine Kachel, in der gerade
+kein Eintrag erscheint, verschwindet ganz; so zeigt sich eine Warnung nur, wenn sie nötig ist: z. B.
+ein Loxone-Baustein **Status**, der „Ok“, „Notstrom“ oder „Stromsparen“ schreibt, in einer Kachel oben
 auf der Seite mit rotem Hintergrund und **Zeigen** „Nur wenn Wert ≠ Ok“. In der Vorschau des
-Editors sind gerade versteckte Werte blass.
+Editors sind gerade versteckte Einträge blass.
 
-**+ Vorhersage** nimmt stattdessen einen Wert aus den Vorhersagen des Miniservers: je
+Dasselbe **+** fügt auch etwas zum Antippen hinzu:
+
+- **Schalter oder Taster …** nimmt einen Baustein **Schalter** (zeigt **An** oder **Aus**, ein Tippen
+  schaltet um) oder **Taster** (löst einmal aus) aus Loxone. **Erst nachfragen** stellt vorher eine
+  Frage; empfohlen für alles, was nicht aus Versehen passieren darf, z. B. ein Tor.
+- **Bedienung eines Raums** öffnet die Steuerung dieses Raums, wie ein Tippen auf den Raum im Bild.
+  Ohne eigenen Namen zeigt die Taste den Namen des Raums.
+- **Bedienung des Hauses** öffnet die Steuerung für das ganze Haus.
+
+![Bedienelemente auf einer Kachel](../images/de/panel-controls.jpg)
+
+Blasse Bedienelemente lassen sich gerade nicht benutzen: ohne Verbindung zum Miniserver, oder weil
+**Haussteuerung zulassen** für das Gerät aus ist. Mit dem Visualisierungs-Kennwort geschützte
+Bausteine stehen nicht zur Wahl.
+
+**Vorhersage** (ebenfalls im **+**) nimmt stattdessen einen Wert aus den Vorhersagen des Miniservers: je
 Spotpreis-Optimierer die **günstigste Stunde**, die noch kommt, ihren **Preis** und die **nächste
 geplante Stunde**; je PV-Produktionsvorhersage die **PV der nächsten Stunde** und **heute noch**;
 vom Wetter die **Temperatur in einigen Stunden**, den **Regen der nächsten Stunden** und wann der
@@ -225,20 +289,20 @@ Eine **Wettervorhersage** zeigt die kommenden Stunden oder Tage des Loxone-Wette
 Seite: je Stunde oder Tag ein Symbol für das Wetter, die Temperatur (für einen Tag die höchste und
 die tiefste) und den Regen in mm. **+** → **Wettervorhersage** legt eine oben auf der Seite an;
 **Zeigt** wählt **Stunden** (bis 24, ab der aktuellen) oder **Tage** (bis 4, ab heute), **Anzahl**
-wie viele, **Anordnung** nebeneinander oder untereinander, dazu der Hintergrund wie bei einem
-Datenpanel. Sie braucht den Loxone-Wetterdienst auf dem Miniserver; ohne Vorhersage bleibt das
+wie viele, **Anordnung** nebeneinander oder untereinander, dazu der Hintergrund wie bei einer
+Kachel. Sie braucht den Loxone-Wetterdienst auf dem Miniserver; ohne Vorhersage bleibt das
 Panel unsichtbar.
 
-**Ein Tippen** auf die Wettervorhersage zeigt sie groß: oben die aktuelle Stunde mit gefühlter
+**Ein Tippen** auf die Wettervorhersage zeigt sie im Vollbild: oben die aktuelle Stunde mit gefühlter
 Temperatur, Niederschlag, Luftfeuchte, Luftdruck, Taupunkt, Sonneneinstrahlung und Wind, daneben
 **Hinweise** wie „Frost ab 23:00, bis -3,4°“ oder „Regen ab Mi 15:00“ (Regen, Schnee, Gewitter,
 Frost, starker Wind, Hitze). Darunter der ganze Verlauf (Temperatur, gefühlt gestrichelt,
 Niederschlag als Fläche, die Nächte dunkler): **ein Tippen** darauf zeigt diese Stunde oben. Unten
 ein Feld je Tag; ein Tippen zeigt nur diesen Tag, ein zweites wieder alle. Im Geräte-Editor lassen
-sich dafür eine **PV-Prognose** (der erwartete Ertrag je Tag) und ein **Strompreis** wählen (seine
-geplanten Stunden grün hinterlegt).
+sich dafür die **PV-Prognose** (der erwartete Ertrag je Tag) und der **Strompreis** ankreuzen (seine
+geplanten Stunden grün hinterlegt); gibt es davon mehrere in Loxone, wählst du darunter, welche.
 
-![Die Wettervorhersage groß](../images/de/weather-fullscreen.jpg)
+![Die Wettervorhersage im Vollbild](../images/de/weather-fullscreen.jpg)
 
 ### Schaubilder
 
@@ -252,7 +316,7 @@ erscheinen zusammengefasst („5 von 14 heizen“). Die Punkte auf den Linien la
 Flussrichtung, schneller, je mehr fließt; was gerade stillsteht, bewegt sich nicht. Das Haus zeigt, was es insgesamt verbraucht (aus PV,
 Netz und Batterie gerechnet); **Sonstiges** daneben, was davon übrig bleibt, wenn die gemessenen
 Verbraucher abgezogen sind. Auf der Seite zeigt ein Schaubild immer die Live-Werte; **ein Tippen**
-darauf zeigt es groß über das ganze Fenster. Dort wählen die Knöpfe oben statt **Live**, was in den
+darauf zeigt es im Vollbild über das ganze Fenster. Dort wählen die Knöpfe oben statt **Live**, was in den
 letzten **24 Stunden**, **7 Tagen**, **30 Tagen** und **12 Monaten** geflossen ist, aus der
 Statistik des Miniservers (Zähler-Bausteine mit Statistik); **✕**, Esc oder ein Tippen daneben
 kehrt zur Seite zurück.
@@ -261,18 +325,18 @@ kehrt zur Seite zurück.
 
 Schaubilder legt der **Haus-Assistent** an (Desktop-App), z. B. „Mach mir ein Energiefluss-Schaubild“:
 er sucht die passenden Zähler in Loxone und fragt nach, wenn eine Richtung unklar ist. Auf eine
-Seite kommt es im Geräte-Editor mit **+** → **Schaubild**, verschoben und in der Größe geändert wie ein
-Datenpanel; an den Griffen gezogen behält es seine Form (mit gedrückter **Umschalttaste** nicht). Wie
-beim Datenpanel **Hintergrund** und **Deckkraft**, und unabhängig davon **Mit Titel**.
+Seite kommt es im Geräte-Editor mit **+** → **Schaubild**, verschoben und in der Größe geändert wie eine
+Kachel; an den Griffen gezogen behält es seine Form (mit gedrückter **Umschalttaste** nicht). Wie
+bei der Kachel **Hintergrund** und **Deckkraft**, und unabhängig davon **Mit Titel**.
 **Schaubilder …** im Menü zeigt alle mit Vorschau; **Neues Schaubild …** dort öffnet den
 Assistenten für ein weiteres:
 
 ![Schaubilder](../images/de/diagrams.jpg)
 
-Ein Tippen auf eine Vorschau zeigt das Schaubild groß wie auf einer Seite, mit denselben Knöpfen
+Ein Tippen auf eine Vorschau zeigt das Schaubild im Vollbild wie auf einer Seite, mit denselben Knöpfen
 für die Zeiträume; **✕** (oder Esc) kehrt zur Liste zurück:
 
-![Ein Schaubild groß](../images/de/diagram-enlarged.jpg)
+![Ein Schaubild im Vollbild](../images/de/diagram-enlarged.jpg)
 
 ### Zeitreihen
 
@@ -304,9 +368,9 @@ aufgezeichnet wird, lässt sich zeigen (in Loxone Config die Eigenschaft „Stat
 - **Mausrad** und **zwei Finger** (auseinander, zusammen) zeigen weniger oder mehr Zeit in derselben
   Einheit, um die Stelle unter dem Mauszeiger oder zwischen den Fingern (Stunden z. B. über 6 Stunden
   bis 7 Tage); ein Knopf oben rechts stellt den Zeitraum der Einheit wieder her.
-- **Das Lupen-Symbol** oben rechts zeigt die Zeitreihe groß über das ganze Fenster, im selben
+- **Das Lupen-Symbol** oben rechts zeigt die Zeitreihe im Vollbild über das ganze Fenster, im selben
   Zeitraum; dort geht alles wie auf der Seite. Verknüpfte Zeitreihen der Seite bleiben dabei stehen
-  und übernehmen beim Schließen (**✕** oder Esc) den Zeitraum der großen.
+  und übernehmen beim Schließen (**✕** oder Esc) den Zeitraum des Vollbilds.
 
 Eine Zeitreihe kann auch **vorausschauen**, mit dem, was der Miniserver erwartet: den **Strompreis**
 eines Spotpreis-Optimierers (heute, morgen ab etwa 13 Uhr, und die Stunden, in denen er einschalten
@@ -326,7 +390,7 @@ der Loxone-App) oder aus einer Leistung über die Zeit (kW zu kWh).
 
 ![Balken: Energie pro Tag](../images/de/chart-bars.jpg)
 
-![Eine Zeitreihe groß](../images/de/chart-fullscreen.jpg)
+![Eine Zeitreihe im Vollbild](../images/de/chart-fullscreen.jpg)
 
 Zeitreihen legt der **Haus-Assistent** an (Desktop-App), z. B. „Mach mir eine Zeitreihe der
 Raumtemperaturen“: er sucht in Loxone, was der Miniserver aufzeichnet, und sagt, wo die Statistik
@@ -337,7 +401,7 @@ in den Einstellungen der Seite gehen ihre Zeitreihen gemeinsam: ein anderer Zeit
 Zeitpunkt an derselben Stelle (z. B. Strompreis, PV und Heizung über denselben Tag). Bietet eine
 den gewählten Zeitraum selbst nicht an, geht sie trotzdem mit; schaut eine weiter voraus, bleibt
 die andere rechts von jetzt leer. Ihre Skalen bleiben jeweils ihre eigenen. **Zeitreihen …** im
-Menü zeigt alle mit Vorschau; ein Tippen auf eine zeigt sie groß, **Neue Zeitreihe …** öffnet
+Menü zeigt alle mit Vorschau; ein Tippen auf eine zeigt sie im Vollbild, **Neue Zeitreihe …** öffnet
 den Assistenten für eine weitere:
 
 ![Zeitreihen](../images/de/charts.jpg)
@@ -401,16 +465,16 @@ und holt alle paar Sekunden ein neues Bild. Eine Kamera, die noch auf einer Seit
 nicht entfernen; der Dialog nennt die Seiten.
 
 **Auf eine Seite legen:** Menü → **Geräte / Seiten bearbeiten …**, bei der Seite **+** →
-**Kamera** → die Kamera. Pro Kamera: welche **Kamera**, **Livebild** (sonst **Standbild alle …
-Sekunden**, ohne Angabe 30) und **Mit Rahmen und Titel**. Die Vorschau zeigt immer ein Standbild.
+**Kamera** → die Kamera. Pro Kamera: welche **Kamera**, **Livebild** (sonst ein Standbild,
+**Aktualisierung (Sekunden)** sagt, wie oft ein neues kommt, ohne Angabe 30) und **Mit Rahmen und Titel**. Die Vorschau zeigt immer ein Standbild.
 
 ![Eine Kamera auf einer eigenen Seite](../images/de/camera-page.jpg)
 
-**Ein Tippen** auf eine Kamera zeigt sie groß über das ganze Fenster, als Livebild, wenn die Kamera
+**Ein Tippen** auf eine Kamera zeigt sie im Vollbild über das ganze Fenster, als Livebild, wenn die Kamera
 eines hat (auch wenn die Seite ein Standbild zeigt); sonst erneuert sich das Standbild alle zwei
 Sekunden. **✕**, Esc oder ein Tippen daneben kehrt zur Seite zurück.
 
-![Eine Kamera groß](../images/de/camera-fullscreen.jpg)
+![Eine Kamera im Vollbild](../images/de/camera-fullscreen.jpg)
 
 Das Livebild läuft am besten auf einer Seite nur mit Kameras; neben einer 3D-Ansicht genügt meist
 ein Standbild. Ein Livebild ist etwa eine Sekunde hinter der Wirklichkeit. Zum Ausprobieren hat das
